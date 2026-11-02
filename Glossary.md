@@ -12,7 +12,7 @@ An extra program that Home Assistant OS installs and manages for you. Newer Home
 
 ### Calibration
 
-Working out how many litres one pulse represents for your meter. See [Calibration](Calibration).
+Using readings from your meter's dial to work out litres per pulse. An absolute dial estimate would also need the counter's starting offset; the manual method in release 0.2.1 converts usage differences only. Guided calibration is not released. See [Calibration](Calibration).
 
 ### Chip
 
@@ -100,11 +100,11 @@ The middle value when numbers are sorted. Unlike the average, a single extreme v
 
 ### meter_count
 
-ha-taggle's running total of pulses from all the hourly intervals it heard. **Not** the dial reading.
+ha-taggle's running total of recovered hourly pulse differences. Different from the wrapping radio counter and **not** the dial reading.
 
 ### MQTT
 
-A lightweight publish/subscribe messaging protocol, widely used in home automation. See [mqtt.org](https://mqtt.org/) and [Wikipedia](https://en.wikipedia.org/wiki/MQTT).
+A way for programs to pass messages. Technically, a lightweight publish/subscribe protocol, widely used in home automation. See [mqtt.org](https://mqtt.org/) and [Wikipedia](https://en.wikipedia.org/wiki/MQTT).
 
 ### MQTT broker
 
@@ -132,11 +132,11 @@ An antenna element a quarter of the radio wavelength long, about 8 cm at 922 MHz
 
 ### Register
 
-The mechanical dial on the meter that shows the total water used.
+The dial reading (register reading) is the total volume on the physical water meter. The register is its display, not the transmitter ID or radio counter.
 
 ### RTL-SDR
 
-A cheap USB software-defined radio based on the Realtek RTL2832U chip. See [RTL-SDR Blog: about](https://www.rtl-sdr.com/about-rtl-sdr/).
+A USB software-defined radio based on the Realtek RTL2832U chip. See [RTL-SDR Blog: about](https://www.rtl-sdr.com/about-rtl-sdr/).
 
 ### Salt
 

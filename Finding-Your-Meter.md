@@ -17,6 +17,8 @@ You need two things from the meter box: the **transmitter ID** and a **photo of 
 
 ## 2. Open it safely
 
+**Look and photograph only.** Wear gloves and lift the lid gently. If the box looks unsafe, leave it closed and ask your utility for help. Leave the meter, transmitter and cables in place, and replace the lid afterwards.
+
 Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 
 1. [ ] **Put gloves on before you touch the lid.**
@@ -32,7 +34,7 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 > **If you're bitten, get help.** Call **triple zero (000)** in an emergency. Healthdirect has first-aid guidance for [spider bites](https://www.healthdirect.gov.au/spider-bites) and [snake bites](https://www.healthdirect.gov.au/snake-bites). You can also call healthdirect on 1800 022 222 for advice.
 
 > [!CAUTION]
-> **Do NOT remove, open, unplug, move or tap the transmitter or the meter.** They belong to your water utility. Just look and take photos. Then put the lid back.
+> **Leave the transmitter, meter and cables in place.** They belong to your utility. Look and photograph only, then replace the box lid. The later water-use check means running a household tap, not tapping this equipment.
 
 ## 3. Work out which style you have
 
@@ -50,7 +52,7 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/tested-transmitter.jpg" alt="Photo of the tested white cylindrical Taggle transmitter hose-clamped to a water pipe in Gladstone, with its ID blurred" width="360">
 
-*The tested transmitter in Gladstone, QLD (ID blurred).*
+*The one verified transmitter, in Gladstone, QLD. Its exact model is unknown; identifying details are covered. Similar-looking units may work differently.*
 
 ### Things that are *not* supported
 
@@ -80,7 +82,7 @@ There are usually **several numbers** in the box. You want the one on the **tran
 | **Transmitter ID** | Transmitter label, often written `ID:xxxxxx`, about six digits (e.g. fictional `123456`) | **Yes.** This goes in `meter_ids`. |
 | Meter serial number | Stamped on the meter body or dial face | No. It identifies the meter hardware. |
 | Barcode serial | Under a barcode on the label | No, unless it matches the `ID:` number |
-| Register reading | The rolling digits on the dial | No. But photograph it for [calibration](Calibration). |
+| Dial reading (register reading) | The rolling digits on the dial | No. But photograph it for [calibration](Calibration). |
 
 > [!TIP]
 > **Why the ID matters:** every transmitter sends its ID in each radio message. ha-taggle uses it to pick out *your* meter from any others it hears. The ID is a whole number from 0 to 1,048,575 (it fits in 20 bits).
@@ -88,7 +90,7 @@ There are usually **several numbers** in the box. You want the one on the **tran
 ## 5. Take your photos
 
 - [ ] **Transmitter label**, close up, sharp and readable.
-- [ ] **The whole dial face**, including the printed units (kL, m³ or L). Keep the photo, because the timestamp helps later.
+- [ ] **The whole dial face**, including printed units (kL, m³ or L), multipliers and decimal digits. Keep the original photo and its time. A pre-installation photo alone cannot be used for manual calibration: you need the matching `meter_count` observation with no intervening water use. [Take fresh aligned readings](Calibration#step-2-take-two-aligned-readings) once reception works.
 - [ ] Photos of the whole box layout, in case you need help.
 
 > [!WARNING]
@@ -96,19 +98,24 @@ There are usually **several numbers** in the box. You want the one on the **tran
 
 ## Label unreadable?
 
-Faded labels are common. Use the [scan and tap test](First-Scan-and-Tap-Test) to find which ID responds when you run water. If you're still unsure, ask your utility. Never keep someone else's ID in your configuration.
+If the label is unreadable, continue installation with `meter_ids: []` in add-on options or `"meter_ids": []` in Docker JSON. Use the [scan and water-use check](First-Scan-and-Tap-Test) to help identify your transmitter, or ask your utility. Configure only your own confirmed ID before normal use. Never leave fictional `123456` or an unconfirmed candidate configured.
 
 ## Technical detail: scanning for an ID
 
-With your config prepared, scan for at least **65 minutes** (a transmitter may send only once an hour):
+With your config prepared, scan for **65 minutes** to cover a typical hourly opportunity. Reception is not guaranteed. Stop any existing receiver process/service first. Docker commands run from the cloned `ha-taggle` directory:
 
 ```sh
 # Starts rtl_sdr automatically:
 taggle-rx --config config.json --scan 65
 
-# Docker:
+# Docker: stop normal reception before taking the USB receiver
+docker compose stop taggle
 docker compose run --rm taggle --config /config/options.json --scan 65
+# After the scan ends, edit config.json to keep only your confirmed ID
+docker compose up -d taggle
 ```
+
+For Python, stop the foreground scan with **Ctrl+C**, then run `taggle-rx --config config.json` without `--scan` to return to normal reception. Add-on users set `scan_minutes: 65`, Save and Start/Restart, then return to `0`, Save and Start/Restart after confirming their ID. Never put `scan_minutes` in standalone JSON.
 
 An empty `meter_ids` list is allowed for scanning. Each valid frame prints one JSON object containing ID, SNR and signal level. Counts appear **only for configured IDs with clear frames**; missing counts in an unconfigured scan do not establish encryption. Scan makes **no MQTT connection**, writes **no state or log files**, and stops at the time limit. Verify your own label and use the [tap test](First-Scan-and-Tap-Test) before keeping a candidate configured; hearing an ID does not establish ownership.
 

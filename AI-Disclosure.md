@@ -11,11 +11,11 @@
 | **A human** | Chose the goals, captured and confirmed the signal from their **own** meter, checked results against the physical dial, and approved every change |
 
 > [!WARNING]
-> Treat ha-taggle like any other experimental code: **read it before you trust it.**
+> ha-taggle remains experimental. Compare usage with changes on your physical meter's dial over several days. If they disagree, check [calibration](Calibration) and [reception](Troubleshooting) before relying on the result.
 
 ## What it cost (as of 2 November 2026)
 
-| | Model calls | Tokens processed | of which cached re-reads | Output tokens |
+| Agent | Model calls | Tokens processed | of which cached re-reads | Output tokens |
 | --- | ---: | ---: | ---: | ---: |
 | Claude (incl. sub-agents) | ~380 | ~57.5 M | ~56.5 M | ~0.21 M |
 | Codex | ~685 | ~61.8 M | ~59.7 M | ~0.55 M (incl. ~0.18 M reasoning) |

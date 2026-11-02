@@ -11,7 +11,7 @@
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/tested-transmitter.jpg" alt="Tested cable-connected transmitter in Gladstone, with ID blurred" width="360">
 
-*Real photo of the tested Gladstone transmitter; ID blurred.*
+*The one verified transmitter, in Gladstone, QLD. Its exact model is unknown; identifying details are covered. Similar-looking units may work differently.*
 
 ## Real-hardware VM test — 2 November 2026
 
@@ -33,11 +33,11 @@ This checked the Docker installation and Home Assistant discovery using live rad
 - In the hour overlapping a separate long-running receiver, the counts matched exactly: **4 pulses = 4 pulses**. That is a one-hour check, not a billing-accuracy claim.
 - **Four other meters** were heard within about **20 minutes**. Today's neighbourhood aggregates were **unknown**, as [expected](Neighbourhood-Comparison#who-qualifies-for-today): they require **three qualifying neighbours**, not merely three heard IDs.
 
-<img src="https://raw.githubusercontent.com/wiki/Spicynostalgia/ha-taggle/images/real-card-light.png" alt="Real first-hour Taggle card data with meter ID redacted to fictional 123456" width="552">
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-light.png" alt="Real first-hour Taggle card data with meter ID redacted to fictional 123456" width="552">
 
-*Real first-hour card data, with the meter ID redacted to fictional `123456`: 35 pulses last hour and 30.09 dB SNR. This screenshot is a different interval from the 4-pulse overlap check above.*
+*Real data from the one tested transmitter, before calibration. Usage is shown in **pulses**, with fictional transmitter ID `123456`: 35 pulses last hour and 30.09 dB SNR. This is a different interval from the 4-pulse overlap check above.*
 
-<img src="https://raw.githubusercontent.com/wiki/Spicynostalgia/ha-taggle/images/real-device.png" alt="Real Home Assistant MQTT device page, ID redacted to Taggle 123456, with usage sensors and diagnostics" width="800">
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-device.png" alt="Real Home Assistant MQTT device page, ID redacted to Taggle 123456, with usage sensors and diagnostics" width="800">
 
 *Real Home Assistant device page: MQTT device “Taggle 123456”, usage sensors and diagnostics. ID redacted to `123456`. The `card-light`, `card-dark`, `card-mobile` and `card-multi` previews elsewhere use synthetic data.*
 
@@ -45,4 +45,4 @@ The [Docker guide](Installing-with-Docker) follows this tested sequence. The [ad
 
 ## Help expand the working reports
 
-Please [open an issue](https://github.com/Spicynostalgia/ha-taggle/issues) for other models or councils. Include your council, whether reception and usage worked, a label photo **with the ID and identifying barcode blurred**, frame length and SNR. A PR updating the working reports is welcome. Do not post your real meter ID, private logs or configuration. See [Reporting compatibility](Reporting-Compatibility) and [Is my area covered?](Is-My-Area-Covered).
+Please [open an issue](https://github.com/Spicynostalgia/ha-taggle/issues) for other models or councils. Include your council, whether reception and usage worked, a label photo **with the ID and identifying barcode blurred**, frame length and SNR if known; unknown is fine. A PR updating the working reports is welcome. Do not post your real meter ID, private logs or configuration. See [Reporting compatibility](Reporting-Compatibility) and [Is my area covered?](Is-My-Area-Covered).

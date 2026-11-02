@@ -8,7 +8,9 @@ So far ha-taggle is confirmed on **one** transmitter. Every report, **including 
 
 ## What to include
 
-Copy this template into your issue:
+**Working or stuck? Report your result.** The useful minimum is your ha-taggle version, installation method, council or utility, USB receiver model and what you saw: usage received, ID heard without usage, or nothing heard. Frame length and signal details are optional; **unknown is fine**. Follow the [sharing checklist](Reporting-Compatibility#what-not-to-include) before posting.
+
+Copy this template into your issue and fill in what you know:
 
 ```markdown
 **Council / utility:** e.g. Example Regional Council, QLD
@@ -21,13 +23,13 @@ Copy this template into your issue:
 **Dongle:** e.g. RTL-SDR Blog V4
 **Antenna and placement:** e.g. stock dipole, 8 cm arms, window 15 m from meter
 **Frequency and gain:** e.g. 922200000, 40
-**ha-taggle version and install type:** e.g. 0.2.0 add-on
-**Tap test passed?** yes / no / not tried
-**Photo:** transmitter with ID and barcodes BLURRED
+**ha-taggle version and install type:** e.g. 0.2.1 add-on
+**Water-use check:** matched / inconclusive / not tried
+**Photo (optional):** transmitter with ID, serial numbers and barcodes covered
 ```
 
 > [!TIP]
-> **How do I find the frame length?** Check the add-on log or `--scan` output. If you see `counts` for your configured ID, it's a clear frame (18 or 21 bytes). If usage stays unavailable while `last_seen` updates, it's probably 24-byte encrypted. Say "unknown" if you're not sure.
+> **Frame length: unknown is fine.** Report it only if explicitly shown in a privately inspected decoded summary. Release 0.2.1's normal log and scan do not print byte length. `counts` for a configured ID establish a supported clear format, but do not distinguish 18 from 21 bytes. Missing counts for an unconfigured scan ID establish neither format nor encryption. Do not enable broad logging or upload private JSONL or scan output to fill this field. See [supported formats](Hardware-and-Antennas#technical-detail-transmitter-support).
 
 ## What NOT to include
 
@@ -57,6 +59,6 @@ When quoting a log line, replace the ID with `123456`.
 
 - [ha-taggle issues](https://github.com/Spicynostalgia/ha-taggle/issues)
 - [GitHub Docs: creating an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue)
-- [ha-taggle README: tested hardware](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#tested-hardware)
+- [Tested hardware](Tested-Hardware)
 - [Is my area covered?](Is-My-Area-Covered)
 - [Contributing](Contributing)

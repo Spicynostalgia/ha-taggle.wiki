@@ -1,13 +1,13 @@
 # Python CLI
 
-Run ha-taggle directly as a Python program. This suits **Home Assistant Core** users, developers, and anyone replaying their own recordings. Most people should use the [add-on](Installing-the-Add-on) or [Docker](Installing-with-Docker) instead.
+Run ha-taggle directly as a Python program. This suits developers, existing **Home Assistant Core** users (a legacy installation method), and anyone replaying their own recordings. Most people should use the [add-on](Installing-the-Add-on) or [Docker](Installing-with-Docker) instead.
 
 > [!TIP]
 > **What you'll need**
 > - [ ] **Linux**
 > - [ ] **Python 3.11, 3.12 or 3.13**
 > - [ ] The `rtl_sdr` program from an RTL-SDR driver. For the V4, install the [RTL-SDR Blog driver](https://github.com/rtlsdrblog/rtl-sdr-blog) as the [V4 guide](https://www.rtl-sdr.com/V4/) describes.
-> - [ ] The DVB TV driver released if it holds the dongle (see [Docker driver troubleshooting](Installing-with-Docker#device-busy-release-the-dvb-tv-driver))
+> - [ ] The DVB TV driver released if it holds the USB receiver (see [Docker driver troubleshooting](Installing-with-Docker#device-busy-release-the-dvb-tv-driver))
 > - [ ] An MQTT broker
 
 ## Install
@@ -15,7 +15,7 @@ Run ha-taggle directly as a Python program. This suits **Home Assistant Core** u
 On Debian/Ubuntu install venv support first:
 
 ```sh
-sudo apt install python3-venv
+sudo apt install python3-venv git
 ```
 
 Python **3.14 is excluded**: the pinned NumPy/SciPy versions have no CPython 3.14 wheels. NumPy, SciPy, Paho MQTT and timezone data are pinned in [requirements.txt](https://github.com/Spicynostalgia/ha-taggle/blob/main/addon/requirements.txt).
@@ -23,11 +23,18 @@ Python **3.14 is excluded**: the pinned NumPy/SciPy versions have no CPython 3.1
 ```sh
 git clone https://github.com/Spicynostalgia/ha-taggle.git
 cd ha-taggle
+git checkout --detach 3987db6
+python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
 pip install .
 cp config.example.json config.json
+chmod 600 config.json
 ```
+
+These commands select release **0.2.1**. Check `python3 --version` shows **3.11–3.13** before creating the environment. Run these commands in a terminal on the receiver host.
+
+Run `pip show ha-taggle` inside this environment to check the installed receiver version.
 
 A **[virtual environment](https://docs.python.org/3/library/venv.html)** (`venv`) keeps ha-taggle's libraries separate from your system's Python.
 
@@ -43,7 +50,7 @@ Installing gives you two commands.
 | Command | What it does |
 | --- | --- |
 | `taggle-rx` | The receiver. It decodes radio and publishes to MQTT. |
-| `taggle-calibrate` | A helper that works out litres per count from your readings. See [Calibration](Calibration). |
+| `taggle-calibrate` | A helper that works out litres per pulse from your readings. See [Calibration](Calibration). |
 
 ### `taggle-rx` options
 
@@ -52,9 +59,13 @@ Installing gives you two commands.
 | `--config FILE` | **Required.** Your JSON config. |
 | `--scan MINUTES` | Scan mode: print heard IDs and SNR, no MQTT, no disk writes (up to 1440 minutes) |
 | `--input FILE` | Read a `.cu8` recording, or `-` for standard input, instead of starting `rtl_sdr` |
-| `--start-utc TIME` | Time of the first sample in a file, e.g. `2026-01-01T00:00:00Z` |
+| `--start-utc TIME` | **Required for a named `--input` file.** Offset-aware ISO timestamp for its first sample, e.g. `2026-01-01T00:00:00Z`. For live stdin, timestamps default to the incoming stream's wall-clock timing. |
 
 ## Examples
+
+Prefer `taggle-rx --config config.json`: it starts `rtl_sdr` with your configured device, frequency, sample rate and gain. Stop any existing receiver process or service before scanning; only one program can use the USB receiver. Stop a foreground scan with **Ctrl+C**, then start normal mode without `--scan`.
+
+In the advanced pipeline below, the options **before `|`** control acquisition. Change `-d`, `-f`, `-s` and `-g` there rather than in JSON. The supported sample rate remains `2400000`.
 
 ```sh
 # Find your meter: listen for 65 minutes
@@ -64,7 +75,7 @@ taggle-rx --config config.json --scan 65
 taggle-rx --config config.json
 
 # Pipe from rtl_sdr yourself
-rtl_sdr -f 922200000 -s 2400000 -g 40 - | taggle-rx --config config.json --input -
+rtl_sdr -d 0 -f 922200000 -s 2400000 -g 40 - | taggle-rx --config config.json --input -
 
 # Replay your own recording of your own meter
 taggle-rx --config config.json --input own-meter.cu8 --start-utc 2026-01-01T00:00:00Z

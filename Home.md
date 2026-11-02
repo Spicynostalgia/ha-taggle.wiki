@@ -1,19 +1,24 @@
 # ha-taggle wiki
 
-**ha-taggle reads your own Taggle smart water meter's radio signal and shows your water use in Home Assistant.**
+**ha-taggle brings hourly water-use updates from supported Taggle transmitters into Home Assistant.**
 
-It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decodes the meter's hourly radio message. The readings go to Home Assistant over [MQTT](Glossary#mqtt), and a dashboard card shows them. ha-taggle is **receive-only**: it listens and never sends anything to the meter.
+It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mqtt), a service that passes messages to Home Assistant. Everything runs locally. ha-taggle only listens; it never sends anything to the meter.
 
-<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="The Taggle dashboard card in a light theme, showing fictional hourly water usage and a 48-hour history chart" width="552">
+> [!IMPORTANT]
+> **The transmitter does not send the reading on your meter's dial.** It sends a wrapping pulse counter with an unknown starting value and an unknown number of litres per pulse. ha-taggle's `meter_count` is a different value again: it adds recovered hourly pulse differences. Neither value is the dial reading. In release **0.2.1**, [manual calibration](Calibration) converts usage differences to litres; it does not reconstruct the absolute dial reading. Guided calibration is not released. Never assume one pulse equals one litre.
 
-*Dashboard preview made with synthetic data and fictional meter IDs.*
+**[Start here: check your meter](Is-My-Area-Covered)** before buying hardware. Only one transmitter has been verified: Gladstone, QLD, with an RTL-SDR Blog V4. Other transmitters and areas are unverified.
+
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-light.png" alt="Real Taggle card before calibration, showing pulses and fictional transmitter ID 123456" width="552">
+
+*Real data from the one tested transmitter, before calibration. Usage is shown in **pulses**. The transmitter ID has been replaced with fictional `123456`.*
 
 > [!WARNING]
 > **This project is experimental (version 0.2.1).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
 
 ## Who is it for?
 
-- You already run [Home Assistant](https://www.home-assistant.io/installation/).
+- You want water-use updates in Home Assistant. If you have not installed it yet, finish its [installation guide](https://www.home-assistant.io/installation/) and onboarding, then return here.
 - Your water comes through a meter fitted with a **Taggle** radio transmitter. Several Australian councils use them.
 - You'd like hourly water use on your own dashboard, not just in the council's portal.
 - You've **never used a radio receiver before**. That's fine. This wiki assumes you haven't.
@@ -23,8 +28,14 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 - Water use for each hour, plus a running total for today, from supported "clear" (unencrypted) transmitters.
 - Litres, and a water total for the Home Assistant [Energy dashboard](Energy-Dashboard), once you [calibrate](Calibration).
 - A [dashboard card](Dashboard-Card) with a 48-hour chart, light and dark themes, and support for several meters.
-- An optional, anonymous [comparison with nearby homes](Neighbourhood-Comparison).
+- An approximate [comparison with nearby meters](Neighbourhood-Comparison), **on by default**. Neighbour litres are estimates, using assumed litres per pulse. Set `neighbourhood: false` in the receiver and restart it to stop collection; hiding the card row only changes the display.
 - Everything runs on your own computer. Nothing is sent to the cloud.
+
+## Your first setup
+
+[Check your meter](Is-My-Area-Covered) → [Gather equipment](Hardware-and-Antennas) → [Choose an installation route](Getting-Started#which-install-method-should-i-use) → [Receive a reading and check ownership](First-Scan-and-Tap-Test) → [Calibrate](Calibration).
+
+Allow time to set up the receiver, wait up to an hour for a reading, then calibrate over normal water use. Home Assistant or MQTT may take extra time if they are new to you.
 
 ## I want to…
 
@@ -38,7 +49,7 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 | Install it on Home Assistant OS | [Installing the add-on](Installing-the-Add-on) |
 | Install it with Docker | [Installing with Docker](Installing-with-Docker) |
 | Run it from the command line | [Python CLI](Python-CLI) |
-| Check I'm receiving *my* meter | [First scan and tap test](First-Scan-and-Tap-Test) |
+| Check I'm receiving *my* meter | [First scan and water-use check](First-Scan-and-Tap-Test) |
 | Put it on my dashboard | [Dashboard card](Dashboard-Card) |
 | Turn "pulses" into litres | [Calibration](Calibration) |
 | Track water in the Energy dashboard | [Energy dashboard](Energy-Dashboard) |
@@ -55,16 +66,17 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 ## Ground rules
 
 > [!IMPORTANT]
-> - **Only receive your own meter.** Configure only the transmitter ID that belongs to your property.
-> - **Never touch, open, unplug or move the transmitter or meter.** They belong to your water utility.
-> - Encrypted (24-byte) meters show only their ID and signal strength. The project **will not** try to break their encryption.
+> - **Configure only your own transmitter ID** for individual usage. Use the ID that belongs to your property.
+> - **Look and photograph only. Leave the transmitter, meter and cables in place.** They belong to your water utility.
+> - Encrypted (24-byte) meters show only their ID and signal strength. Usage is not available from these messages.
 > - ha-taggle is unofficial. It is **not affiliated** with Taggle Systems or any council or utility.
 
 
-## Further reading
+## Optional background
 
 - [ha-taggle README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md): the beginner front door; technical detail lives in this wiki
 - [Add-on documentation](https://github.com/Spicynostalgia/ha-taggle/blob/main/addon/DOCS.md)
 - [Taggle Systems: products](https://taggle.com/products/)
 - [Home Assistant: MQTT integration](https://www.home-assistant.io/integrations/mqtt/)
+- [AI disclosure](AI-Disclosure): authorship and estimated resource use
 - [RTL-SDR Blog: about RTL-SDR](https://www.rtl-sdr.com/about-rtl-sdr/)

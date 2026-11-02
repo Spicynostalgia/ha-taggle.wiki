@@ -4,7 +4,7 @@
 
 - [Home](Home)
 - [Getting started](Getting-Started)
-- [Is my area covered?](Is-My-Area-Covered)
+- [Check your meter](Is-My-Area-Covered)
 - [Finding your meter](Finding-Your-Meter)
 - [Hardware and antennas](Hardware-and-Antennas)
 - [Tested hardware](Tested-Hardware)
@@ -14,7 +14,7 @@
 - [Installing the add-on](Installing-the-Add-on)
 - [Installing with Docker](Installing-with-Docker)
 - [Python CLI](Python-CLI)
-- [First scan and tap test](First-Scan-and-Tap-Test)
+- [Receive a reading and check ownership](First-Scan-and-Tap-Test)
 
 **Using it**
 
@@ -23,7 +23,7 @@
 - [Energy dashboard](Energy-Dashboard)
 - [Neighbourhood comparison](Neighbourhood-Comparison)
 
-**Reference**
+**Reference and optional background**
 
 - [Entities reference](Entities-Reference)
 - [Configuration reference](Configuration-Reference)

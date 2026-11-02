@@ -2,7 +2,7 @@
 
 ### Will this work with my meter?
 
-Maybe. It's been confirmed on **one** transmitter, in Gladstone, QLD. If yours is a clear-format Taggle near 922 MHz, it has a good chance. Encrypted Taggles give ID and signal only. NB-IoT models don't work at all. See [Is my area covered?](Is-My-Area-Covered)
+Compatibility is unverified beyond **one** transmitter in Gladstone, QLD, tested with an RTL-SDR Blog V4. Check [your transmitter](Is-My-Area-Covered) and the [tested setup](Tested-Hardware) before buying anything. Council name and appearance do not confirm support. A reception test is needed to find out whether your transmitter provides usable pulses. Encrypted messages provide ID and signal information only; NB-IoT models cannot be received.
 
 ### Is this legal?
 
@@ -18,23 +18,23 @@ No. The transmitter sends about **once an hour**, so the fastest you'll know is 
 
 ### Why pulses and not litres?
 
-The transmitter counts pulses from the meter. How many litres one pulse represents depends on your meter, so you measure it once. See [Calibration](Calibration).
+The transmitter sends a wrapping pulse counter, with an unknown starting offset and unknown litres per pulse. Release 0.2.1 uses manual calibration to convert usage differences to litres. It does not reconstruct the dial reading. See [Calibration](Calibration).
 
 ### Why doesn't `meter_count` match the dial on my meter?
 
-`meter_count` is ha-taggle's own running total of the hours it actually heard. It starts small (the first couple of hours heard) when you install. The dial counts since the meter was installed.
+`meter_count` adds recovered hourly pulse differences, starting with the first two recoverable intervals. It is different from both the wrapping raw radio counter and the physical dial reading. The dial shows a volume accumulated since the meter was installed.
 
 ### Why are some hours missing?
 
-Radio messages get missed: interference, a car parked over the box, or the computer being busy. ha-taggle **doesn't guess** missing water. Gaps show as dashed bars.
+Radio messages can be missed through interference or a busy computer. Each clear message carries enough counters for two intervals, so a later frame can recover a single missed transmission. Longer gaps may remain incomplete. Only **unrecovered intervals** are omitted; the card shows them as dashed bars.
 
 ### Can I decode my neighbour's meter?
 
-Don't. Configure only your own ID. The optional [neighbourhood comparison](Neighbourhood-Comparison) gives anonymous averages without anyone's ID being stored or shown.
+Don't. Configure only your own ID. [Neighbourhood comparison](Neighbourhood-Comparison) is on by default and publishes group figures. Default logging keeps neighbour IDs out of saved state and MQTT; scans print heard IDs, and explicitly enabling both logging options writes them to private JSONL summaries.
 
 ### Will you add support for encrypted meters?
 
-**No.** The project will not attack encryption. Encrypted meters show their ID and signal only.
+Encrypted messages provide ID and signal information only. The project is receive-only and does not decrypt their contents.
 
 ### Does it need the internet?
 
@@ -46,7 +46,7 @@ Usually yes, on a Pi 4 or 5. ha-taggle processes millions of samples per second,
 
 ### Can I use one dongle for ha-taggle and something else (ADS-B, rtl_433)?
 
-Not at the same time. One program owns the dongle. Buy a second one.
+Not at the same time. One program owns the USB receiver. Buy a second one.
 
 ### I have two properties or a granny flat with two meters.
 
@@ -54,11 +54,11 @@ Put both IDs in `meter_ids` (if both are yours and in range), then show both on 
 
 ### Is the neighbourhood comparison accurate?
 
-It's indicative only. It reflects homes your antenna can hear, assumes they use the same litres per pulse, and partial days stay partial. See the [caveats](Neighbourhood-Comparison#caveats-read-before-you-compare).
+It is a rough comparison of meters your antenna can hear, not a ranking of household efficiency. Neighbour litres per pulse are unknown; displayed litres use an assumption, and partial days stay partial. See the [caveats](Neighbourhood-Comparison#caveats-read-before-you-compare).
 
 ### How do I turn off the neighbourhood comparison?
 
-Set `neighbourhood: false` and restart. That deletes the stored neighbour data.
+Follow the [off-switch instructions](Neighbourhood-Comparison#turning-it-off) for your installation. Disabling collection and restarting the receiver deletes stored neighbour data. Hiding the card row only changes the display.
 
 ### Is this made by Taggle or my council?
 

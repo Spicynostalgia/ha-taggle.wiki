@@ -10,6 +10,8 @@
 3. [ ] Open your meter box and look for a Taggle label ([how to do it safely](Finding-Your-Meter)).
 4. [ ] If you're unsure, phone your council and ask whether **your property** has a Taggle transmitter.
 
+Before buying, confirm Taggle at **your property** and check the label for **NB-IoT**. A portal or a matching appearance is not proof. After installation, a reception test must establish whether your own configured transmitter supplies usable pulses; the scan checks decoded messages near the supported channel, not all Taggle frequencies.
+
 ## Reported working
 
 | Council | State | Transmitter | Result |
@@ -27,8 +29,8 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Council / utility | State | Public source |
 | --- | --- | --- |
 | Gladstone Regional Council | QLD | [Inside Water: staged rollout](https://insidewater.com.au/smart-water-metering-gladstone-taggle/) |
-| Mackay Regional Council (meters since 2013) | QLD | [Taggle case studies](https://taggle.com/category/case-studies/) |
-| Logan City Council / Logan Water (selected areas, including Bannockburn) | QLD | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Mackay Regional Council (meters since 2013) | QLD | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Logan City Council / Logan Water (selected areas, including Bannockburn) | QLD | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
 | Southern Downs Regional Council (Warwick, Stanthorpe) | QLD | [Taggle: staged installations](https://taggle.com/smart-water-meters-saving-dollars-and-drops-in-southern-downs/) |
 | Douglas Shire Council | QLD | [Council Magazine: rollout announcement](https://councilmagazine.com.au/douglas-shire-council-makes-the-switch-to-smart-water-metering/) |
 | Longreach Regional Council | QLD | [Taggle: community rollout](https://taggle.com/community-embraces-water-security-in-longreach/) |
@@ -41,10 +43,10 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Armidale Regional Council | NSW | [Rollout decision, published on Taggle's site](https://taggle.com/armidale-regional-council-to-roll-out-smart-water-meters/). The article itself doesn't name the supplier. |
 | Queanbeyan-Palerang Regional Council | NSW | [Taggle: rollout announcement](https://taggle.com/securing-water-for-growing-population-in-queanbeyan-palerang-regional-council/) |
 | Narromine Shire Council | NSW | [Taggle: smart metering and district monitoring](https://taggle.com/transforming-regional-water-management-with-dmas/) |
-| Narrabri Shire Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
-| Lithgow City Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
-| Mid-Western Regional Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
-| Gunnedah Shire Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Narrabri Shire Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Lithgow City Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Mid-Western Regional Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Gunnedah Shire Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
 | Leeton Shire Council | NSW | [Council: Taggle project](https://www.leeton.nsw.gov.au/Council-Services/Water-and-Wastewater/Smart-Water-Meters); [Utility Magazine: rollout and portal](https://utilitymagazine.com.au/smart-water-meters-and-customer-portals-provide-council-community-and-environmental-benefits/) |
 | GWMWater (Grampians Wimmera Mallee Water) | VIC | [Taggle: rural meter replacement program](https://taggle.com/gwmwater-are-preparing-for-round-two/) |
 | Nhulunbuy Corporation | NT | [Corporation: 2022 rollout and FAQ](https://ncl.net.au/our-community/news/2022/roll-out-taggle-systems-smart-metering-solution-and-faq) |

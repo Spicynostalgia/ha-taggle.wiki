@@ -1,37 +1,43 @@
-# First scan and tap test
+# First scan and water-use check
 
-Two checks prove you're receiving **your** meter:
-
-1. **The scan** shows which transmitters your radio can hear.
-2. **The tap test** runs a known amount of water, so you can see your meter respond.
+Use a scan to find nearby transmitters, then a **water-use check** to help confirm which one is yours. Check the transmitter label where possible; signal strength alone does not establish ownership. The check uses your **household tap**: leave the meter and transmitter untouched.
 
 > [!TIP]
 > **What you'll need**
-> - [ ] ha-taggle installed ([add-on](Installing-the-Add-on), [Docker](Installing-with-Docker) or [Python](Python-CLI))
-> - [ ] The antenna in its best spot ([placement tips](Hardware-and-Antennas#placement))
+> - [ ] ha-taggle 0.2.1 installed ([add-on](Installing-the-Add-on), [Docker](Installing-with-Docker) or [Python](Python-CLI))
+> - [ ] The antenna connected and positioned ([placement tips](Hardware-and-Antennas#placement))
 > - [ ] **65 minutes** for the scan
-> - [ ] A 10 L bucket, for the tap test
-> - [ ] Nobody else using water during the tap test
+> - [ ] A 10 L bucket and nobody else using water during the water-use check
 
 ## Part 1: The scan
 
 ### Why 65 minutes?
 
-Transmitters send only **about once an hour**. A 65-minute scan makes sure you catch at least one message, with a few minutes spare.
+Transmitters typically send about once an hour. Scan for 65 minutes to cover an expected hourly transmission opportunity. Messages can still be missed, and other channels or transmitter types may not be supported.
 
 ### Start a scan
 
-| Install | How |
-| --- | --- |
-| Add-on | Set `scan_minutes: 65` (and `meter_ids: []` if you don't know your ID). Save, then restart. Watch the **Log** tab. |
-| Docker | `docker compose run --rm taggle --config /config/options.json --scan 65` |
-| Python | `taggle-rx --config config.json --scan 65` |
+**Stop normal reception first. Only one program can use the USB receiver.**
 
-Scan mode **doesn't** connect to MQTT, create entities, or write state/log files. It stops on its own when the time is up.
+- **Add-on:** on **Configuration**, set `scan_minutes: 65` and use `meter_ids: []` if you do not know your ID. Keep other options. Click **Save**, then **Restart** (or **Start** if stopped) on **Info**. Watch **Log**.
+- **Docker:** run the following from the cloned `ha-taggle` directory:
+
+  ```sh
+  docker compose stop taggle
+  docker compose run --rm taggle --config /config/options.json --scan 65
+  ```
+
+- **Python:** stop the existing receiver process or service, then run:
+
+  ```sh
+  taggle-rx --config config.json --scan 65
+  ```
+
+**Ctrl+C stops a foreground scan early.** Scan mode makes no MQTT connection, creates no entities and writes no state or log files. It stops when the time is up; it does not switch to normal reception automatically.
 
 ### Read the output
 
-Each valid message prints one line. This is a **made-up example**:
+Each valid message prints one line. This is a fictional **0.2.1** example:
 
 ```json
 {"meter_id": 123456, "snr_median_db": 12.4, "signal_level_dbfs": -43.2}
@@ -39,52 +45,56 @@ Each valid message prints one line. This is a **made-up example**:
 
 | Field | Meaning |
 | --- | --- |
-| `meter_id` | The transmitter ID it heard |
-| `snr_median_db` | **[SNR](Glossary#snr)**, signal-to-noise ratio in decibels. Higher is better. |
+| `meter_id` | The transmitter ID heard |
+| `snr_median_db` | **[SNR](Glossary#snr)**, signal-to-noise ratio in decibels. Higher is better for comparing positions. |
 | `signal_level_dbfs` | Signal level in **[dBFS](Glossary#dbfs)**. Closer to 0 means stronger. |
 | `counts` | Raw counters. Shown **only** for IDs already in `meter_ids`, and only for clear (unencrypted) messages. |
 
+Release 0.2.1's scan has **no timestamp or byte-length field**. Missing `counts` for an unconfigured ID does not establish encryption. Counts for your configured ID establish a supported clear format, but not whether it is 18 or 21 bytes. See [supported formats and field-test limits](Hardware-and-Antennas#technical-detail-transmitter-support) and [Protocol](Protocol).
+
 > [!NOTE]
-> **Is my SNR good enough?** There's no proven "good" number yet. The SNR here is measured *after* decoding (a "despread correlation" estimate), not straight off the antenna. The automated tests check test signals exceed 5 dB, but that's a test setting, not a rule. The real test is: **do you get a valid message every hour?** Use SNR to compare antenna positions.
+> **Is my SNR good enough?** There is no proven threshold. This is an estimate measured after decoding, not straight off the antenna. Generated tests use 5 dB as a test setting, not a reception rule. Judge whether your own transmitter is received consistently over several hourly opportunities.
 
 > [!IMPORTANT]
-> You'll probably hear **other people's meters** too. That's normal: radio goes everywhere. Hearing an ID doesn't make it yours. Only ever configure your own.
+> Scan output can contain **other people's IDs**. Keep it private. Hearing an ID does not make it yours; configure only your own transmitter.
 
 ### Nothing heard?
 
-1. [ ] Check the antenna is screwed on and the USB light is on.
-2. [ ] Move the antenna to a window facing the meter, or higher up.
-3. [ ] Use the USB extension to get the dongle away from the computer.
-4. [ ] Try `gain: 49`. If things get *worse*, the receiver is overloading, so go back down.
-5. [ ] Wait another **full 65 minutes** after each change.
-6. [ ] Still nothing? Your area may use a different channel, or a mobile-network meter. See [Troubleshooting](Troubleshooting).
+1. Check startup now: the receiver should be detected and the log should show `Reading samples in async mode...`. A V4 can also show `RTL-SDR Blog V4 Detected`. A USB light is not a reliable detection check. Fix errors before waiting.
+2. Check the antenna connection. Move it to a window facing the meter or higher up.
+3. Use the USB extension to move the receiver away from the computer.
+4. Try gain 49; reduce it if reception gets worse. Add-on: **Save → Restart**. Docker: edit `gain` in `config.json`; the next scan command reads it. Python: stop and rerun the scan after editing.
+5. Once startup is healthy, compare reception over a full **65 minutes** after each change. Scan mode can remain silent between decoded frames; 0.2.1 has no listening heartbeat.
+6. Still nothing? Check [Troubleshooting](Troubleshooting) for USB, channel and mobile-network-meter checks.
 
-## Part 2: The tap test
+## Part 2: The water-use check
 
-The tap test proves an ID is yours. Do it even if your label is perfectly readable. It also confirms the counts work.
+This provides evidence about ownership and usable pulses. It is **not proof of ownership or litre calibration**. If the label is unreadable, ask your utility to confirm the transmitter ID when the result is uncertain.
 
-1. [ ] Put your ID (or best guess) in `meter_ids` and set `scan_minutes: 0`. Save and restart. This is normal mode.
-2. [ ] Wait for a normal reading. `last_seen` updates. Note the time and the `last_hour` value.
-3. [ ] Make sure **nothing else is using water**: no washing machine, irrigation or toilet refills.
-4. [ ] Fill a **10 L bucket twice** (20 L total). Note the time.
-5. [ ] Wait for the **next** hourly reading. `last_hour` should jump.
-6. [ ] If the jump looks split, check the reading after that too. Your water may straddle two radio hours.
-7. [ ] Reuse the water on the garden.
+1. Put only your own ID (or the candidate you are checking) in `meter_ids`, replacing fictional `123456`. Return to normal mode using Part 3 below.
+2. Open **Settings → Devices & services → MQTT → Devices → Taggle 123456** (your ID). Wait for **Last seen**, under Diagnostics, to update. Note its time and **Last hour** pulses.
+3. Stop other water use: washing machine, irrigation and toilet refills included.
+4. Fill a **10 L bucket twice** (20 L total) from a household tap. Note the time and reuse the water.
+5. Look for corresponding usage at the next update; check the following update too if the draw straddled two intervals. It need not exceed the previous hour's usage.
 
 > [!NOTE]
-> **Don't expect "20".** Until you [calibrate](Calibration), the numbers are **pulses**, not litres. You're just looking for a clear rise that lines up with your bucket test.
+> **Do not expect “20”.** Until [calibration](Calibration), these are **pulses**, not litres. A 20 L draw may be too small for a clear result at an unknown pulse size. No visible change is inconclusive. Repeat during normal water use; do not keep running water to force a result.
 
-**Testing a guess from an unreadable label?** Repeat the test at a different time. A strong signal alone doesn't prove it's yours. Your meter is the one whose counts rise when *you* run water. If it doesn't match, remove that ID.
+Repeat uncertain identification at another time. A coincident neighbour's water use can resemble your test. Remove an unconfirmed candidate from `meter_ids`, apply the change, and use the [old-device cleanup guidance](Entities-Reference#remove-an-old-or-unconfirmed-id). Never keep a neighbour's ID configured.
 
-**Encrypted meter?** If `last_hour` stays unavailable but `last_seen` and SNR update, your transmitter is probably the encrypted (24-byte) type. A tap test can't work on it. Ask your utility to confirm your ID.
+**Diagnostics update but usage is unavailable?** Encryption is one possible cause; a counter/sequence discontinuity can also temporarily hide usage. Check the `encrypted` attribute on Last hour where available, or report uncertainty. Confirmed encrypted messages provide ID and signal information only, so this check cannot use their pulses.
 
 ## Part 3: Back to normal
 
-- [ ] `scan_minutes: 0`
-- [ ] `meter_ids`: only your own ID(s)
-- [ ] Save and restart
+Keep only your own confirmed ID in `meter_ids`, then use your installation's action:
 
-Your meter now appears in Home Assistant. Next: [Dashboard card](Dashboard-Card).
+| Install | Return to normal reception |
+| --- | --- |
+| Add-on | Set `scan_minutes: 0`, **Save**, then **Start/Restart Taggle water meter**. |
+| Docker | Let the one-off scan finish or stop it with Ctrl+C. Save `config.json`, then run `docker compose up -d taggle` from the receiver repository. |
+| Python | Stop the scan, save `config.json`, then run `taggle-rx --config config.json` without `--scan`. |
+
+**Do not add `scan_minutes` to Docker/Python JSON**; it is add-on-only. Devices should appear as soon as normal mode connects to MQTT, before radio values arrive. If none appear, check [MQTT discovery](Troubleshooting#home-assistant-shows-nothing). Next: optionally add the [dashboard card](Dashboard-Card).
 
 ## Further reading
 

@@ -71,7 +71,13 @@ Tests generate fake frames and filtered PN-modulated IQ from the project's own e
 
 ## Publishing
 
-**Forking?** Before your first release, run `python scripts/set_owner.py your-github-name` with the GitHub user or organization hosting your fork (this repository is already set to `spicynostalgia`). It replaces the literal `GITHUB_OWNER` placeholder everywhere in the distributable files with the lowercase owner; commit the result once. In particular, `addon/config.yaml` must contain `image: ghcr.io/GITHUB_OWNER/ha-taggle-addon-{arch}` with your owner substituted. Keep `{arch}` literal: Home Assistant substitutes `amd64` or `aarch64`, and uses the add-on version as the image tag. The script also configures Compose and updates documentation.
+**Forking?** This checkout is already configured for `spicynostalgia`. In a fork:
+
+1. Change the add-on image in `addon/config.yaml` to `ghcr.io/<your-lowercase-owner>/ha-taggle-addon-{arch}`.
+2. Change the standalone image in `docker-compose.yml` to `ghcr.io/<your-lowercase-owner>/ha-taggle:latest`.
+3. Review repository URLs and verify the image paths before tagging, then commit the changes.
+
+Keep `{arch}` literal: Home Assistant substitutes `amd64` or `aarch64`, and uses the add-on version as the image tag. In release 0.2.1, `set_owner.py` replaces only remaining `GITHUB_OWNER` placeholders; it does **not** retarget image names already containing `spicynostalgia`.
 
 Keep `addon/config.yaml`, root `pyproject.toml` and `addon/pyproject.toml` versions equal, and add the matching `## <version>` section to `CHANGELOG.md` (also update `addon/CHANGELOG.md`). A pushed tag such as `v0.2.1` triggers [release.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/.github/workflows/release.yml); it rejects version mismatches or missing release notes before publishing. You can validate locally with:
 
@@ -81,7 +87,7 @@ python scripts/prepare_release.py v0.2.1 --notes /tmp/taggle-release-notes.md
 
 The workflow uses only the built-in `GITHUB_TOKEN`, with `packages: write` and `contents: write`. It publishes `ghcr.io/<owner>/ha-taggle-addon-amd64:<version>` and `ha-taggle-addon-aarch64:<version>`, plus the standalone `ghcr.io/<owner>/ha-taggle:<version>` and `:latest` manifest for `linux/amd64` and `linux/arm64` using Buildx/QEMU. Tags omit the leading `v`. After all images succeed, it creates a GitHub Release using that version's changelog section.
 
-After the first publication, make all three GHCR packages public in their package settings so Home Assistant and Compose can pull without credentials. Ensure organization policy permits Actions package publishing. Pull-request CI remains build-only and never logs in or pushes images. See [RELEASE-CHECK.md](https://github.com/Spicynostalgia/ha-taggle/blob/main/RELEASE-CHECK.md) for validation limits.
+After the first publication, make all three GHCR packages public in their package settings so Home Assistant and Compose can pull without credentials. Ensure organisation policy permits Actions package publishing. Pull-request CI remains build-only and never logs in or pushes images. See [RELEASE-CHECK.md](https://github.com/Spicynostalgia/ha-taggle/blob/main/RELEASE-CHECK.md) for validation limits.
 
 ## Further reading
 

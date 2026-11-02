@@ -1,6 +1,6 @@
 # Installing the add-on
 
-The recommended path for **Home Assistant OS**; also supports **Supervised** installs. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. The two words mean the same thing here.
+The recommended path for **Home Assistant OS**. An add-on is a program managed by Home Assistant OS. Existing **Supervised** installations can use this legacy route, but upstream support for Supervised ended with Home Assistant 2025.12. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. These instructions cover **ha-taggle 0.2.1**. Check the version shown on its **Info** tab; guided calibration is not released.
 
 Using Home Assistant Container or Core? Go to [Installing with Docker](Installing-with-Docker) instead.
 
@@ -13,7 +13,7 @@ Using Home Assistant Container or Core? Go to [Installing with Docker](Installin
 
 ## Step 1: Set up an MQTT broker
 
-**[MQTT](Glossary#mqtt)** is a lightweight messaging system. A **[broker](Glossary#mqtt-broker)** is the post office in the middle: ha-taggle posts readings to it, and Home Assistant collects them.
+**[MQTT](Glossary#mqtt)** is a way for programs to pass messages. A **[broker](Glossary#mqtt-broker)** is the post office in the middle: ha-taggle posts readings to it, and Home Assistant collects them.
 
 > [!NOTE]
 > **Already have MQTT working?** If Home Assistant's MQTT integration is set up and the broker is one the Supervisor can discover (usually the Mosquitto add-on), skip to Step 2.
@@ -21,9 +21,12 @@ Using Home Assistant Container or Core? Go to [Installing with Docker](Installin
 1. [ ] Go to **Settings → Apps (Add-ons) → Store**.
 2. [ ] Search for **Mosquitto broker**, open it and click **Install**.
 3. [ ] Click **Start**. Turn on **Start on boot**.
-4. [ ] Go to **Settings → Devices & services**. MQTT should appear as a **discovered** integration. Click **Configure** and **Submit**. The [Mosquitto add-on docs](https://github.com/home-assistant/addons/blob/master/mosquitto/DOCS.md) describe exactly this.
+4. [ ] Check Mosquitto's **Log** tab: it should stay running without listener errors.
+5. [ ] Go to **Settings → Devices & services**. MQTT should appear as a **discovered** integration. Click **Configure** and **Submit**, keeping discovery enabled. See the [Mosquitto add-on docs](https://github.com/home-assistant/addons/blob/master/mosquitto/DOCS.md).
 
-You don't need to create MQTT users. The Mosquitto docs explain that Home Assistant users work automatically, and the Supervisor hands ha-taggle its broker login for you.
+If MQTT is not discovered, choose **Add integration → MQTT**. For the standard Mosquitto add-on, use host `core-mosquitto`, port `1883`, and a Home Assistant username/password. If needed, create a dedicated user in **Settings → People → Users** (enable Advanced Mode in your profile if Users is hidden). Names `homeassistant` and `addons` are reserved. This manual login is for HA's integration; the Supervisor supplies the receiver's credentials.
+
+For automatic discovery, the Supervisor supplies ha-taggle's broker login. Mosquitto can also authenticate Home Assistant users without extra broker configuration.
 
 > [!NOTE]
 > **Why does ha-taggle use MQTT?** Home Assistant's [MQTT discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery) lets a program announce "here are my sensors" and have them appear in HA automatically. You don't write any YAML for the sensors.
@@ -32,7 +35,7 @@ You don't need to create MQTT users. The Mosquitto docs explain that Home Assist
 
 **The easy way:** click this badge. It opens your own Home Assistant through [My Home Assistant](https://www.home-assistant.io/integrations/my/).
 
-[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FSpicynostalgia%2Fha-taggle)
+[![Add the Taggle add-on repository](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FSpicynostalgia%2Fha-taggle)
 
 **The manual way:**
 
@@ -46,17 +49,21 @@ If your menus look different, see HA's guide to [installing a third-party app re
 
 1. [ ] Refresh the Store page in your browser.
 2. [ ] Find **Taggle water meter** and open it.
-3. [ ] Click **Install**. Home Assistant downloads a ready-built, versioned GHCR image for amd64 or aarch64, substituting the architecture for `{arch}` in the image name.
+3. [ ] Click **Install** and wait for installation to finish.
 4. [ ] Plug in the RTL-SDR (with the antenna and extension cable).
 
 > [!WARNING]
-> Nothing else may use the dongle. Stop any other SDR add-on (such as an ADS-B or rtl_433 add-on) that uses the same stick.
+> Nothing else may use the USB receiver. Stop any other SDR add-on (such as an ADS-B or rtl_433 add-on) that uses the same USB receiver.
 
 ## Step 4: Configure
 
-Open the add-on's **Configuration** tab.
+Open **Taggle water meter → Configuration**. In the form, `meter_ids` is a **list of numbers**: add your transmitter ID as one list item. Keep the other options. If using the **⋮ → Edit in YAML** view, change the existing entry to `meter_ids: [123456]`, replacing fictional `123456` with your ID. Do not paste Docker JSON or edit Home Assistant's `configuration.yaml`.
 
-**If you don't know your ID yet**, use these options to run a scan first:
+Match Home Assistant's named timezone: for example `Australia/Brisbane`, `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`. Brisbane is not an Australia-wide default because daylight saving differs. Leave `litres_per_count: []` until you measure litres per pulse.
+
+**Neighbourhood comparison is on by default.** It publishes group figures using assumed litres per pulse, not individual neighbour IDs/usage. To disable before first Start, set `neighbourhood: false`. [Read its assumptions and privacy exceptions](Neighbourhood-Comparison).
+
+**If the label is unreadable**, change these existing options to scan first. These are option fragments; keep the rest of the form/YAML. Replace the example timezone with yours:
 
 ```yaml
 meter_ids: []
@@ -64,7 +71,7 @@ scan_minutes: 65
 timezone: Australia/Brisbane
 ```
 
-**If you know your ID** (fictional `123456` shown, so use yours):
+**If you know your ID**, the YAML options look like this (fictional `123456` shown; use yours). Keep your timezone and chosen neighbourhood setting:
 
 ```yaml
 meter_ids:
@@ -79,34 +86,11 @@ jsonl_logging: false
 scan_minutes: 0
 neighbourhood: true
 neighbourhood_min_meters: 3
-# Optional assumed neighbour scale; otherwise your first meter's scale, or pulses:
-# neighbourhood_litres_per_count: 2.5
 ```
 
-| Option | What it means | Beginner setting |
-| --- | --- | --- |
-| `meter_ids` | Your transmitter ID(s), the decimal number from the label | Your ID |
-| `scan_minutes` | Above 0 = scan mode: print every ID heard, then stop. 0 = normal. | `65` for the first scan, then `0` |
-| `timezone` | Used for "today" totals. Use the [IANA name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) and match Home Assistant. | e.g. `Australia/Sydney` |
-| `litres_per_count` | Your calibration factor | Leave `[]` until you [calibrate](Calibration) |
-| `frequency` | Radio centre frequency in Hz | Leave `922200000` |
-| `gain` | Radio amplification, 0–50 dB | `40`. Try `49` if weak, lower if overloaded. |
-| `device` | Which RTL-SDR: index (`"0"`) or USB serial | `"0"` |
-| `log_all_meters` | Lets other IDs into log files | **Leave `false`** |
-| `jsonl_logging` | Writes daily log files | `false` |
-| `neighbourhood` | Anonymous comparison with nearby meters | `true` (default); see [Neighbourhood comparison](Neighbourhood-Comparison) |
-| `neighbourhood_min_meters` | Privacy minimum (never below 3) | `3` |
-| `neighbourhood_litres_per_count` | Optional assumed factor for neighbours | Leave unset |
+Leave the radio and logging settings at their defaults while checking first reception. Configure only your own ID and leave `litres_per_count` empty until measured.
 
-After [calibration](Calibration), the add-on takes a **list**, not the Docker JSON map:
-
-```yaml
-litres_per_count:
-  - meter_id: 123456
-    value: 2.5
-```
-
-Docker instead uses `"litres_per_count": {"123456": 2.5}` in JSON. The factor is fictional; measure your own. See [Configuration reference](Configuration-Reference) for every default and range.
+Follow [Calibration](Calibration#step-5-apply-litres-per-pulse) when ready to enter litres per pulse. The add-on's list format differs from Docker's JSON map. See [Configuration reference](Configuration-Reference) for complete formats, defaults and ranges.
 
 Click **Save**.
 
@@ -116,14 +100,20 @@ Click **Save**.
 ## Step 5: Start it
 
 1. [ ] Click **Start** on the **Info** tab. Turn on **Start on boot**.
-2. [ ] Open the **Log** tab. You should see it start up without errors.
-3. [ ] Now follow [First scan and tap test](First-Scan-and-Tap-Test). Allow at least an hour.
+2. [ ] Open **Log**. Check that the add-on stays running and that `Reading samples in async mode...` appears. A V4 can also show `RTL-SDR Blog V4 Detected`. Fix startup errors before waiting; 0.2.1 has no listening heartbeat or MQTT connection log message.
+3. [ ] **Scanning?** Follow [First scan and water-use check](First-Scan-and-Tap-Test). A scan has no MQTT connection; a completed scan stops. Before normal operation, confirm your ID, change `scan_minutes` to `0`, **Save**, then **Start/Restart** this add-on.
+4. [ ] **Normal mode?** Open **Settings → Devices & services → MQTT → Devices**. Discovery should create **Taggle 123456** (your ID) and the enabled **Taggle neighbourhood** device once MQTT connects, before a radio reading. If absent, check [MQTT discovery](Troubleshooting#home-assistant-shows-nothing).
+5. [ ] Leave it running for up to an hour. Open your Taggle device and check **Last seen** under Diagnostics and **Last hour** pulses. Then [check ownership](First-Scan-and-Tap-Test#part-2-the-water-use-check).
 
-After a valid message arrives in normal mode, look in **Settings → Devices & services → MQTT**. You'll find a device called **Taggle 123456** (with your ID) and, after enough neighbours are heard, **Taggle neighbourhood**.
+Before the first radio frame, meter values may be unknown or unavailable. Neighbourhood **values**, rather than device discovery, wait for enough meters to qualify. See [Entities reference](Entities-Reference) for navigation and identifiers. Never leave fictional `123456` configured.
 
 ## Where is my data kept?
 
-State is saved under the add-on's `/data` folder. It survives restarts and upgrades. **Include the add-on in your Home Assistant backups.** If you lose it, your running total starts again. See [Home Assistant backups](https://www.home-assistant.io/common-tasks/general/#backups).
+State is saved under the add-on's `/data` folder. It survives restarts and upgrades. **Include the add-on's data in Home Assistant backups before updating.** Keep your measured `litres_per_count` options too. Reinstalling or deleting state does not repair reception. If you lose it, your running total starts again. See [Home Assistant backups](https://www.home-assistant.io/common-tasks/general/#backups).
+
+## Updating
+
+Back up first, then use **Update** on **Taggle water meter** when a released update is available. Check its version on **Info** and check [card updates](Dashboard-Card) separately. Keep existing add-on data so running totals survive.
 
 ## Further reading
 

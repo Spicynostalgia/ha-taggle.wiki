@@ -12,7 +12,7 @@
 
 ## The radio band in Australia
 
-Taggle transmitters work in the **915–928 MHz** band. The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) lists "915-928MHz LIPD band" and certification under the "ACMA LIPD Class License".
+ha-taggle's supported receive path targets a carrier near **921.995 MHz**, with a default SDR centre of **922.2 MHz**. The cited [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) specifies **915–928 MHz** for that product. Other Taggle products and installations can use other bands or cellular radio. A transmitter's class licence does not establish permission for every use of received data.
 
 - **ACMA** (the Australian Communications and Media Authority) manages radio spectrum in Australia.
 - A **[class licence](Glossary#class-licence)** lets people operate common radio equipment on shared frequencies. ACMA says [you don't need to apply for a class licence or pay any fees](https://www.acma.gov.au/class-licences), but you must follow its rules.
@@ -28,7 +28,7 @@ Your antenna will pick up other homes' meters. Be a good neighbour:
 - [ ] Leave **`log_all_meters` off** (the default).
 - [ ] Don't record, publish or share other people's IDs or usage.
 - [ ] Scan output shows other IDs. Treat it as private and don't post it.
-- [ ] The [neighbourhood comparison](Neighbourhood-Comparison) is built to avoid storing IDs: keyed scrambling with a per-install secret, a minimum of 3 homes per figure, 7-day pruning, and a full off switch. If you don't want it, turn it off.
+- [ ] The [neighbourhood comparison](Neighbourhood-Comparison) is built to avoid storing IDs: keyed scrambling with a per-install secret, a minimum of 3 qualifying meters per figure, 7-day pruning, and a full off switch. With default logging, neighbour IDs are not saved to state, JSONL or MQTT. Scans print heard IDs, and enabling both logging options writes them to private JSONL summaries. If you do not want comparison, turn it off.
 
 ## Your own privacy
 

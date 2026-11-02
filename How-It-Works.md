@@ -6,11 +6,11 @@ A friendly tour of what happens between the water pipe and your dashboard. No ma
 
 ## 1. The meter makes pulses
 
-A mechanical water meter turns as water flows. A sensor near the dial notices each turn and sends a **[pulse](Glossary#pulse)** to the Taggle transmitter. On the tested unit it's a thin cable to a pulse/[Hall-effect](https://en.wikipedia.org/wiki/Hall_effect_sensor) style sensor. The transmitter counts the pulses.
+A mechanical water meter turns as water flows. A sensor near the dial notices each turn and sends a **[pulse](Glossary#pulse)** to the Taggle transmitter. On the tested unit it's a thin cable to a pulse/[Hall-effect](https://en.wikipedia.org/wiki/Hall_effect_sensor) style sensor. The transmitter counts the pulses. Its counter wraps and starts at an unknown value relative to the dial; litres per pulse are unknown too. ha-taggle uses differences for hourly usage, and `meter_count` adds the differences it recovers. Neither is the physical dial reading. See [Calibration](Calibration).
 
 ## 2. The transmitter broadcasts once an hour
 
-About once an hour, the transmitter wakes and sends a short radio burst in the 915–928 MHz band. Taggle's [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) describes this kind of device: battery-powered, **one-way** communication, **direct sequence spread spectrum**, generally hourly. The burst contains:
+On the supported receive path, the transmitter sends a short radio burst near 922 MHz, typically once an hour. Other Taggle products can use different channels or cellular radio. Taggle's [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) describes this kind of device: battery-powered, **one-way** communication, **direct sequence spread spectrum**, generally hourly. The burst contains:
 
 - the transmitter's **ID**
 - an hourly **sequence number**
@@ -67,16 +67,16 @@ If either check fails, the frame is thrown away. A CRC catches accidents. It doe
 
 - Each counter is 16 bits, so it wraps from 65,535 back to 0. ha-taggle handles a single wrap between neighbouring counters.
 - Overlapping hours (each message repeats two old counters) are counted **once**.
-- Gaps are **left as gaps**. Nothing is guessed.
+- A later frame can recover one missed transmission. Intervals still unrecovered are **left as gaps**; nothing is guessed.
 - "Today" adds intervals by the local date the interval **ended**. It's not a midnight-to-midnight dial reading.
 
 ## 9. Publishing to Home Assistant
 
-Your meter's figures go to your **[MQTT broker](Glossary#mqtt-broker)** with Home Assistant **[discovery](Glossary#mqtt-discovery)** messages, so the sensors appear by themselves. Other meters take the anonymous [neighbourhood](Neighbourhood-Comparison) path: their IDs are scrambled, and only group figures over at least 3 homes are published.
+Your meter's figures go to your **[MQTT broker](Glossary#mqtt-broker)** with Home Assistant **[discovery](Glossary#mqtt-discovery)** messages, so the sensors appear by themselves. Other meters take the anonymous [neighbourhood](Neighbourhood-Comparison) path: their IDs are scrambled, and only group figures over at least 3 qualifying meters are published.
 
 ## Radio numbers at a glance
 
-| | Value |
+| Parameter | Value |
 | --- | --- |
 | Centre frequency (SDR) | 922.2 MHz |
 | Target carrier | about 921.995 MHz |
