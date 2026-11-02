@@ -55,7 +55,6 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 > - Encrypted (24-byte) meters show only their ID and signal strength. The project **will not** try to break their encryption.
 > - ha-taggle is unofficial. It is **not affiliated** with Taggle Systems or any council or utility.
 
-*ha-taggle was built mostly by AI coding agents, with a human checking and approving every change. See the [AI disclosure](AI-Disclosure).*
 
 ## Further reading
 

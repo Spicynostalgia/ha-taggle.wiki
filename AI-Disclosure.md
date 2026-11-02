@@ -74,9 +74,28 @@ Somewhere between **a water bottle** and **roughly ten minutes under a 9 L/min s
 > [!TIP]
 > Fittingly, once calibrated, this receiver would show a household using that much water within a single hour's reading.
 
+## Estimated energy use
+
+Electricity works the same way: a bracket built from published per-question figures, not a meter reading.
+
+### Floor: about 0.3 kWh
+
+~1,065 model calls × 0.24–0.34 Wh. Those are [Google's figure for a median Gemini prompt](https://arxiv.org/abs/2508.15734) and [OpenAI's figure for an average ChatGPT query](https://blog.samaltman.com/the-gentle-singularity). It's too low, for the same reason as the water floor: our calls carried far more context than a chat question.
+
+### Ceiling: about 40 kWh
+
+~1,065 calls × ~40 Wh. [Epoch AI estimates](https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use) almost 40 Wh for one query with about 100,000 input tokens. It's too high: it assumes the whole context is worked through from scratch every time, but ~97% of our tokens were cached re-reads that skip most of that work.
+
+### In everyday terms
+
+Somewhere between **boiling a 2 kW kettle for ten minutes** and **running a 2 kW heater for about 20 hours**, most plausibly **a few kilowatt-hours**.
+
+For carbon, Mistral's figure of 1.14 g CO₂e per 400-token response gives roughly **2 kg CO₂e** for ~0.76 M output tokens. The real number depends a lot on how clean each data centre's electricity is.
+
 ## Further reading
 
 - [ha-taggle README: AI disclosure](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#ai-disclosure)
+- [Epoch AI: how much energy does ChatGPT use?](https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use)
 - [Google: measuring the environmental impact of AI inference (arXiv)](https://arxiv.org/abs/2508.15734)
 - [Sam Altman: "The Gentle Singularity"](https://blog.samaltman.com/the-gentle-singularity)
 - [Mistral AI: our contribution to a global environmental standard for AI](https://mistral.ai/news/our-contribution-to-a-global-environmental-standard-for-ai)
