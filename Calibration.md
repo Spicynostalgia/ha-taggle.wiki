@@ -60,6 +60,9 @@ If your red pointer dials show the same digits as the red wheels, don't add them
 > [!NOTE]
 > **Why not use the transmitter's own count?** `meter_count` adds the hourly differences ha-taggle recovers, counting overlapping intervals once. The transmitter's raw counter wraps at 65,536 and has an unknown starting offset relative to the dial. A litres-per-pulse value converts **differences** to volume; it does not establish that offset or an absolute dial total. Unrecovered intervals would make this manual calculation wrong.
 
+> [!TIP]
+> **What to expect:** most Australian homes with a Taggle have an **Elster/Honeywell V100** meter. Elster's [spec sheet](https://cdn.shopify.com/s/files/1/0556/0283/9744/files/V100_PSM_T_SML001_SpecSheet.pdf) lists **5 litres per pulse** for the common counter (5 black + 3 red digits) and **0.5 litres per pulse** for the 4×4-digit version. The tested Gladstone meter is a V100 and matches 5 L. Still calibrate your own: other meters and pulse units use 1, 2.5, 10, 25 or 100 L, and no standard fixes the value.
+
 ## Step 3: Do the maths
 
 ```text

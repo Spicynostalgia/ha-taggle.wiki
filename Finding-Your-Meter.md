@@ -48,7 +48,7 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 | **Separate tag** | A sealed battery tube or box in the meter box or on the pipe, with a **thin cable** to the meter | SP2A (A-cell), SP3C (C-cell), HP3D (D-cell); shapes vary ([products](https://taggle.com/products/)). The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) shows a white tube about 21 cm long with a 40 cm cable. |
 | **Integrated** | No separate tag. The radio is inside the meter body. | Honeywell **V200HT** ([datasheet](https://taggle.com/wp-content/uploads/2023/05/Datasheet-Honeywell-V200HT-V4.pdf)) |
 
-**The one confirmed working unit** is a *separate tag*. It's a white cylindrical "baton" tube, hose-clamped to the supply pipe, with a thin cable to a pulse sensor on a V100-style meter. Its label shows only "taggle", a barcode and the ID, with **no model number**. It may belong to Taggle's pulse-transmitter family (for example SP-series / ADC-1), but that's **unconfirmed**.
+**The one confirmed working unit** is a *separate tag*. It's a white cylindrical "baton" tube, hose-clamped to the supply pipe, with a thin cable to a pulse sensor on an Elster V100 meter. Its label shows only "taggle", a barcode and the ID, with **no model number**. It may belong to Taggle's pulse-transmitter family (for example SP-series / ADC-1), but that's **unconfirmed**.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/tested-transmitter.jpg" alt="Photo of the tested white cylindrical Taggle transmitter hose-clamped to a water pipe in Gladstone, with its ID blurred" width="360">
 
