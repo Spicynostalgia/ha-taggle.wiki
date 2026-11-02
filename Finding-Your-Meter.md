@@ -1,0 +1,106 @@
+# Finding your meter
+
+You need two things from the meter box: the **transmitter ID** and a **photo of the dial**. This page shows how to get both safely.
+
+> [!TIP]
+> **What you'll need**
+> - [ ] Sturdy gloves (gardening or leather)
+> - [ ] A flat-blade screwdriver to lift the lid
+> - [ ] A torch, even in daytime
+> - [ ] Your phone camera
+> - [ ] Closed shoes
+
+## 1. Find the meter box
+
+- [ ] Most Australian homes have a rectangular box set into the ground near the front boundary or footpath. Some have the meter above ground near the front tap.
+- [ ] Don't stand on the lid. Some lids are fragile or sit loosely.
+
+## 2. Open it safely
+
+Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
+
+1. [ ] **Put gloves on before you touch the lid.**
+2. [ ] Lift the lid slowly with the screwdriver at the lifting slot. Tilt it **away from you** so anything underneath moves away from your hands.
+3. [ ] **Look before you reach.** Shine the torch around the edges and under the lid.
+4. [ ] Watch for:
+   - **Redback spiders.** The Australian Museum says they build webs in [dry, sheltered sites](https://australian.museum/learn/animals/spiders/redback-spider/) and that bites happen often, especially in summer.
+   - **Snakes**, especially in warm weather and rural areas.
+   - **Ants, wasps and bees.**
+5. [ ] If anything is living there, **close the lid and leave it**. Try another day, or ask your water utility for help.
+
+> [!WARNING]
+> **If you're bitten, get help.** Call **triple zero (000)** in an emergency. Healthdirect has first-aid guidance for [spider bites](https://www.healthdirect.gov.au/spider-bites) and [snake bites](https://www.healthdirect.gov.au/snake-bites). You can also call healthdirect on 1800 022 222 for advice.
+
+> [!CAUTION]
+> **Do NOT remove, open, unplug, move or tap the transmitter or the meter.** They belong to your water utility. Just look and take photos. Then put the lid back.
+
+## 3. Work out which style you have
+
+![Illustration: three installation styles, a clip-on MRC unit on the meter, a separate cable-connected tag, and an integrated V200HT meter](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/taggle-types.svg)
+
+*Illustration with simplified shapes. Appearance alone doesn't tell you the model or whether it will work.*
+
+| Style | What it looks like | Examples |
+| --- | --- | --- |
+| **Clip-on** | A unit sitting on top of the meter's dial housing | Taggle's MRC devices fit Honeywell **V100** meters, a very common Australian home meter ([Taggle telemetry devices](https://taggle.com/telemetry-devices/), [products](https://taggle.com/products/)) |
+| **Separate tag** | A sealed battery tube or box in the meter box or on the pipe, with a **thin cable** to the meter | SP2A, SP3C, HP3D ([products](https://taggle.com/products/)). The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) shows a white tube about 21 cm long with a 40 cm cable. |
+| **Integrated** | No separate tag. The radio is inside the meter body. | Honeywell **V200HT** ([datasheet](https://taggle.com/wp-content/uploads/2023/05/Datasheet-Honeywell-V200HT-V4.pdf)) |
+
+**The one confirmed working unit** is a *separate tag*. It's a white cylindrical "baton" tube, hose-clamped to the supply pipe, with a thin cable to a pulse sensor on a V100-style meter. Its label shows only "taggle", a barcode and the ID, with **no model number**. It may belong to Taggle's pulse-transmitter family (for example SP-series / ADC-1), but that's **unconfirmed**.
+
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/tested-transmitter.jpg" alt="Photo of the tested white cylindrical Taggle transmitter hose-clamped to a water pipe in Gladstone, with its ID blurred" width="360">
+
+*The tested transmitter in Gladstone, QLD (ID blurred).*
+
+### Things that are *not* supported
+
+- **NB-IoT labels.** These are mobile-network devices, like a phone. ha-taggle can't hear them.
+- **A plain meter with nothing attached.** It's probably read by a person walking past.
+- **A data logger from another brand.** That isn't a Taggle transmitter.
+
+> [!NOTE]
+> **Metal lid?** Metal blocks radio. Some installs have a small external antenna on or through the lid. Taggle [describes an antenna for metal-lid boxes](https://taggle.com/telemetry-devices/). Leave it exactly where it is.
+
+## 4. Find the transmitter ID (not the meter serial)
+
+![Illustration: an open meter box with labels pointing to the register (dial), the meter serial number and the transmitter ID 123456](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/meter-box.svg)
+
+*Illustration of a typical layout, not a photo.*
+
+There are usually **several numbers** in the box. You want the one on the **transmitter label**.
+
+![Illustration: a plain transmitter label with ID 123456 circled, and a separate serial number marked "not this one"](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/transmitter-label.svg)
+
+*Simplified label with fictional numbers.*
+
+| Number | Where | Use it? |
+| --- | --- | --- |
+| **Transmitter ID** | Transmitter label, often written `ID:xxxxxx`, about six digits (e.g. fictional `123456`) | **Yes.** This goes in `meter_ids`. |
+| Meter serial number | Stamped on the meter body or dial face | No. It identifies the meter hardware. |
+| Barcode serial | Under a barcode on the label | No, unless it matches the `ID:` number |
+| Register reading | The rolling digits on the dial | No. But photograph it for [calibration](Calibration). |
+
+> [!TIP]
+> **Why the ID matters:** every transmitter sends its ID in each radio message. ha-taggle uses it to pick out *your* meter from any others it hears. The ID is a whole number from 0 to 1,048,575 (it fits in 20 bits).
+
+## 5. Take your photos
+
+- [ ] **Transmitter label**, close up, sharp and readable.
+- [ ] **The whole dial face**, including the printed units (kL, m³ or L). Keep the photo, because the timestamp helps later.
+- [ ] Photos of the whole box layout, in case you need help.
+
+> [!WARNING]
+> Keep the photos private. Don't post your real ID online. If you share photos (for example in a [compatibility report](Reporting-Compatibility)), **blur the ID and any barcode first**.
+
+## Label unreadable?
+
+Faded labels are common. Use the [scan and tap test](First-Scan-and-Tap-Test) to find which ID responds when you run water. If you're still unsure, ask your utility. Never keep someone else's ID in your configuration.
+
+## Further reading
+
+- [Australian Museum: redback spider](https://australian.museum/learn/animals/spiders/redback-spider/)
+- [healthdirect: spider bites](https://www.healthdirect.gov.au/spider-bites)
+- [healthdirect: snake bites](https://www.healthdirect.gov.au/snake-bites)
+- [Taggle: telemetry devices](https://taggle.com/telemetry-devices/)
+- [Taggle: products](https://taggle.com/products/)
+- [ha-taggle README: identify the transmitter](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#3-identify-the-transmitter-and-its-id)

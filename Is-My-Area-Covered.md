@@ -1,0 +1,70 @@
+# Is my area covered?
+
+> [!WARNING]
+> **A Taggle meter in your area does not mean this receiver will work.** So far only **one** transmitter, in Gladstone, QLD, has been confirmed, at the default 922.2 MHz setting. Other areas may use different radio channels, other Taggle generations, or encrypted messages.
+
+## Quick check
+
+1. [ ] Search your council or water utility's website for **"smart water meter"**, **"digital meter"** or **"Taggle"**.
+2. [ ] Look at your water bill or online portal. Hourly usage graphs or leak alerts are useful clues. They don't prove it's Taggle, though. Other brands and mobile-network meters offer these too.
+3. [ ] Open your meter box and look for a Taggle label ([how to do it safely](Finding-Your-Meter)).
+4. [ ] If you're unsure, phone your council and ask whether **your property** has a Taggle transmitter.
+
+## Reported working
+
+| Council | State | Transmitter | Result |
+| --- | --- | --- | --- |
+| Gladstone Regional Council | QLD | White cylindrical, cable-connected Taggle tag; no model number on the label | **Working**: 18-byte clear frames, hourly, 922.2 MHz centre, RTL-SDR Blog V4. Exactly **one** unit tested. |
+
+This is one field report. It doesn't confirm every meter in Gladstone, or anywhere else. **Please [report your result](Reporting-Compatibility)**, whether it worked or not.
+
+## Publicly announced deployments
+
+Taggle has said it works with [over 45 councils and water utilities](https://taggle.com/case-studies/), and [75 across Australia in a 2025 announcement](https://taggle.com/taggle-announces-plan-to-expand-to-new-zealand/). It doesn't publish a full list.
+
+The table below lists public announcements only. It is **not complete**. Some entries are pilots, partial rollouts or older plans, and rollouts change over time. Being on this list **does not mean ha-taggle works there**.
+
+| Council / utility | State | Public source |
+| --- | --- | --- |
+| Gladstone Regional Council | QLD | [Inside Water: staged rollout](https://insidewater.com.au/smart-water-metering-gladstone-taggle/) |
+| Mackay Regional Council (meters since 2013) | QLD | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Logan City Council / Logan Water (selected areas, including Bannockburn) | QLD | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Southern Downs Regional Council (Warwick, Stanthorpe) | QLD | [Taggle: staged installations](https://taggle.com/smart-water-meters-saving-dollars-and-drops-in-southern-downs/) |
+| Douglas Shire Council | QLD | [Council Magazine: rollout announcement](https://councilmagazine.com.au/douglas-shire-council-makes-the-switch-to-smart-water-metering/) |
+| Longreach Regional Council | QLD | [Taggle: community rollout](https://taggle.com/community-embraces-water-security-in-longreach/) |
+| Central Highlands Regional Council (pilot reported 2024; **Taggle involvement unconfirmed**) | QLD | [Council: Capella installation, April 2024](https://chrc.qld.gov.au/council/news/capella-set-to-welcome-smart-water-meter-technology/). Confirms smart meters but doesn't name Taggle. |
+| Cassowary Coast Regional Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
+| Flinders Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
+| Richmond Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
+| Tamworth Regional Council (about 23,000 meters; completed 2024) | NSW | [Taggle: completed project](https://taggle.com/tamworth-embraces-saving-water-with-taggle/) |
+| Dubbo Regional Council | NSW | [Daily Liberal: 2020 tender](https://www.dailyliberal.com.au/story/6597478/dubbo-council-awards-tender-for-compulsory-rollout-of-smart-meters/); [Council: December 2025 meeting outcomes](https://www.dubbo.nsw.gov.au/news-and-media/news-and-resources/council-news/2025/outcomes-from-the-december-2025-ordinary-council-meeting) |
+| Armidale Regional Council | NSW | [Rollout decision, published on Taggle's site](https://taggle.com/armidale-regional-council-to-roll-out-smart-water-meters/). The article itself doesn't name the supplier. |
+| Queanbeyan-Palerang Regional Council | NSW | [Taggle: rollout announcement](https://taggle.com/securing-water-for-growing-population-in-queanbeyan-palerang-regional-council/) |
+| Narromine Shire Council | NSW | [Taggle: smart metering and district monitoring](https://taggle.com/transforming-regional-water-management-with-dmas/) |
+| Narrabri Shire Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Lithgow City Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Mid-Western Regional Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Gunnedah Shire Council | NSW | [Taggle case studies](https://taggle.com/category/case-studies/) |
+| Leeton Shire Council | NSW | [Council: Taggle project](https://www.leeton.nsw.gov.au/Council-Services/Water-and-Wastewater/Smart-Water-Meters); [Utility Magazine: rollout and portal](https://utilitymagazine.com.au/smart-water-meters-and-customer-portals-provide-council-community-and-environmental-benefits/) |
+| GWMWater (Grampians Wimmera Mallee Water) | VIC | [Taggle: rural meter replacement program](https://taggle.com/gwmwater-are-preparing-for-round-two/) |
+| Nhulunbuy Corporation | NT | [Corporation: 2022 rollout and FAQ](https://ncl.net.au/our-community/news/2022/roll-out-taggle-systems-smart-metering-solution-and-faq) |
+| New Zealand expansion (no council named) | NZ | [Taggle: expansion plans, 2025](https://taggle.com/taggle-announces-plan-to-expand-to-new-zealand/) |
+
+*This list comes from the [project README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#is-my-area-covered). Fixes go there first.*
+
+## Why might it not work in a "Taggle area"?
+
+- **Different channel.** Taggle's [V200HT datasheet](https://taggle.com/wp-content/uploads/2023/05/Datasheet-Honeywell-V200HT-V4.pdf) allows 915–928 MHz **or** 928–933 MHz. ha-taggle listens near 922 MHz only. It doesn't sweep every channel.
+- **Encryption.** Taggle's [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) says its transmissions use AES-128 encryption. ha-taggle can see an encrypted meter's ID and signal strength, but **not its usage**, and it won't try to decrypt it.
+- **Mobile-network (NB-IoT) meters.** Some newer Taggle products use NB-IoT, a mobile-phone-network radio. Taggle's [product list](https://taggle.com/products/) includes NB-IoT versions such as the Q400, EDMI WP20 and NB3D. ha-taggle can't receive these at all.
+
+> [!TIP]
+> Find your meter first, then buy hardware. If your label says NB-IoT, save your money.
+
+## Further reading
+
+- [Taggle: case studies](https://taggle.com/case-studies/)
+- [Taggle: products](https://taggle.com/products/)
+- [Taggle V200HT datasheet (PDF)](https://taggle.com/wp-content/uploads/2023/05/Datasheet-Honeywell-V200HT-V4.pdf)
+- [Taggle SP3C datasheet (PDF)](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf)
+- [Reporting compatibility](Reporting-Compatibility): add your council
