@@ -1,5 +1,7 @@
 # Getting started
 
+Prefer a quick overview first? See **[ha-taggle.dancloud.au](https://ha-taggle.dancloud.au)**.
+
 This page maps the setup for release **0.3.0**. Allow time to install the receiver, wait up to an hour for a reading, then calibrate over normal water use. You may need extra time if Home Assistant or MQTT is new to you.
 
 > [!IMPORTANT]

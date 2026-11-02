@@ -1,5 +1,12 @@
 # ha-taggle wiki
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/hero-dark.svg">
+  <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/hero-light.svg" width="1600" alt="ha-taggle. Your Taggle water meter, live in Home Assistant. Receive-only · local · RTL-SDR · open source.">
+</picture>
+
+**New here?** The project website, **[ha-taggle.dancloud.au](https://ha-taggle.dancloud.au)**, shows what it does in two minutes. This wiki has the step-by-step guides.
+
 **ha-taggle brings hourly water-use updates from supported Taggle transmitters into Home Assistant.**
 
 It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mqtt), a service that passes messages to Home Assistant. Everything runs locally. ha-taggle only listens; it never sends anything to the meter.
@@ -9,9 +16,9 @@ It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mq
 
 **[Start here: check your meter](Is-My-Area-Covered)** before buying hardware. Only one transmitter has been verified: Gladstone, QLD, with an RTL-SDR Blog V4. Other transmitters and areas are unverified.
 
-<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-light.png" alt="Real Taggle card before calibration, showing pulses and fictional transmitter ID 123456" width="552">
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="The ha-taggle card: today’s litres against your usual day, last hour, peak hour, meter reading, hourly and 7-day charts, leak and street rows" width="552">
 
-*Real data from the one tested transmitter, before calibration. Usage is shown in **pulses**. The transmitter ID has been replaced with fictional `123456`.*
+*The card after calibration, with example data (fictional ID `123456`). Before calibration it shows **pulses** and a “Not litres yet” note. Real screenshots from the tested meter are on [Tested hardware](Tested-Hardware).*
 
 > [!WARNING]
 > **This project is experimental (version 0.3.0).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.

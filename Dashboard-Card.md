@@ -1,6 +1,6 @@
 # Dashboard card
 
-The optional Taggle card shows hourly use, today's total, a 48-hour chart and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.0** with **receiver 0.3.0**.
+The optional Taggle card shows today's use against your usual day, the last hour, the peak hour, your meter reading, an hourly chart for today, the previous 7 days, leak and street comparisons, and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.0** with **receiver 0.3.0**.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="Taggle card in a light theme with fictional calibrated usage and an expanded 48-hour history" width="552">
 
@@ -10,6 +10,19 @@ The optional Taggle card shows hourly use, today's total, a 48-hour chart and si
 </p>
 
 *Example data showing the card after calibration, with litres enabled. These are fictional readings. Your first screen shows **pulses** until you measure litres per pulse.*
+
+**What each part shows**
+
+| Part | What it means |
+| --- | --- |
+| Live dot and time | Pulses while a reading arrived in the last 75 minutes; otherwise shows when the meter was last heard |
+| Ring and **Today** | Today's observed use against your **usual day** (average of the previous 7 recorded days, from Home Assistant history). Over 100% shows an orange tip. On a new install it says **Learning your usual day** for the first week |
+| Last hour · Peak · Meter | The newest hourly use, today's biggest hour, and the calibrated **meter reading** as it should appear on your dial (before calibration: the pulse count) |
+| Today by hour | One bar per hour of the local day; the peak is highlighted and **hatched bars mean not heard** (missing is never shown as zero). Tap or focus a bar for its value and time |
+| Previous 7 days | Daily totals with yesterday called out |
+| Leak and street rows | The [possible-leak hint](Leak-Detection) and the anonymous [neighbourhood comparison](Neighbourhood-Comparison) once 3 homes qualify |
+
+It follows your Home Assistant theme (light or dark) and turns off its animations when your device asks for reduced motion. The same design is shown on the [project website](https://ha-taggle.dancloud.au).
 
 > [!TIP]
 > **What you'll need**
