@@ -2,6 +2,8 @@
 
 Release **0.2.1** uses manual calibration: compare dial readings with ha-taggle's observed pulses to work out **litres per pulse** for your meter. Then enter that measured value in the receiver configuration to enable litre sensors and an Energy dashboard total.
 
+Check [meter types and pulse sizes](Meter-Types-and-Pulse-Sizes) for identification drawings, expected values and confidence before calibrating your own meter.
+
 > [!IMPORTANT]
 > **The transmitter does not send the reading on your meter's dial.** It sends a wrapping pulse counter with an unknown starting value and an unknown number of litres per pulse. ha-taggle's `meter_count` is a different value again: it adds recovered hourly pulse differences. Neither value is the dial reading. In release **0.2.1**, [manual calibration](Calibration) converts usage differences to litres; it does not reconstruct the absolute dial reading. Guided calibration is not released. Never assume one pulse equals one litre.
 

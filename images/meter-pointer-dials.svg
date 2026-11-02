@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="548" viewBox="0 0 600 548" role="img" aria-labelledby="title desc">
+  <title id="title">Black wheels and red pointer dials; pulse size depends on meter and sensor</title>
+  <desc id="desc">Original generic mechanical register with fictional black wheel reading 01597 and three red pointer dials marked times 0.1, times 0.01 and times 0.001 cubic metres. These are reading multipliers, not pulse sizes. Identify the meter and sensor.</desc>
+  <rect width="600" height="548" rx="16" fill="#f7fafb"/>
+  <g font-family="Arial, sans-serif" fill="#203744">
+    <text x="28" y="42" font-size="30" font-weight="700">Wheels + pointer dials</text>
+    <text x="28" y="76" font-size="24" fill="#526975">Generic register · fictional reading</text>
+    <circle cx="300" cy="272" r="182" fill="#dce6e9" stroke="#425e6c" stroke-width="4"/>
+    <circle cx="300" cy="272" r="168" fill="#fff" stroke="#8ca5af" stroke-width="2"/>
+    <text x="300" y="159" text-anchor="middle" font-size="28">m³ / kL</text>
+    <rect x="200" y="182" width="200" height="58" rx="4" fill="#203744"/>
+    <g font-family="monospace" font-size="42" text-anchor="middle" fill="#fff">
+      <text x="220" y="226">0</text>
+      <text x="260" y="226">1</text>
+      <text x="300" y="226">5</text>
+      <text x="340" y="226">9</text>
+      <text x="380" y="226">7</text>
+    </g>
+    <path d="M240 186V236" stroke="#fff" stroke-opacity=".3"/>
+    <path d="M280 186V236" stroke="#fff" stroke-opacity=".3"/>
+    <path d="M320 186V236" stroke="#fff" stroke-opacity=".3"/>
+    <path d="M360 186V236" stroke="#fff" stroke-opacity=".3"/>
+    <g fill="#fff7f5" stroke="#b84435" stroke-width="2">
+      <circle cx="194" cy="309" r="34"/>
+      <path d="M194 278V284M225 309H219M194 340V334M163 309H169"/>
+      <path d="M194 309L172 322" stroke-width="3"/>
+      <circle cx="194" cy="309" r="3" fill="#b84435"/>
+      <circle cx="300" cy="309" r="34"/>
+      <path d="M300 278V284M331 309H325M300 340V334M269 309H275"/>
+      <path d="M300 309L282 289" stroke-width="3"/>
+      <circle cx="300" cy="309" r="3" fill="#b84435"/>
+      <circle cx="406" cy="309" r="34"/>
+      <path d="M406 278V284M437 309H431M406 340V334M375 309H381"/>
+      <path d="M406 309L406 336" stroke-width="3"/>
+      <circle cx="406" cy="309" r="3" fill="#b84435"/>
+    </g>
+    <g fill="#9e3529" font-size="24" text-anchor="middle" font-weight="700">
+      <text x="194" y="362">×0.1</text>
+      <text x="300" y="362">×0.01</text>
+      <text x="400" y="362">×0.001</text>
+    </g>
+    <text x="300" y="405" text-anchor="middle" font-size="24" fill="#526975">Read printed units</text>
+    <rect x="28" y="478" width="544" height="48" rx="6" fill="#e3eef2"/>
+    <text x="300" y="510" text-anchor="middle" font-size="26" font-weight="700">Pulse size: check meter + sensor</text>
+  </g>
+</svg>

@@ -6,6 +6,7 @@
 - [Getting started](Getting-Started)
 - [Check your meter](Is-My-Area-Covered)
 - [Finding your meter](Finding-Your-Meter)
+- [Meter types and pulse sizes](Meter-Types-and-Pulse-Sizes)
 - [Hardware and antennas](Hardware-and-Antennas)
 - [Tested hardware](Tested-Hardware)
 

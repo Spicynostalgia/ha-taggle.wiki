@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="548" viewBox="0 0 600 548" role="img" aria-labelledby="title desc">
+  <title id="title">Generic pulse unit clipped onto a mechanical water meter</title>
+  <desc id="desc">Original generic mechanical meter and clip-on pulse sensor with a cable. Simplified shapes are not a PR6, PR7, Cyble or HRI product likeness. Fictional reading 01234. Identify both meter and sensor to find the pulse size. No brand logos or real identifiers.</desc>
+  <rect width="600" height="548" rx="16" fill="#f7fafb"/>
+  <g font-family="Arial, sans-serif" fill="#203744">
+    <text x="28" y="42" font-size="30" font-weight="700">Clip-on pulse sensor</text>
+    <text x="28" y="76" font-size="24" fill="#526975">Generic shape · identify both parts</text>
+    <path d="M34 385H566" fill="none" stroke="#8ca5af" stroke-width="24"/>
+    <rect x="140" y="310" width="220" height="114" rx="32" fill="#dce6e9" stroke="#425e6c" stroke-width="4"/>
+    <circle cx="250" cy="281" r="108" fill="#dce6e9" stroke="#425e6c" stroke-width="4"/>
+    <circle cx="250" cy="281" r="96" fill="#fff" stroke="#8ca5af" stroke-width="2"/>
+    <rect x="178" y="264" width="144" height="42" rx="4" fill="#203744"/>
+    <text x="250" y="295" text-anchor="middle" fill="#fff" font-family="monospace" font-size="32">01234</text>
+    <text x="250" y="340" text-anchor="middle" font-size="24">m³ / kL</text>
+    <path d="M401 214C466 214 450 133 497 133H556" fill="none" stroke="#425e6c" stroke-width="4" stroke-linecap="round"/>
+    <path d="M300 250V310H326V275H402V250" fill="#dce6e9" stroke="#425e6c" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="300" y="174" width="116" height="104" rx="14" fill="#edf3f5" stroke="#425e6c" stroke-width="4"/>
+    <path d="M316 250H400" fill="none" stroke="#8ca5af" stroke-width="2"/>
+    <g fill="none" stroke="#167b9c" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M358 174V144H326"/>
+      <path d="M504 133V117"/>
+    </g>
+    <text x="228" y="137" text-anchor="middle" font-size="26" font-weight="700">Pulse unit</text>
+    <text x="504" y="105" text-anchor="middle" font-size="24" font-weight="700">Cable</text>
+    <rect x="28" y="478" width="544" height="48" rx="6" fill="#e3eef2"/>
+    <text x="300" y="510" text-anchor="middle" font-size="25" font-weight="700">Value depends on meter + sensor</text>
+  </g>
+</svg>

@@ -38,6 +38,8 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 
 ## 3. Work out which style you have
 
+Compare [meter types and pulse sizes](Meter-Types-and-Pulse-Sizes) to identify your register layout and expected litres per pulse before calibrating.
+
 ![Illustration: three installation styles, a clip-on MRC unit on the meter, a separate cable-connected tag, and an integrated V200HT meter](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/taggle-types.svg)
 
 *Illustration with simplified shapes. Appearance alone doesn't tell you the model or whether it will work.*
