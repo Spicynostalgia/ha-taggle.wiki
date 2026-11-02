@@ -33,11 +33,11 @@ This checked the Docker installation and Home Assistant discovery using live rad
 - In the hour overlapping a separate long-running receiver, the counts matched exactly: **4 pulses = 4 pulses**. That is a one-hour check, not a billing-accuracy claim.
 - **Four other meters** were heard within about **20 minutes**. Today's neighbourhood aggregates were **unknown**, as [expected](Neighbourhood-Comparison#who-qualifies-for-today): they require **three qualifying neighbours**, not merely three heard IDs.
 
-<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-light.png" alt="Real first-hour Taggle card data with meter ID redacted to fictional 123456" width="552">
+<img src="https://raw.githubusercontent.com/wiki/Spicynostalgia/ha-taggle/images/real-card-light.png" alt="Real first-hour Taggle card data with meter ID redacted to fictional 123456" width="552">
 
 *Real first-hour card data, with the meter ID redacted to fictional `123456`: 35 pulses last hour and 30.09 dB SNR. This screenshot is a different interval from the 4-pulse overlap check above.*
 
-<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-device.png" alt="Real Home Assistant MQTT device page, ID redacted to Taggle 123456, with usage sensors and diagnostics" width="800">
+<img src="https://raw.githubusercontent.com/wiki/Spicynostalgia/ha-taggle/images/real-device.png" alt="Real Home Assistant MQTT device page, ID redacted to Taggle 123456, with usage sensors and diagnostics" width="800">
 
 *Real Home Assistant device page: MQTT device “Taggle 123456”, usage sensors and diagnostics. ID redacted to `123456`. The `card-light`, `card-dark`, `card-mobile` and `card-multi` previews elsewhere use synthetic data.*
 
