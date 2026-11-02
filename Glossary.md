@@ -12,7 +12,7 @@ An extra program that Home Assistant OS installs and manages for you. Newer Home
 
 ### Calibration
 
-Using readings from your meter's dial to work out litres per pulse. An absolute dial estimate would also need the counter's starting offset; the manual method in release 0.2.1 converts usage differences only. Guided calibration is not released. See [Calibration](Calibration).
+Using readings from your meter’s dial to work out litres per pulse and the radio counter’s starting offset. Guided calibration in **0.3.0** can establish both, providing usage litres and an estimated absolute Meter reading; follow status if more readings are needed. See [Calibration](Calibration).
 
 ### Chip
 

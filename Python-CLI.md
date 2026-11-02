@@ -23,7 +23,7 @@ Python **3.14 is excluded**: the pinned NumPy/SciPy versions have no CPython 3.1
 ```sh
 git clone https://github.com/Spicynostalgia/ha-taggle.git
 cd ha-taggle
-git checkout --detach 3987db6
+git checkout --detach v0.3.0
 python3 --version
 python3 -m venv .venv
 . .venv/bin/activate
@@ -32,7 +32,7 @@ cp config.example.json config.json
 chmod 600 config.json
 ```
 
-These commands select release **0.2.1**. Check `python3 --version` shows **3.11–3.13** before creating the environment. Run these commands in a terminal on the receiver host.
+These commands select release **0.3.0**. Check `python3 --version` shows **3.11–3.13** before creating the environment. Run these commands in a terminal on the receiver host.
 
 Run `pip show ha-taggle` inside this environment to check the installed receiver version.
 
@@ -50,7 +50,7 @@ Installing gives you two commands.
 | Command | What it does |
 | --- | --- |
 | `taggle-rx` | The receiver. It decodes radio and publishes to MQTT. |
-| `taggle-calibrate` | A helper that works out litres per pulse from your readings. See [Calibration](Calibration). |
+| `taggle-calibrate` | A helper that works out litres per pulse from your readings. See [Calibration’s technical detail](Calibration#technical-detail). |
 
 ### `taggle-rx` options
 

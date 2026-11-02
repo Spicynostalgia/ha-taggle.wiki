@@ -92,7 +92,7 @@ There are usually **several numbers** in the box. You want the one on the **tran
 ## 5. Take your photos
 
 - [ ] **Transmitter label**, close up, sharp and readable.
-- [ ] **The whole dial face**, including printed units (kL, m³ or L), multipliers and decimal digits. Keep the original photo and its time. A pre-installation photo alone cannot be used for manual calibration: you need the matching `meter_count` observation with no intervening water use. [Take fresh aligned readings](Calibration#step-2-take-two-aligned-readings) once reception works.
+- [ ] **The whole dial face**, including printed units (kL, m³ or L), multipliers and decimal digits. Keep the original photo and its time. A pre-installation photo without stored counter history cannot be aligned. Once reception works, [take fresh readings just after transmissions](Calibration#guided-calibration-recommended); an older photo needs its original measurement time in the same reading command.
 - [ ] Photos of the whole box layout, in case you need help.
 
 > [!WARNING]

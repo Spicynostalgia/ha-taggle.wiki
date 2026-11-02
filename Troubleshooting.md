@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Fix startup errors immediately. Once the USB receiver is listening, compare reception over **65 minutes** after an antenna or gain change: the transmitter normally sends only about once an hour. Release **0.2.1** has no listening heartbeat or MQTT connection log message; use the Home Assistant device list to check discovery.
+Fix startup errors immediately. Once the USB receiver is listening, compare reception over **65 minutes** after an antenna or gain change: the transmitter normally sends only about once an hour. Release **0.3.0** logs startup, MQTT connection and a listening summary every 15 minutes in normal mode. See [log examples](First-Scan-and-Tap-Test#normal-mode-startup-and-heartbeat); a scan has no normal heartbeat.
 
 > [!TIP]
 > Before asking for help, note your ha-taggle version, installation method, USB receiver model and exact error text. Replace transmitter IDs with fictional `123456` and leave out passwords and private configuration. [Unknown signal details are fine](Reporting-Compatibility).
@@ -27,7 +27,15 @@ Only one program can use the USB receiver. Stop other SDR software **before** co
 | Still busy after competing receivers stop | Linux DVB TV driver | The tested Docker image detached it automatically. On Debian/Ubuntu hosts only, follow [driver troubleshooting](Installing-with-Docker#device-busy-release-the-dvb-tv-driver) if needed. HA OS users should check add-ons, USB and power, then seek help; these host commands are not an HA OS setup step. |
 | “No supported devices found” | USB mapping or passthrough | Docker: check `/dev/bus/usb` mapping. VM: pass the device to the VM. HA OS: reconnect the USB receiver and restart **Taggle water meter**. |
 | “No supported devices found” | Power or cable | Try another port, extension cable or powered hub. |
-| Errors after unplugging | USB disconnected | Replug it. The receiver retries every couple of seconds; restart the receiver if needed. |
+| Errors after unplugging | USB disconnected | Replug it. A previously working SDR that disconnects is retried after 2 seconds. If it then stops immediately, retry delay grows up to 60 seconds; see the message below. |
+
+### No SDR: retry backoff in 0.3.0
+
+```text
+No RTL-SDR found or it stopped at once. Check it is plugged in, that a VM has USB passthrough, and that no other SDR program or container is using it. Retrying every 2 s (up to 60 s); this reminder repeats every 10 minutes.
+```
+
+With no samples, retry delay doubles up to **60 seconds**, and this receiver reminder is limited to once every **10 minutes**. The first delay shown can differ on later retries; driver errors may still appear. A working SDR that drops out initially retries after **2 seconds** (`SDR stopped; reconnecting in 2 seconds`). Check USB connection, VM passthrough and competing SDR apps/containers. MQTT and a heartbeat alone do not establish healthy radio input.
 
 ## Home Assistant shows nothing
 
@@ -53,6 +61,20 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 | `meter_count` differs from the dial | Expected | It adds recovered pulse differences. Neither it nor the wrapping raw counter is the dial reading. |
 | Energy has no earlier history | No historical import | Newly recovered intervals enter `total_litres` at the active litres per pulse. Previously stored intervals are not recalculated or backfilled. See [Energy](Energy-Dashboard). |
 
+## Calibration or possible-leak messages
+
+| Symptom | Next action |
+| --- | --- |
+| “Not litres yet” | Follow [guided calibration](Calibration), using the full dial reading and matching unit. |
+| Dial entry rejected or excluded | Follow Calibration status. Check digits, unit, photo time, timezone and transmitter ID; [delete the mistaken reading](Calibration#correct-or-reset-readings), then submit a correction. |
+| Reading waiting for next transmission | Keep receiving so a later frame can bracket it. An old photo without prior counter history needs a fresh reading. |
+| Several pulse sizes fit | Take another reading just after a transmission after more normal water use; do not force an arbitrary factor. |
+| Dial about 1000× off | m³ and kL are equal; L is 1000× smaller. Correct the unit and reading. |
+| Calibrated usage but Meter reading absent | Absolute counter/offset may be ambiguous after a gap. Follow status and enter a fresh reading. |
+| “Counter sequence changed” | Back up state, then reset calibration and take fresh readings as status requests. |
+| Possible leak badge | Check household water use and the physical meter. Read [rules and recovery](Leak-Detection); irrigation and normal night use can trigger it. |
+| Possible leak OFF or unavailable | OFF is no qualifying hint, not proof of no leak. Unavailable follows usage: check reception and supported clear counts. |
+
 ## Neighbourhood row says “unknown”
 
 | Possible cause | Next action |
@@ -68,7 +90,7 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 | “Custom element doesn't exist: taggle-card” | Check the [manual resource steps](Dashboard-Card#install-manually-no-hacs) or reinstall through HACS, then refresh the browser cache. The resource must serve JavaScript, not a GitHub HTML page. |
 | “Waiting for MQTT entities” | [Copy the actual entity IDs](Entities-Reference#find-and-copy-an-entity-id) into the matching card YAML entries. |
 | “Device lookup failed” | Use an explicit `entities:` map instead of `device:`. |
-| “Usage unavailable” before any observation | In card 0.2.1 this can appear before the first supported frame. Confirm startup and discovery, then allow an hourly transmission. Investigate it if a previously working meter loses usage. |
+| “Usage unavailable” before any observation | Card 0.3.0 shows “Waiting for first reading (can take up to an hour)” for a new meter. Confirm startup and discovery; a previously observed meter keeps warnings when reception or usable counts fail. |
 | Old card version still showing | Update `?v=` on the resource URL and refresh the browser cache. |
 
 ## Still stuck?

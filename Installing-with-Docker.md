@@ -2,7 +2,7 @@
 
 Use this route for **Home Assistant Container**, or a receiver on a separate Linux computer. Docker runs the receiver in its own software container. Home Assistant OS users should follow the [add-on guide](Installing-the-Add-on). Existing Core users can also use this route; Core is a legacy HA installation method.
 
-These instructions target **receiver 0.2.1** at source commit `3987db6`. The [2 November 2026 hardware test](Tested-Hardware) used Debian 13, Docker 26 + Compose v2, an RTL-SDR Blog V4 passed through to a VM, Home Assistant 2026.10.4 Container and Mosquitto 2. Only the same single Gladstone transmitter was tested. Ubuntu commands and the authenticated broker recipe below are not additional radio field tests.
+These instructions target **receiver 0.3.0**. The historical hardware test used **0.2.1**; it does not establish field verification of every 0.3.0 feature. The [2 November 2026 hardware test](Tested-Hardware) used Debian 13, Docker 26 + Compose v2, an RTL-SDR Blog V4 passed through to a VM, Home Assistant 2026.10.4 Container and Mosquitto 2. Only the same single Gladstone transmitter was tested. Ubuntu commands and the authenticated broker recipe below are not additional radio field tests.
 
 You'll need a Linux **amd64 or arm64/aarch64** computer, the USB receiver and antenna, a running Home Assistant installation with an administrator account, and a reachable MQTT broker. A VM needs USB passthrough. Stop any other SDR software using this receiver.
 
@@ -48,7 +48,7 @@ Get the release's files:
 ```sh
 git clone https://github.com/Spicynostalgia/ha-taggle.git
 cd ha-taggle
-git checkout --detach 3987db6
+git checkout --detach v0.3.0
 cp config.example.json config.json
 mkdir -p data
 chmod 700 data
@@ -56,7 +56,7 @@ chmod 600 config.json
 nano docker-compose.yml
 ```
 
-Change the receiver `image:` line to `ghcr.io/spicynostalgia/ha-taggle:0.2.1`. In `nano`, press **Ctrl+O**, **Enter** to save, then **Ctrl+X** to exit. **All later commands run from this cloned `ha-taggle` directory** unless stated otherwise.
+Change the receiver `image:` line to `ghcr.io/spicynostalgia/ha-taggle:0.3.0`. In `nano`, press **Ctrl+O**, **Enter** to save, then **Ctrl+X** to exit. **All later commands run from this cloned `ha-taggle` directory** unless stated otherwise.
 
 ## Step 2: Edit `config.json`
 
@@ -71,7 +71,7 @@ Edit the copied file, keeping the outer braces and other settings:
 - Change **`host` inside the existing `"mqtt": { ... }` block** to the broker computer's LAN IP, then set its `port`, `username` and `password`. Do not add a literal `mqtt.host` key. Follow the address and broker instructions below if needed.
 - Keep `"data_dir": "/data"`; Compose maps it to `./data` on the host.
 - Keep `"sample_rate": 2400000`; only that rate is supported.
-- Keep `"litres_per_count": {}` until [manual calibration](Calibration). Do not copy an example litres-per-pulse value.
+- Keep `"litres_per_count": {}` for [guided calibration](Calibration). Do not copy an example litres-per-pulse value.
 - **Neighbourhood comparison is on by default.** It publishes group statistics with assumed litres per pulse, not individual neighbour IDs/usage. To disable collection before starting, set `"neighbourhood": false`. [Read its assumptions and privacy exceptions](Neighbourhood-Comparison).
 
 JSON needs **double quotes**, commas between entries, **no comments** and **no trailing comma**. Save and exit `nano` with **Ctrl+O → Enter → Ctrl+X**. `chmod 600` above keeps the broker password readable only by your host user. See [Configuration reference](Configuration-Reference) for defaults, ranges and setting formats. Never add add-on-only `scan_minutes` to standalone JSON.
@@ -176,7 +176,7 @@ docker compose stop taggle
 docker compose run --rm taggle --config /config/options.json --scan 65
 ```
 
-Look for receiver detection and `Reading samples in async mode...` before waiting. Scanning prints decoded IDs and signal details, with no MQTT or saved state/log files. **Ctrl+C stops the foreground scan** early. Once startup is healthy, allow **65 minutes** to cover a typical hourly transmission opportunity; reception is not guaranteed. Release 0.2.1 has no heartbeat or scan timestamps. Counts appear only for configured IDs with clear frames.
+Look for receiver detection and `Reading samples in async mode...` before waiting. Scanning prints decoded IDs and signal details, with no MQTT or saved state/log files. **Ctrl+C stops the foreground scan** early. Once startup is healthy, allow **65 minutes** to cover a typical hourly transmission opportunity; reception is not guaranteed. In 0.3.0 scans include sample-derived UTC timestamps and one-decimal signal measurements, but no normal-mode heartbeat. Counts appear only for configured IDs with clear frames.
 
 If you started with empty `meter_ids`, identify a candidate from your label or the [water-use check](First-Scan-and-Tap-Test), then edit `config.json`. Keep only your own confirmed ID in normal use. A scan must end before normal reception can use the same USB receiver.
 
@@ -195,21 +195,21 @@ RTL-SDR Blog V4 Detected
 Reading samples in async mode...
 ```
 
-Check the selected image with `docker compose images taggle`; the device page also reports the receiver software version. The container should stay running. Fix USB/startup errors now. **0.2.1 can then be quiet for up to an hour**; it has no listening heartbeat or MQTT connection log message.
+Check the selected image with `docker compose images taggle`; the device page also reports the receiver software version. The container should stay running. Fix USB/startup errors now. In **0.3.0**, look for `Listening on 922.2 MHz for meter(s): 1 configured; first reading can take up to an hour` and `MQTT connected` in normal mode. A listening summary appears every 15 minutes, counting other meters without listing their IDs. It does not prove your own meter was heard; see [startup and heartbeat examples](First-Scan-and-Tap-Test#normal-mode-startup-and-heartbeat).
 
 Once MQTT connects, open **Settings → Devices & services → MQTT → Devices**. **Taggle 123456** (your ID) and the enabled **Taggle neighbourhood** device should appear **before a radio reading**. If absent, check broker connectivity, configured IDs, discovery and scan mode; waiting for a transmission does not fix discovery.
 
 Leave the receiver running for up to an hour. On your Taggle device, check **Last seen** under Diagnostics and **Last hour** pulses. Neighbourhood values remain unknown until their [separate groups qualify](Neighbourhood-Comparison). **Ctrl+C in `logs -f` only closes the log viewer**; the detached receiver keeps running.
 
-Next: [check ownership using a household tap](First-Scan-and-Tap-Test), then optionally add the [dashboard card](Dashboard-Card). In **card 0.2.1**, a new card may say **“Waiting for a reading”** or show **“Usage unavailable”** before the first supported frame, depending on entity availability. A previously working meter losing usage needs [Troubleshooting](Troubleshooting).
+Next: [check ownership using a household tap](First-Scan-and-Tap-Test), then optionally add the [dashboard card](Dashboard-Card). In **card 0.3.0**, a new card says **“Waiting for first reading (can take up to an hour)”**. A previously working meter losing usage needs [Troubleshooting](Troubleshooting).
 
 ## Technical detail: container behaviour
 
-The supplied [docker-compose.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/docker-compose.yml) uses `ghcr.io/spicynostalgia/ha-taggle:latest` for amd64/aarch64. The steps above pin **`:0.2.1`** so the receiver matches this guide. A commented `build` block enables local builds. It maps `/dev/bus/usb:/dev/bus/usb` on Linux, mounts `config.json` read-only at `/config/options.json`, mounts `./data` for persistent state, and restarts with `unless-stopped`. `device` can be an RTL index or its USB serial. The image includes the RTL-SDR Blog driver; no host driver installation or transmit software is needed.
+The supplied [docker-compose.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/docker-compose.yml) uses `ghcr.io/spicynostalgia/ha-taggle:0.3.0` for amd64/aarch64. The steps above pin **`:0.3.0`** so the receiver matches this guide. A commented `build` block enables local builds. It maps `/dev/bus/usb:/dev/bus/usb` on Linux, mounts `config.json` read-only at `/config/options.json`, mounts `./data` for persistent state, and restarts with `unless-stopped`. `device` can be an RTL index or its USB serial. The image includes the RTL-SDR Blog driver; no host driver installation or transmit software is needed.
 
-The receiver restarts its SDR process after disconnects and reanchors incoming samples to wall time. Memory queues are bounded. Input backpressure can still lose samples; raw unsigned IQ cannot measure that loss.
+The receiver retries a working SDR disconnect after two seconds and reanchors incoming samples to wall time. If no samples arrive, retry delay grows to 60 seconds with a clear reminder every ten minutes; see [no-SDR backoff](Troubleshooting#no-sdr-retry-backoff-in-030). Memory queues are bounded. Input backpressure can still lose samples; raw unsigned IQ cannot measure that loss.
 
-**Back up `config.json` and `./data`**, especially `state.json` and `neighbourhood.salt`; keep them private. The manual litres-per-pulse setting lives in config; cumulative totals live in state. Restarts preserve them. Deleting state loses the baseline and does not repair reception. Keep the same persistent mount when recreating the container.
+**Back up `config.json` and `./data`**, especially `state.json` and `neighbourhood.salt`; keep them private. Manual factor/offset pins live in config; cumulative totals, entered dial readings, selected unit and the automatic solution live in state. Restarts preserve them. Deleting state loses the baseline and does not repair reception. Keep the same persistent mount when recreating the container.
 
 ## Device busy: release the DVB TV driver
 
@@ -229,7 +229,7 @@ Then unplug/replug the USB receiver or reboot. The [quick start guide](https://w
 ## Updating
 
 1. Stop the receiver with `docker compose stop taggle` before copying `config.json` and the private `data` directory to your backup location.
-2. Select the released version you intend to use in `docker-compose.yml`. This guide covers **0.2.1**. Review its release notes before changing versions.
+2. Select the released version you intend to use in `docker-compose.yml`. This guide covers **0.3.0**. Review its release notes before changing versions.
 3. Run the commands below from the same receiver directory, keeping the existing data mount:
 
    ```sh

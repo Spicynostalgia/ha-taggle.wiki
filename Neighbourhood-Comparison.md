@@ -86,7 +86,7 @@ ha-taggle **can't know** your neighbours' litres per pulse. It does this:
 
 Calibrating your first configured meter therefore also changes the default neighbourhood display to **assumed litres**. An explicit neighbour litres-per-pulse setting overrides that fallback; it does not calibrate any individual neighbour.
 
-The **card** hides its percentage when displayed units differ or the average is zero. **Receiver 0.2.1 limitation:** if the first configured meter is uncalibrated and a later meter is calibrated, MQTT can still publish a raw-pulse `vs_neighbourhood_today` percentage for that later meter while the neighbourhood remains in pulses. Do not interpret it as a litres comparison. With assumed neighbour litres and an uncalibrated own meter, the receiver publishes no percentage.
+The **card** hides its percentage when displayed units differ or the average is zero. **Receiver 0.3.0 limitation:** if the first configured meter is uncalibrated and a later meter is calibrated, MQTT can still publish a raw-pulse `vs_neighbourhood_today` percentage for that later meter while the neighbourhood remains in pulses. Do not interpret it as a litres comparison. With assumed neighbour litres and an uncalibrated own meter, the receiver publishes no percentage.
 
 ## Caveats: read before you compare
 

@@ -1,9 +1,9 @@
 # Getting started
 
-This page maps the setup for release **0.2.1**. Allow time to install the receiver, wait up to an hour for a reading, then calibrate over normal water use. You may need extra time if Home Assistant or MQTT is new to you.
+This page maps the setup for release **0.3.0**. Allow time to install the receiver, wait up to an hour for a reading, then calibrate over normal water use. You may need extra time if Home Assistant or MQTT is new to you.
 
 > [!IMPORTANT]
-> **The transmitter does not send the reading on your meter's dial.** It sends a wrapping pulse counter with an unknown starting value and an unknown number of litres per pulse. ha-taggle's `meter_count` is a different value again: it adds recovered hourly pulse differences. Neither value is the dial reading. In release **0.2.1**, [manual calibration](Calibration) converts usage differences to litres; it does not reconstruct the absolute dial reading. Guided calibration is not released. Never assume one pulse equals one litre.
+> **The transmitter does not send the reading on your meter’s dial.** It sends a pulse counter with an **unknown starting offset and unknown litres per pulse**. [Guided calibration](Calibration) is available in **0.3.0**: two dial readings separated by enough normal water use can establish both. Follow **Calibration status** if another reading is needed. Until calibrated, usage stays in pulses. Check the estimated reading against the physical dial; this is experimental, not billing-grade measurement.
 
 ![Illustration: the meter box sends an hourly radio message to an antenna and RTL-SDR, then the Home Assistant host, MQTT broker and dashboard](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/setup-diagram.svg)
 
@@ -16,7 +16,7 @@ This page maps the setup for release **0.2.1**. Allow time to install the receiv
 3. Your **[RTL-SDR](Glossary#rtl-sdr)** (a USB radio) and an antenna pick up that message.
 4. **ha-taggle** decodes it, checks it for errors and works out how many pulses happened in each hour.
 5. It sends the numbers to an **[MQTT broker](Glossary#mqtt-broker)**. Home Assistant reads them from there.
-6. The **dashboard card** shows them. After you [calibrate](Calibration), the pulses become litres.
+6. The optional **dashboard card** shows them and guides dial entry. After you [calibrate](Calibration), usage becomes litres and **Meter reading** estimates your dial total.
 
 > [!NOTE]
 > **Why hourly?** The transmitter only sends about once an hour, so readings arrive about once an hour. ha-taggle can't show live flow, and it isn't an instant leak alarm.
@@ -55,8 +55,10 @@ Home Assistant's supported installation methods are OS and Container. Core and S
 | 4 | Choose a route below and install the receiver | [Add-on](Installing-the-Add-on) · [Docker](Installing-with-Docker) |
 | 5 | Receive a reading, scan if needed, and check ownership using a household tap | [First scan and water-use check](First-Scan-and-Tap-Test) |
 | 6 | Optionally add the custom card; standard sensor cards also work | [Dashboard card](Dashboard-Card) |
-| 7 | Measure litres per pulse over normal water use | [Manual calibration](Calibration) |
-| 8 | Add the litres total to Energy | [Energy dashboard](Energy-Dashboard) |
+| 7 | Enter dial readings just after consecutive transmissions to calibrate litres and the starting offset | [Guided calibration](Calibration) |
+| 8 | Add the estimated Meter reading to Energy | [Energy dashboard](Energy-Dashboard) |
+
+The [possible-leak hint](Leak-Detection) is enabled by default for your configured meters and works before litre calibration. It uses hourly totals, so it cannot provide an instant alarm.
 
 [Neighbourhood comparison](Neighbourhood-Comparison) is **on by default**. You can disable it before starting the receiver. It uses group statistics and assumed litres per pulse, so it is only a rough comparison.
 

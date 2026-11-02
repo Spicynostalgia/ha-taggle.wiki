@@ -4,7 +4,7 @@ Use a scan to find nearby transmitters, then a **water-use check** to help confi
 
 > [!TIP]
 > **What you'll need**
-> - [ ] ha-taggle 0.2.1 installed ([add-on](Installing-the-Add-on), [Docker](Installing-with-Docker) or [Python](Python-CLI))
+> - [ ] ha-taggle 0.3.0 installed ([add-on](Installing-the-Add-on), [Docker](Installing-with-Docker) or [Python](Python-CLI))
 > - [ ] The antenna connected and positioned ([placement tips](Hardware-and-Antennas#placement))
 > - [ ] **65 minutes** for the scan
 > - [ ] A 10 L bucket and nobody else using water during the water-use check
@@ -37,20 +37,21 @@ Transmitters typically send about once an hour. Scan for 65 minutes to cover an 
 
 ### Read the output
 
-Each valid message prints one line. This is a fictional **0.2.1** example:
+Each valid message prints one line. This is a fictional **0.3.0** example:
 
 ```json
-{"meter_id": 123456, "snr_median_db": 12.4, "signal_level_dbfs": -43.2}
+{"time":"2026-11-02T08:15:00+00:00","meter_id":123456,"snr_median_db":12.4,"signal_level_dbfs":-43.2}
 ```
 
 | Field | Meaning |
 | --- | --- |
+| `time` | Sample-derived UTC frame time, not decoding completion time |
 | `meter_id` | The transmitter ID heard |
 | `snr_median_db` | **[SNR](Glossary#snr)**, signal-to-noise ratio in decibels. Higher is better for comparing positions. |
 | `signal_level_dbfs` | Signal level in **[dBFS](Glossary#dbfs)**. Closer to 0 means stronger. |
 | `counts` | Raw counters. Shown **only** for IDs already in `meter_ids`, and only for clear (unencrypted) messages. |
 
-Release 0.2.1's scan has **no timestamp or byte-length field**. Missing `counts` for an unconfigured ID does not establish encryption. Counts for your configured ID establish a supported clear format, but not whether it is 18 or 21 bytes. See [supported formats and field-test limits](Hardware-and-Antennas#technical-detail-transmitter-support) and [Protocol](Protocol).
+Release 0.3.0 includes **UTC timestamps and one-decimal signal measurements**, but **no byte-length field**. Missing `counts` for an unconfigured ID does not establish encryption. Counts for your configured ID establish a supported clear format, but not whether it is 18 or 21 bytes. See [supported formats and field-test limits](Hardware-and-Antennas#technical-detail-transmitter-support) and [Protocol](Protocol).
 
 > [!NOTE]
 > **Is my SNR good enough?** There is no proven threshold. This is an estimate measured after decoding, not straight off the antenna. Generated tests use 5 dB as a test setting, not a reception rule. Judge whether your own transmitter is received consistently over several hourly opportunities.
@@ -64,8 +65,21 @@ Release 0.2.1's scan has **no timestamp or byte-length field**. Missing `counts`
 2. Check the antenna connection. Move it to a window facing the meter or higher up.
 3. Use the USB extension to move the receiver away from the computer.
 4. Try gain 49; reduce it if reception gets worse. Add-on: **Save → Restart**. Docker: edit `gain` in `config.json`; the next scan command reads it. Python: stop and rerun the scan after editing.
-5. Once startup is healthy, compare reception over a full **65 minutes** after each change. Scan mode can remain silent between decoded frames; 0.2.1 has no listening heartbeat.
+5. Once startup is healthy, compare reception over a full **65 minutes** after each change. Scan mode can remain silent between decoded frames; it has no normal listening heartbeat.
 6. Still nothing? Check [Troubleshooting](Troubleshooting) for USB, channel and mobile-network-meter checks.
+
+## Normal-mode startup and heartbeat
+
+After [returning to normal reception](#part-3-back-to-normal), 0.3.0 logs startup, broker connection and configured-meter updates. Fictional example (order can vary):
+
+```text
+INFO Listening on 922.2 MHz for meter(s): 1 configured; first reading can take up to an hour
+INFO MQTT connected to 192.168.1.50:1883
+INFO Meter 123456: +10 pulses last hour, SNR 30.1 dB
+INFO still listening: 0 frames from 0 other meters heard in the last 15 min
+```
+
+The **15-minute** heartbeat counts frames and distinct other meters without listing neighbour IDs. It shows that the receiver runs; it does not prove your own meter was heard or that USB acquisition is healthy. Check SDR detection and `Reading samples in async mode...` first. **Scan mode has no MQTT, startup listening announcement or normal heartbeat.** A no-SDR warning needs [USB troubleshooting](Troubleshooting#the-dongle-wont-open), not another hour of waiting.
 
 ## Part 2: The water-use check
 
@@ -94,7 +108,7 @@ Keep only your own confirmed ID in `meter_ids`, then use your installation's act
 | Docker | Let the one-off scan finish or stop it with Ctrl+C. Save `config.json`, then run `docker compose up -d taggle` from the receiver repository. |
 | Python | Stop the scan, save `config.json`, then run `taggle-rx --config config.json` without `--scan`. |
 
-**Do not add `scan_minutes` to Docker/Python JSON**; it is add-on-only. Devices should appear as soon as normal mode connects to MQTT, before radio values arrive. If none appear, check [MQTT discovery](Troubleshooting#home-assistant-shows-nothing). Next: optionally add the [dashboard card](Dashboard-Card).
+**Do not add `scan_minutes` to Docker/Python JSON**; it is add-on-only. Devices should appear as soon as normal mode connects to MQTT, before radio values arrive. If none appear, check [MQTT discovery](Troubleshooting#home-assistant-shows-nothing). Next: optionally add the [dashboard card](Dashboard-Card), then follow [guided calibration](Calibration).
 
 ## Further reading
 

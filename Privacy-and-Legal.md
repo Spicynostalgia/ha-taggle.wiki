@@ -47,7 +47,7 @@ ha-taggle is an unofficial, community project. It isn't affiliated with, endorse
 
 ## Licence
 
-The ha-taggle software and card are MIT licensed. Bundled components such as the RTL-SDR Blog driver keep their own licences. See the [README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#license-and-disclaimer).
+The ha-taggle software and card are MIT licensed. Bundled components such as the RTL-SDR Blog driver keep their own licences. See the [README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#licence-and-disclaimer).
 
 ## Technical detail: configuration, logs and persistence
 

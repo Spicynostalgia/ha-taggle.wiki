@@ -14,11 +14,11 @@ No. It's a radio *listener*. It can't send anything to the meter. Your bill stil
 
 ### Can it show live flow or alert me to a leak instantly?
 
-No. The transmitter sends about **once an hour**, so the fastest you'll know is about an hour later. You *can* build Home Assistant automations on hourly use, for example "water used between 2 am and 4 am".
+The transmitter sends about **once an hour**, so there is no live flow or instant alarm. **0.3.0** includes a [Possible leak hint](Leak-Detection), enabled by default for configured meters. It uses continuous hourly usage or a completed local night window, needs no litre calibration and can be triggered by ordinary use or irrigation. OFF is not proof of no leak.
 
 ### Why pulses and not litres?
 
-The transmitter sends a wrapping pulse counter, with an unknown starting offset and unknown litres per pulse. Release 0.2.1 uses manual calibration to convert usage differences to litres. It does not reconstruct the dial reading. See [Calibration](Calibration).
+The transmitter sends a wrapping pulse counter, with an unknown starting offset and unknown litres per pulse. **0.3.0** uses guided dial readings to determine litres per pulse and the starting offset. Two readings separated by enough normal water use may solve both; status asks for another when needed. Until solved, use pulses. See [Calibration](Calibration).
 
 ### Why doesn't `meter_count` match the dial on my meter?
 

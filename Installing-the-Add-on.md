@@ -1,6 +1,6 @@
 # Installing the add-on
 
-The recommended path for **Home Assistant OS**. An add-on is a program managed by Home Assistant OS. Existing **Supervised** installations can use this legacy route, but upstream support for Supervised ended with Home Assistant 2025.12. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. These instructions cover **ha-taggle 0.2.1**. Check the version shown on its **Info** tab; guided calibration is not released.
+The recommended path for **Home Assistant OS**. An add-on is a program managed by Home Assistant OS. Existing **Supervised** installations can use this legacy route, but upstream support for Supervised ended with Home Assistant 2025.12. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. These instructions cover **ha-taggle 0.3.0**. Check the version shown on its **Info** tab; [guided calibration](Calibration) is available.
 
 Using Home Assistant Container or Core? Go to [Installing with Docker](Installing-with-Docker) instead.
 
@@ -59,7 +59,7 @@ If your menus look different, see HA's guide to [installing a third-party app re
 
 Open **Taggle water meter → Configuration**. In the form, `meter_ids` is a **list of numbers**: add your transmitter ID as one list item. Keep the other options. If using the **⋮ → Edit in YAML** view, change the existing entry to `meter_ids: [123456]`, replacing fictional `123456` with your ID. Do not paste Docker JSON or edit Home Assistant's `configuration.yaml`.
 
-Match Home Assistant's named timezone: for example `Australia/Brisbane`, `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`. Brisbane is not an Australia-wide default because daylight saving differs. Leave `litres_per_count: []` until you measure litres per pulse.
+Match Home Assistant's named timezone: for example `Australia/Brisbane`, `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`. Brisbane is not an Australia-wide default because daylight saving differs. Leave `litres_per_count: []` for guided calibration.
 
 **Neighbourhood comparison is on by default.** It publishes group figures using assumed litres per pulse, not individual neighbour IDs/usage. To disable before first Start, set `neighbourhood: false`. [Read its assumptions and privacy exceptions](Neighbourhood-Comparison).
 
@@ -90,7 +90,7 @@ neighbourhood_min_meters: 3
 
 Leave the radio and logging settings at their defaults while checking first reception. Configure only your own ID and leave `litres_per_count` empty until measured.
 
-Follow [Calibration](Calibration#step-5-apply-litres-per-pulse) when ready to enter litres per pulse. The add-on's list format differs from Docker's JSON map. See [Configuration reference](Configuration-Reference) for complete formats, defaults and ranges.
+Follow [guided calibration](Calibration) to enter dial readings in Home Assistant; no maths, configuration edit or restart is needed for submissions. Advanced factor/offset pins use a list format, differing from Docker’s JSON map. See [Configuration reference](Configuration-Reference) for complete formats, defaults and ranges.
 
 Click **Save**.
 
@@ -100,7 +100,7 @@ Click **Save**.
 ## Step 5: Start it
 
 1. [ ] Click **Start** on the **Info** tab. Turn on **Start on boot**.
-2. [ ] Open **Log**. Check that the add-on stays running and that `Reading samples in async mode...` appears. A V4 can also show `RTL-SDR Blog V4 Detected`. Fix startup errors before waiting; 0.2.1 has no listening heartbeat or MQTT connection log message.
+2. [ ] Open **Log**. Check that the add-on stays running and that `Reading samples in async mode...` appears. A V4 can also show `RTL-SDR Blog V4 Detected`. Fix startup errors before waiting. Normal mode logs `Listening on 922.2 MHz`, `MQTT connected`, configured-meter updates and a summary every 15 minutes. Scans have no MQTT or normal heartbeat; see [log examples](First-Scan-and-Tap-Test#normal-mode-startup-and-heartbeat).
 3. [ ] **Scanning?** Follow [First scan and water-use check](First-Scan-and-Tap-Test). A scan has no MQTT connection; a completed scan stops. Before normal operation, confirm your ID, change `scan_minutes` to `0`, **Save**, then **Start/Restart** this add-on.
 4. [ ] **Normal mode?** Open **Settings → Devices & services → MQTT → Devices**. Discovery should create **Taggle 123456** (your ID) and the enabled **Taggle neighbourhood** device once MQTT connects, before a radio reading. If absent, check [MQTT discovery](Troubleshooting#home-assistant-shows-nothing).
 5. [ ] Leave it running for up to an hour. Open your Taggle device and check **Last seen** under Diagnostics and **Last hour** pulses. Then [check ownership](First-Scan-and-Tap-Test#part-2-the-water-use-check).
@@ -109,11 +109,11 @@ Before the first radio frame, meter values may be unknown or unavailable. Neighb
 
 ## Where is my data kept?
 
-State is saved under the add-on's `/data` folder. It survives restarts and upgrades. **Include the add-on's data in Home Assistant backups before updating.** Keep your measured `litres_per_count` options too. Reinstalling or deleting state does not repair reception. If you lose it, your running total starts again. See [Home Assistant backups](https://www.home-assistant.io/common-tasks/general/#backups).
+State is saved under the add-on’s persistent `/data/receiver` folder, including dial readings, selected unit and automatic calibration. It survives restarts and upgrades. **Include the add-on's data in Home Assistant backups before updating.** Keep your measured `litres_per_count` options too. Reinstalling or deleting state does not repair reception. If you lose it, your running total starts again. See [Home Assistant backups](https://www.home-assistant.io/common-tasks/general/#backups).
 
 ## Updating
 
-Back up first, then use **Update** on **Taggle water meter** when a released update is available. Check its version on **Info** and check [card updates](Dashboard-Card) separately. Keep existing add-on data so running totals survive.
+Back up first, then use **Update** on **Taggle water meter** when a released update is available. Check its version on **Info** and check [card updates](Dashboard-Card) separately. Keep existing add-on data so running totals and calibration survive. Update receiver and card together to **0.3.0**.
 
 ## Further reading
 

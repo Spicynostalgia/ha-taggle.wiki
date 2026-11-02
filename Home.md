@@ -5,7 +5,7 @@
 It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mqtt), a service that passes messages to Home Assistant. Everything runs locally. ha-taggle only listens; it never sends anything to the meter.
 
 > [!IMPORTANT]
-> **The transmitter does not send the reading on your meter's dial.** It sends a wrapping pulse counter with an unknown starting value and an unknown number of litres per pulse. ha-taggle's `meter_count` is a different value again: it adds recovered hourly pulse differences. Neither value is the dial reading. In release **0.2.1**, [manual calibration](Calibration) converts usage differences to litres; it does not reconstruct the absolute dial reading. Guided calibration is not released. Never assume one pulse equals one litre.
+> **The transmitter does not send the reading on your meter’s dial.** It sends a pulse counter with an **unknown starting offset and unknown litres per pulse**. [Guided calibration](Calibration) is available in **0.3.0**: two dial readings separated by enough normal water use can establish both. Follow **Calibration status** if another reading is needed. Until calibrated, usage stays in pulses. Check the estimated reading against the physical dial; this is experimental, not billing-grade measurement.
 
 **[Start here: check your meter](Is-My-Area-Covered)** before buying hardware. Only one transmitter has been verified: Gladstone, QLD, with an RTL-SDR Blog V4. Other transmitters and areas are unverified.
 
@@ -14,7 +14,7 @@ It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mq
 *Real data from the one tested transmitter, before calibration. Usage is shown in **pulses**. The transmitter ID has been replaced with fictional `123456`.*
 
 > [!WARNING]
-> **This project is experimental (version 0.2.1).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
+> **This project is experimental (version 0.3.0).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
 
 ## Who is it for?
 
@@ -27,6 +27,7 @@ It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mq
 
 - Water use for each hour, plus a running total for today, from supported "clear" (unencrypted) transmitters.
 - Litres, and a water total for the Home Assistant [Energy dashboard](Energy-Dashboard), once you [calibrate](Calibration).
+- An estimated **Meter reading** for Energy after guided calibration, plus a [possible-leak hint](Leak-Detection) from observed hourly use.
 - A [dashboard card](Dashboard-Card) with a 48-hour chart, light and dark themes, and support for several meters.
 - An approximate [comparison with nearby meters](Neighbourhood-Comparison), **on by default**. Neighbour litres are estimates, using assumed litres per pulse. Set `neighbourhood: false` in the receiver and restart it to stop collection; hiding the card row only changes the display.
 - Everything runs on your own computer. Nothing is sent to the cloud.
@@ -52,6 +53,7 @@ Allow time to set up the receiver, wait up to an hour for a reading, then calibr
 | Check I'm receiving *my* meter | [First scan and water-use check](First-Scan-and-Tap-Test) |
 | Put it on my dashboard | [Dashboard card](Dashboard-Card) |
 | Turn "pulses" into litres | [Calibration](Calibration) |
+| Understand a possible-leak hint | [Leak detection](Leak-Detection) |
 | Track water in the Energy dashboard | [Energy dashboard](Energy-Dashboard) |
 | Fix a problem | [Troubleshooting](Troubleshooting) and the [FAQ](FAQ) |
 | Understand how the radio decoding works | [How it works](How-It-Works) |
@@ -71,6 +73,12 @@ Allow time to set up the receiver, wait up to an hour for a reading, then calibr
 > - Encrypted (24-byte) meters show only their ID and signal strength. Usage is not available from these messages.
 > - ha-taggle is unofficial. It is **not affiliated** with Taggle Systems or any council or utility.
 
+
+## Related projects
+
+[davidjb’s MQTT water-meter configuration](https://gist.github.com/davidjb/faffe4a8ce14dea58b9b9b3cee862aae) uses official Taggle cloud MQTT and multiplies pulses by 5 to obtain litres. It is a cloud integration example, separate from receiving radio messages locally.
+
+For another public over-the-air Taggle decoder, **as of November 2026 we found none**. This is a search finding, not proof that none exists.
 
 ## Optional background
 

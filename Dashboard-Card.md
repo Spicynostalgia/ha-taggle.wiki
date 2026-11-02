@@ -1,6 +1,6 @@
 # Dashboard card
 
-The optional Taggle card shows hourly use, today's total, a 48-hour chart and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.2.1** with **receiver 0.2.1**.
+The optional Taggle card shows hourly use, today's total, a 48-hour chart and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.0** with **receiver 0.3.0**.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="Taggle card in a light theme with fictional calibrated usage and an expanded 48-hour history" width="552">
 
@@ -29,7 +29,7 @@ The optional Taggle card shows hourly use, today's total, a 48-hour chart and si
 1. [ ] Open **HACS**.
 2. [ ] Click **⋮** (top right) → **Custom repositories**.
 3. [ ] Paste `https://github.com/Spicynostalgia/ha-taggle`, choose type **Dashboard**, and click **Add**. See [HACS custom repositories](https://www.hacs.dev/docs/faq/custom_repositories/).
-4. [ ] Search HACS for **ha-taggle**, open it and click **Download**, selecting release **v0.2.1** to match this guide.
+4. [ ] Search HACS for **ha-taggle**, open it and click **Download**, selecting release **v0.3.0** to match this guide.
 5. [ ] Reload your browser when asked.
 
 ## Install manually (no HACS)
@@ -40,23 +40,23 @@ First find **Home Assistant's configuration directory**, the one containing `con
 
 1. In **Settings → Apps (Add-ons) → Store**, install **File editor**. On **Info**, click **Start**, then **Open Web UI**. Its default base folder is HA's configuration directory. HA's [OS common tasks](https://www.home-assistant.io/common-tasks/os/#installing-a-third-party-app-repository) page covers file access too; find “Configuring access to files” on that page.
 2. Open the folder browser. In the folder containing `configuration.yaml`, create a folder named `www` if absent. Open `www` and create `taggle-card.js`.
-3. Open the linked card file below, select **v0.2.1** with GitHub's tag selector, then choose **Raw**. Copy the JavaScript into the empty `taggle-card.js` in File editor and **Save**. Leave `configuration.yaml` alone.
+3. Open the linked card file below, select **v0.3.0** with GitHub's tag selector, then choose **Raw**. Copy the JavaScript into the empty `taggle-card.js` in File editor and **Save**. Leave `configuration.yaml` alone.
 
 **If you already have file access:**
 
-1. Open [`dist/taggle-card.js`](https://github.com/Spicynostalgia/ha-taggle/blob/main/dist/taggle-card.js), select tag **v0.2.1**, and choose **Download raw file**. Do not save the GitHub HTML page.
-2. Save it as **`www/taggle-card.js` inside HA's configuration directory**, without `.txt` or `.html`. Create `www` if absent. The first line identifies the card version (`Taggle card 0.2.1`).
+1. Open [`dist/taggle-card.js`](https://github.com/Spicynostalgia/ha-taggle/blob/main/dist/taggle-card.js), select tag **v0.3.0**, and choose **Download raw file**. Do not save the GitHub HTML page.
+2. Save it as **`www/taggle-card.js` inside HA's configuration directory**, without `.txt` or `.html`. Create `www` if absent. The first line identifies the card version (`Taggle card 0.3.0`).
 
 **Finish either manual route:**
 
 1. After first creating `www`, restart **Home Assistant** once (use its restart action; for Container, restart your existing HA container). Files there are served under `/local/` only after this restart.
 2. On your own HA instance, visit `/local/taggle-card.js`. It should show JavaScript, not a 404 or GitHub HTML. This is a path on your HA server, not an external download link.
 3. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**. Enable **Advanced Mode** in your user profile if Resources is hidden.
-4. URL: `/local/taggle-card.js?v=0.2.1`. Type: **JavaScript module**. Save the resource.
+4. URL: `/local/taggle-card.js?v=0.3.0`. Type: **JavaScript module**. Save the resource.
 5. Reload your browser, then continue with **Add the card** below.
 
 > [!TIP]
-> **Why `?v=0.2.1`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
+> **Why `?v=0.3.0`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
 
 HACS installs the committed `dist/taggle-card.js`; no frontend build or dependencies are needed. Publishing a GitHub release enables versioned installation.
 
@@ -68,7 +68,7 @@ HACS installs the committed `dist/taggle-card.js`; no frontend build or dependen
 4. [ ] **Save**.
 
 > [!NOTE]
-> In **card 0.2.1**, before the first observation the status can say **“Waiting for a reading”** or **“Usage unavailable”**, depending on entity availability. First confirm receiver startup and MQTT discovery, then allow an hourly transmission. A previously working meter losing usage needs [Troubleshooting](Troubleshooting). Confirmed encrypted messages cannot provide usage.
+> **Card 0.3.0** shows **“Waiting for first reading (can take up to an hour)”** for a new meter. Confirm receiver startup and MQTT discovery, then allow an hourly transmission. A previously observed meter keeps warnings when reception fails. Confirmed encrypted messages cannot provide usage.
 
 ### Basic (before calibration)
 
@@ -84,9 +84,38 @@ entities:
   signal_level: sensor.taggle_123456_signal_level
 ```
 
+### Read your dial panel
+
+<img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-calibration.png" alt="Read your dial panel with a fictional register, unit selector, reading form and one entered reading" width="552">
+
+*0.3.0 calibration panel with fictional data. The register picture is an illustration; read the units on your physical meter.*
+
+**Not litres yet.** Before calibration the card explicitly labels usage as raw pulses. Its **Read your dial** panel stays visible until calibrated, shows a three-step routine and a **Read now** countdown, and offers expandable **Other meters** help. Read within ten minutes after a transmission, use about **20–50 L** during the hour (reuse it), then read just after the next transmission. Follow [Calibration status](Calibration) if more evidence is needed.
+
+Choose the unit **m³, kL or L**, enter the complete **Meter reading** and optionally **Photo taken at**, then save promptly. Leave photo time blank for a fresh reading. The form combines both fields into the single Dial reading command (`1597.765` or `1597.765 18:00`), preserving typed decimals. Clock times use the receiver’s timezone; one ahead of now means yesterday. There is no pending photo time to affect the next reading.
+
+The panel lists the **last ten readings**, including time, value/unit, exactness and used/excluded/pending status. **Reading sent** confirms dispatch; check receiver status for acceptance. Outside the read-now window entries remain accepted but are less precise and may need a third reading. Once calibrated the panel collapses to **Add a check reading**; warnings reopen it. It preserves unsent entries and keyboard focus during HA updates. Missing or unavailable controls disable saving with an explanation.
+
+Device mode discovers the controls, including renamed entities. Existing pulse maps also acquire calibration and litre entities automatically when registry lookup identifies the same device. If registry lookup is unavailable, append these keys to your existing `entities:` map using actual entity IDs:
+
+```yaml
+entities:
+  # Keep the usage mappings above, then add:
+  calibration_status: sensor.taggle_123456_calibration_status
+  dial_unit: select.taggle_123456_dial_unit
+  dial_reading: text.taggle_123456_dial_reading
+  read_dial_now: binary_sensor.taggle_123456_read_dial_now
+```
+
+See [Calibration](Calibration) for dial help, phone reminders, corrections and reset consequences. Controls on the MQTT device page work without the card too.
+
+### Possible leak badge
+
+When `binary_sensor.taggle_123456_possible_leak` is ON, the card shows **Possible leak** with its reason. Device cards find it through the registry, including renames; for explicit maps append `possible_leak: binary_sensor.taggle_123456_possible_leak`, or add the binary sensor to an entity list. OFF, unknown, unavailable and missing sensors show no badge. This is an hourly hint, not a confirmed leak or instant alarm. [Leak detection](Leak-Detection) explains rules and recovery.
+
 ### After calibration (litres)
 
-After [manual calibration](Calibration), update an explicit `entities:` map to include all three litre sensors as below. Once mapped, the card switches to litres automatically. **Device mode** below resolves those sensors from the registry without adding them to the YAML. Receiver sensor creation and card mapping are separate steps.
+After [guided calibration](Calibration), the receiver publishes litre entities automatically and supplies an estimated **Meter reading** once the absolute counter and offset are resolved. Default pulse maps acquire these entities automatically in 0.3.0, including renamed entities when registry lookup identifies the device. If custom IDs cannot be resolved, explicitly map the litre and calibration entities as below. **Device mode** resolves them from the registry.
 
 ```yaml
 type: custom:taggle-card
@@ -101,6 +130,9 @@ entities:
   last_hour_litres: sensor.taggle_123456_last_hour_litres
   today_litres: sensor.taggle_123456_today_litres
   total_litres: sensor.taggle_123456_total_litres
+  meter_reading: sensor.taggle_123456_meter_reading
+  calibration_status: sensor.taggle_123456_calibration_status
+  possible_leak: binary_sensor.taggle_123456_possible_leak
 ```
 
 ### Using the device instead of entity names
@@ -158,7 +190,7 @@ To hide the row, add `neighbourhood: false` to the card. That only hides it. To 
 | Option | Meaning |
 | --- | --- |
 | `title` | Card heading (default "Water usage") |
-| `entities` | Map of keys to entity IDs: `last_hour`, `today`, `meter_count`, `last_seen`, `snr`, `signal_level`, `last_hour_litres`, `today_litres`, `total_litres` |
+| `entities` | Map of keys to entity IDs: `last_hour`, `today`, `meter_count`, `last_seen`, `snr`, `signal_level`, `last_hour_litres`, `today_litres`, `total_litres`, `meter_reading`, `calibration_status`, `dial_unit`, `dial_reading`, `read_dial_now`, `possible_leak` |
 | `device` | Home Assistant device ID, instead of `entities` |
 | `meters` | A list of `{name, entities}` or `{name, device}` for several meters |
 | `neighbourhood` | `false` to hide, a map of entity IDs, or `{device: ...}` |

@@ -1,51 +1,41 @@
 # Energy dashboard
 
-Home Assistant's [Energy dashboard](https://www.home-assistant.io/docs/energy/) can track **water** as well as electricity and gas. After [calibration](Calibration), release **0.2.1** provides `total_litres`, a total of recovered usage. It is not an absolute dial reading.
+Home Assistant’s [Energy dashboard](https://www.home-assistant.io/docs/energy/water/) tracks water after [calibration](Calibration). In **0.3.0**, guided dial readings provide an estimated absolute **Meter reading**, the recommended source once available.
 
-> [!TIP]
-> **What you'll need**
-> - [ ] A calibrated meter (`litres_per_count` set)
-> - [ ] The entity `sensor.taggle_123456_total_litres` (with your ID)
+## Choose one source per supply
 
-## Why only the litres total?
-
-The Energy dashboard needs a sensor that:
-
-- measures volume (device class **water**) in a unit like litres, and
-- keeps **counting up** (state class **[total_increasing](Glossary#state-class)**).
-
-Home Assistant's [water docs](https://www.home-assistant.io/docs/energy/water/) explain that a `total_increasing` sensor lets HA handle a meter reset without losing earlier use. The [sensor developer docs](https://developers.home-assistant.io/docs/core/entity/sensor/) note that water sensors allow only `total` and `total_increasing`.
-
-| ha-taggle entity | Use for Energy? | Why |
+| Entity | Use for Energy? | Meaning |
 | --- | --- | --- |
-| `total_litres` | **Yes** | Litres, water device class, `total_increasing` |
-| `meter_count` | No | Pulses, not a volume |
-| `today_litres`, `last_hour_litres` | No | They reset or change every hour or day |
-| `vs_neighbourhood_today`, neighbourhood sensors | No | Comparisons, not consumption |
+| `sensor.taggle_123456_meter_reading` | **Recommended after guided calibration** | Estimated absolute dial reading from factor, offset and unwrapped counter. Withheld when the absolute estimate is ambiguous. |
+| `sensor.taggle_123456_total_litres` | **Alternative for a manual factor without an absolute reading** | Adds newly recovered usage intervals at the factor active when each is first processed. |
+| `meter_count` | No | Pulses, not volume. |
+| `today_litres`, `last_hour_litres` | No | Daily/hourly values, not cumulative consumption. |
+| Neighbourhood values | No | Group comparisons, not your consumption. |
+
+Both eligible sensors have unit **L**, device class **water** and state class **total_increasing**. IDs use fictional `123456`; [copy your actual entity ID](Entities-Reference#find-and-copy-an-entity-id). Meter reading discovery appears only once an absolute estimate exists; usage litres can become available earlier.
 
 ## Set it up
 
-1. [ ] Go to **Settings → Dashboards → Energy**, as the [water docs](https://www.home-assistant.io/docs/energy/water/) describe.
-2. [ ] Find the **water** section and add a water source. Button wording varies between HA versions.
-3. [ ] Pick **`sensor.taggle_123456_total_litres`** (with your ID). It may show as "Taggle 123456 Total litres". [Copy the actual entity ID](Entities-Reference#find-and-copy-an-entity-id) if Home Assistant has renamed it.
-4. [ ] Optionally enter a price, then **Save**.
+1. Open **Settings → Dashboards → Energy → Water** and add a water source.
+2. Choose **Meter reading** (`sensor.taggle_123456_meter_reading`, with your actual ID).
+3. Optionally enter a price, then Save. Allow an hour or two for statistics.
 
-Data appears after an hour or two. Home Assistant builds hourly statistics.
+Home Assistant records changes from a statistics baseline. A large initial meter reading does **not** import lifetime consumption or recreate earlier hourly history. Check the estimate against your physical dial periodically; this is experimental, not billing-grade measurement.
 
-> [!NOTE]
-> **No retrospective recalculation.** `total_litres` adds each newly recovered interval using the litres per pulse active when that interval is first processed. Previously stored intervals are not recalculated or backfilled. A frame received after calibration may recover a recent earlier interval; that is different from importing historical usage. Hourly and daily litre displays use the current value.
+## Existing Total litres users
 
-## Things to know
+If migrating, **replace** the existing water source instead of counting both sensors for the same supply. Existing statistics are not automatically rewritten into the new entity’s history. Calibration corrections or resets can change or temporarily remove the absolute estimate; review Energy statistics when changing its source or calibration. Do not assume continuity across these changes.
 
-- **Only unrecovered intervals are omitted.** A later frame can recover a single missed transmission; longer gaps may remain incomplete. The total is not a billing-grade dial reading.
-- **It won't match your bill exactly.** Your bill uses the physical dial reading. Compare over weeks, not hours.
-- **Changing litres per pulse** affects only newly recovered additions to `total_litres`; it does not revalue past additions or import past hourly Energy history.
-- **Keep `state.json` safe** (back up the add-on or the Docker `data` folder). Deleting it restarts the running total.
+## Totals, gaps and backups
+
+`total_litres` adds each newly recovered interval using the litres per pulse active when it is first processed. Previously stored intervals are not recalculated or backfilled. A later frame can still recover a recent earlier interval, even after calibration; that differs from importing historical data. Hourly/daily litre displays use the current factor.
+
+Only **unrecovered intervals** are omitted from observed usage; a later frame can recover one missed transmission. Guided calibration can resolve some missing-slot wraps from dial readings without recreating missing hourly usage. It withholds an ambiguous absolute reading and asks for more evidence.
+
+Back up private receiver state, including dial readings and the solution: include the add-on’s data in HA OS backups, or stop the Docker receiver and copy `data` together with `config.json`. Deleting state loses the baseline and calibration and does not repair reception.
 
 ## Further reading
 
 - [Home Assistant: integrating your water usage](https://www.home-assistant.io/docs/energy/water/)
-- [Home Assistant: Energy management](https://www.home-assistant.io/docs/energy/)
 - [Home Assistant developer docs: sensor entity and state classes](https://developers.home-assistant.io/docs/core/entity/sensor/)
-- [Home Assistant: MQTT sensor](https://www.home-assistant.io/integrations/sensor.mqtt/)
-- [ha-taggle calibration guide: apply the factor](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/CALIBRATION.md#apply-the-verified-factor)
+- [Calibration: Energy and the three counters](Calibration#energy-and-the-three-counters)

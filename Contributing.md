@@ -77,12 +77,12 @@ Tests generate fake frames and filtered PN-modulated IQ from the project's own e
 2. Change the standalone image in `docker-compose.yml` to `ghcr.io/<your-lowercase-owner>/ha-taggle:latest`.
 3. Review repository URLs and verify the image paths before tagging, then commit the changes.
 
-Keep `{arch}` literal: Home Assistant substitutes `amd64` or `aarch64`, and uses the add-on version as the image tag. In release 0.2.1, `set_owner.py` replaces only remaining `GITHUB_OWNER` placeholders; it does **not** retarget image names already containing `spicynostalgia`.
+Keep `{arch}` literal: Home Assistant substitutes `amd64` or `aarch64`, and uses the add-on version as the image tag. `set_owner.py` replaces only remaining `GITHUB_OWNER` placeholders; it does **not** retarget image names already containing `spicynostalgia`.
 
-Keep `addon/config.yaml`, root `pyproject.toml` and `addon/pyproject.toml` versions equal, and add the matching `## <version>` section to `CHANGELOG.md` (also update `addon/CHANGELOG.md`). A pushed tag such as `v0.2.1` triggers [release.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/.github/workflows/release.yml); it rejects version mismatches or missing release notes before publishing. You can validate locally with:
+Keep `addon/config.yaml`, root `pyproject.toml` and `addon/pyproject.toml` versions equal, and add the matching `## <version>` section to `CHANGELOG.md` (also update `addon/CHANGELOG.md`). A pushed tag such as `v0.3.0` triggers [release.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/.github/workflows/release.yml); it rejects version mismatches or missing release notes before publishing. You can validate locally with:
 
 ```sh
-python scripts/prepare_release.py v0.2.1 --notes /tmp/taggle-release-notes.md
+python scripts/prepare_release.py v0.3.0 --notes /tmp/taggle-release-notes.md
 ```
 
 The workflow uses only the built-in `GITHUB_TOKEN`, with `packages: write` and `contents: write`. It publishes `ghcr.io/<owner>/ha-taggle-addon-amd64:<version>` and `ha-taggle-addon-aarch64:<version>`, plus the standalone `ghcr.io/<owner>/ha-taggle:<version>` and `:latest` manifest for `linux/amd64` and `linux/arm64` using Buildx/QEMU. Tags omit the leading `v`. After all images succeed, it creates a GitHub Release using that version's changelog section.

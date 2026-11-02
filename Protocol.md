@@ -33,7 +33,7 @@ Three raw counter slots give **two hourly pulse differences**. The 16-bit counte
 
 A later frame can recover a single missed transmission. Intervals that remain unrecovered stay missing. “Today” groups recovered intervals by the local date of their estimated end, rather than by utility clock-hour buckets. Neither the radio counter nor ha-taggle's `meter_count` is the absolute dial reading. See [Calibration](Calibration) and [Entities reference](Entities-Reference) for the usage totals.
 
-In **0.2.1**, scan output includes ID and signal measurements, plus counts only for configured clear IDs. It has no timestamp or frame-length field. The [scan guide](First-Scan-and-Tap-Test#read-the-output) gives a complete example. Missing counts for an unconfigured ID establish neither encryption nor frame length.
+In **0.3.0**, scan output includes sample-derived **UTC frame time**, ID and one-decimal signal measurements, plus counts only for configured clear IDs. It has no frame-length field. The [scan guide](First-Scan-and-Tap-Test#read-the-output) gives a complete example. Missing counts for an unconfigured ID establish neither encryption nor frame length.
 
 ## Limits and validation
 

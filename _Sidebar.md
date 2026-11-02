@@ -21,6 +21,7 @@
 
 - [Dashboard card](Dashboard-Card)
 - [Calibration](Calibration)
+- [Leak detection](Leak-Detection)
 - [Energy dashboard](Energy-Dashboard)
 - [Neighbourhood comparison](Neighbourhood-Comparison)
 

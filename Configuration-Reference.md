@@ -2,7 +2,7 @@
 
 Start with [Installing the add-on](Installing-the-Add-on) or [Installing with Docker](Installing-with-Docker). This page explains every receiver option when you need to change something. Set only your own transmitter ID; `123456` below is fictional.
 
-The add-on uses **YAML options** on its Configuration tab, not Home Assistant's `configuration.yaml`. Docker and the [Python CLI](Python-CLI) use **JSON**. These options describe release **0.2.1**; guided calibration is not released.
+The add-on uses **YAML options** on its Configuration tab, not Home Assistant's `configuration.yaml`. Docker and the [Python CLI](Python-CLI) use **JSON**. These options describe release **0.3.0**. [Guided dial entry](Calibration) is the recommended calibration route.
 
 ## Apply a change
 
@@ -14,6 +14,7 @@ The add-on uses **YAML options** on its Configuration tab, not Home Assistant's 
 | Return from Docker scan | End the one-off scan, then `docker compose up -d taggle` |
 | Broker config | Restart the broker with `docker compose -f mosquitto/compose.yaml restart mosquitto` for the [documented layout](Installing-with-Docker#no-broker-yet-authenticated-mosquitto-setup) |
 | First creation of HA `www` | Restart **Home Assistant** |
+| Guided dial reading / unit selection | Submit and check Calibration status; no restart |
 | Card JavaScript update | Reload the browser and refresh its cache as the [card guide](Dashboard-Card) describes |
 
 ## Shared options
@@ -30,11 +31,34 @@ Defaults below come from `addon/config.yaml` and `config.example.json`. Docker's
 | `frequency` | `922200000` | `922200000` | SDR centre frequency in Hz; integer **921700000–922490000**. This keeps the supported carrier inside the sampled band; it does not select every Taggle channel. Leave the default initially. |
 | `gain` | `40` | `40` | SDR gain in dB, number **0–50**. Try 49 for weak reception; reduce if overloaded. |
 | `device` | `"0"` | `"0"` | RTL-SDR index or USB serial, as a string. Must be nonempty and must not start with `-`. Only one program may hold the USB receiver. |
-| `timezone` | `UTC` | `"UTC"` | Valid installed IANA timezone name. Match Home Assistant, e.g. `Australia/Brisbane`, `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`; Brisbane is not an Australia-wide default. Controls the date for “today”. |
-| `litres_per_count` | `[]` | `{}` | Per-meter calibration. IDs must be in `meter_ids` and within **0–1048575**. Add-on values **0.000001–1000000**; standalone values must be finite and positive. Leave empty until measured. See both formats below. |
+| `timezone` | `UTC` | `"UTC"` | Valid installed IANA timezone name. Match Home Assistant, e.g. `Australia/Brisbane`, `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`; Brisbane is not an Australia-wide default. Controls “today”, local photo clock times, expected transmission times and leak night windows. Scans always show UTC. |
+| `litres_per_count` | `[]` | `{}` | Pinned per-meter litres per pulse; guided readings validate it and find the offset, but cannot replace it. IDs must be in `meter_ids` and within **0–1048575**. Add-on values **0.000001–1000000**; standalone values must be finite and positive. Leave empty for automatic guided calibration. See both formats below. |
+| `meter_reading_offset` | `[]` | `{}` | Optional pinned absolute offset in litres, same per-meter formats as `litres_per_count`. Requires a pinned factor for the same meter; offset must be finite and may be negative. |
+| `dial_unit` | `m3` | `"m3"` | Initial dial unit. Add-on accepts `m3`, `kl`, `L`; device selector displays m³, kL, L. Standalone also accepts aliases `m³`, `kL`, `litres`. The saved device selection wins. |
+| `calibration_max_uncertainty` | `0.02` | `0.02` | Maximum full relative bounds width for a nonstandard fit. Standalone: finite number **>0 and ≤1**; add-on **0.000001–1**. Exactly one standard candidate fitting the bounds applies automatically. |
 | `jsonl_logging` | `false` | `false` | Boolean. Write decoded summaries to daily JSONL files under `data_dir`; no raw radio frames or encrypted bodies. No automatic rotation; manage retention yourself. |
 
+## Leak detection options
+
+These options are shared by the add-on and standalone JSON. [Leak detection](Leak-Detection) describes the complete rules, gaps, recovery and limitations. It runs for configured meters only and needs no litre calibration.
+
+| Option | Default | Meaning and allowed values |
+| --- | --- | --- |
+| `leak_detection` | `true` | Boolean. False removes retained leak discovery and hint data on reconnect/restart. |
+| `leak_continuous_hours` | `24` | Integer **1–168**. All observed intervals in this horizon must have positive pulses with at least 80% coverage; a new observed zero clears this reason. |
+| `leak_night_start` | `"01:00"` | Inclusive local start, strict 24-hour `HH:MM`. |
+| `leak_night_end` | `"05:00"` | Exclusive local end, strict `HH:MM`; must differ from start. Earlier end times cross midnight. |
+| `leak_night_min_pulses` | `1` | Integer **1–65535**. Each observed night interval must reach it, with at least three observations; evaluation waits for the window to complete. |
+
+## Removed options and upgrade behaviour
+
+**`calibration_min_litres` is retired**: there is no minimum-usage gate. The copied standalone example may still contain it; the 0.3.0 loader ignores it with `Ignoring unknown option calibration_min_litres`. Remove it from your saved configuration. Unknown top-level options are ignored with a startup warning; unknown keys inside `mqtt` remain errors. Unknown options do not enable a feature, and add-on form/schema validation still applies.
+
+Upgrade removes the old reading-number and separate photo-time discovery controls and pending photo time. Use one **Dial reading** text box with optional time in the same command. Existing readings, chosen unit and automatic solution live in private versioned state; back them up, not just config.
+
 ## Calibration: two different formats
+
+Leave `litres_per_count` and `meter_reading_offset` empty (`[]` in add-on options, `{}` in JSON) for guided calibration. Dial submissions need no configuration edits or restart. The following examples are **advanced manual pins**.
 
 **Add-on YAML** is a list of objects with `meter_id` and `value`:
 
@@ -49,6 +73,8 @@ litres_per_count:
 ```json
 "litres_per_count": {"123456": 2.5}
 ```
+
+To remove a manual pin, clear `meter_reading_offset` and `litres_per_count`, Save and restart the receiver. Existing readings are solved again; a full reset is not required just to remove a pin. An offset pin uses the same format with the option name `meter_reading_offset` and an offset in litres instead of a factor. A factor alone enables usage litres; guided readings or an offset pin are needed for the absolute Meter reading.
 
 **2.5 is fictional, not a recommended value.** Follow [Calibration](Calibration). Litre entities appear only once calibrated. Each newly recovered interval is added to `total_litres` at the litres per pulse active when first processed; previously stored intervals are not revalued or backfilled. A new frame can recover a recent earlier interval. Hourly and daily displays use the current factor.
 
@@ -79,7 +105,7 @@ The add-on fixes `sample_rate` at **2400000** samples/s, stores receiver data un
 
 Neighbourhood comparison is on by default, but tracks other meters only by install-specific HMAC keys. With default logging, their IDs do not enter logs, saved state or MQTT; only group aggregates are published. Exceptions: scan output prints heard IDs, and explicit `log_all_meters: true` permits JSONL of other heard IDs when `jsonl_logging` is on.
 
-New data directories use mode **0700**; JSONL, `state.json` and `neighbourhood.salt` use **0600**. State contains your own meter IDs and usage; keep it private and backed up. Deleting it loses the cumulative baseline. Config and local data are git-ignored. MQTT contains your configured IDs and usage plus anonymous aggregates; use a trusted broker and network. See [Privacy and legal](Privacy-and-Legal) and [Neighbourhood comparison](Neighbourhood-Comparison).
+New data directories use mode **0700**; JSONL, `state.json` and `neighbourhood.salt` use **0600**. State contains your own meter IDs, usage, dial readings, selected unit and automatic solution; keep it private and backed up. Deleting it loses the cumulative baseline. Config and local data are git-ignored. MQTT contains your configured IDs and usage plus anonymous aggregates; use a trusted broker and network. See [Privacy and legal](Privacy-and-Legal) and [Neighbourhood comparison](Neighbourhood-Comparison).
 
 ## Source references
 

@@ -23,13 +23,13 @@ Copy this template into your issue and fill in what you know:
 **Dongle:** e.g. RTL-SDR Blog V4
 **Antenna and placement:** e.g. stock dipole, 8 cm arms, window 15 m from meter
 **Frequency and gain:** e.g. 922200000, 40
-**ha-taggle version and install type:** e.g. 0.2.1 add-on
+**ha-taggle version and install type:** e.g. 0.3.0 add-on
 **Water-use check:** matched / inconclusive / not tried
 **Photo (optional):** transmitter with ID, serial numbers and barcodes covered
 ```
 
 > [!TIP]
-> **Frame length: unknown is fine.** Report it only if explicitly shown in a privately inspected decoded summary. Release 0.2.1's normal log and scan do not print byte length. `counts` for a configured ID establish a supported clear format, but do not distinguish 18 from 21 bytes. Missing counts for an unconfigured scan ID establish neither format nor encryption. Do not enable broad logging or upload private JSONL or scan output to fill this field. See [supported formats](Hardware-and-Antennas#technical-detail-transmitter-support).
+> **Frame length: unknown is fine.** Report it only if explicitly shown in a privately inspected decoded summary. Release 0.3.0’s normal log and scan do not print byte length. `counts` for a configured ID establish a supported clear format, but do not distinguish 18 from 21 bytes. Missing counts for an unconfigured scan ID establish neither format nor encryption. Do not enable broad logging or upload private JSONL or scan output to fill this field. See [supported formats](Hardware-and-Antennas#technical-detail-transmitter-support).
 
 ## What NOT to include
 

@@ -60,6 +60,12 @@ The full table of public announcements now lives here. Please send corrections t
 - **Encryption.** Taggle's [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) says its transmissions use AES-128 encryption. ha-taggle can see an encrypted meter's ID and signal strength, but **not its usage**, and it won't try to decrypt it.
 - **Mobile-network (NB-IoT) meters.** Some newer Taggle products use NB-IoT, a mobile-phone-network radio. Taggle's [product list](https://taggle.com/products/) includes NB-IoT versions such as the Q400, EDMI WP20 and NB3D. ha-taggle can't receive these at all.
 
+### Encryption research notes (November 2026)
+
+[Central Coast Council NSW’s MyWater page](https://www.centralcoast.nsw.gov.au/mywater-smart-water-meters) says the meter data is **“transmitted as an encrypted radio signal”** — **quoted from a search excerpt; page blocked automated access**. This describes that program, not every Taggle installation.
+
+Taggle’s [Telemetry Devices page](https://taggle.com/telemetry-devices/) says the **Parakeet “includes AES encryption”**. For these encrypted deployments, expect **IDs only** (plus signal diagnostics) if ha-taggle can receive a supported frame; usage is unavailable. These statements do not establish channel or frame compatibility, so even ID reception is not guaranteed.
+
 > [!TIP]
 > Find your meter first, then buy hardware. If your label says NB-IoT, save your money.
 
