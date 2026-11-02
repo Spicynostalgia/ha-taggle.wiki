@@ -42,8 +42,8 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 
 | Style | What it looks like | Examples |
 | --- | --- | --- |
-| **Clip-on** | A unit sitting on top of the meter's dial housing | Taggle's MRC devices fit Honeywell **V100** meters, a very common Australian home meter ([Taggle telemetry devices](https://taggle.com/telemetry-devices/), [products](https://taggle.com/products/)) |
-| **Separate tag** | A sealed battery tube or box in the meter box or on the pipe, with a **thin cable** to the meter | SP2A, SP3C, HP3D ([products](https://taggle.com/products/)). The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) shows a white tube about 21 cm long with a 40 cm cable. |
+| **Clip-on** | A unit sitting on top of the meter's dial housing | Taggle's MRC devices fit Honeywell/Elster **V100** mechanical meters, very common in Australian homes ([Taggle telemetry devices](https://taggle.com/telemetry-devices/), [products](https://taggle.com/products/)) |
+| **Separate tag** | A sealed battery tube or box in the meter box or on the pipe, with a **thin cable** to the meter | SP2A (A-cell), SP3C (C-cell), HP3D (D-cell); shapes vary ([products](https://taggle.com/products/)). The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) shows a white tube about 21 cm long with a 40 cm cable. |
 | **Integrated** | No separate tag. The radio is inside the meter body. | Honeywell **V200HT** ([datasheet](https://taggle.com/wp-content/uploads/2023/05/Datasheet-Honeywell-V200HT-V4.pdf)) |
 
 **The one confirmed working unit** is a *separate tag*. It's a white cylindrical "baton" tube, hose-clamped to the supply pipe, with a thin cable to a pulse sensor on a V100-style meter. Its label shows only "taggle", a barcode and the ID, with **no model number**. It may belong to Taggle's pulse-transmitter family (for example SP-series / ADC-1), but that's **unconfirmed**.
@@ -54,12 +54,14 @@ Meter boxes are dark, dry and sheltered. Australian wildlife loves them.
 
 ### Things that are *not* supported
 
-- **NB-IoT labels.** These are mobile-network devices, like a phone. ha-taggle can't hear them.
+- **NB-IoT labels.** These are mobile-network devices, like a phone. ha-taggle can't hear them, including the NB-IoT **Q400, EDMI WP20 and NB3D** variants in [Taggle's product list](https://taggle.com/products/).
 - **A plain meter with nothing attached.** It's probably read by a person walking past.
 - **A data logger from another brand.** That isn't a Taggle transmitter.
 
 > [!NOTE]
 > **Metal lid?** Metal blocks radio. Some installs have a small external antenna on or through the lid. Taggle [describes an antenna for metal-lid boxes](https://taggle.com/telemetry-devices/). Leave it exactly where it is.
+
+A wireless/antenna symbol alone is not proof of Taggle. The [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) specifies encryption: these families are identification clues, not a list of working models. Some installations use RF-friendly plastic boxes instead of an external antenna.
 
 ## 4. Find the transmitter ID (not the meter serial)
 
@@ -96,6 +98,20 @@ There are usually **several numbers** in the box. You want the one on the **tran
 
 Faded labels are common. Use the [scan and tap test](First-Scan-and-Tap-Test) to find which ID responds when you run water. If you're still unsure, ask your utility. Never keep someone else's ID in your configuration.
 
+## Technical detail: scanning for an ID
+
+With your config prepared, scan for at least **65 minutes** (a transmitter may send only once an hour):
+
+```sh
+# Starts rtl_sdr automatically:
+taggle-rx --config config.json --scan 65
+
+# Docker:
+docker compose run --rm taggle --config /config/options.json --scan 65
+```
+
+An empty `meter_ids` list is allowed for scanning. Each valid frame prints one JSON object containing ID, SNR and signal level. Counts appear **only for configured IDs with clear frames**; missing counts in an unconfigured scan do not establish encryption. Scan makes **no MQTT connection**, writes **no state or log files**, and stops at the time limit. Verify your own label and use the [tap test](First-Scan-and-Tap-Test) before keeping a candidate configured; hearing an ID does not establish ownership.
+
 ## Further reading
 
 - [Australian Museum: redback spider](https://australian.museum/learn/animals/spiders/redback-spider/)
@@ -103,4 +119,3 @@ Faded labels are common. Use the [scan and tap test](First-Scan-and-Tap-Test) to
 - [healthdirect: snake bites](https://www.healthdirect.gov.au/snake-bites)
 - [Taggle: telemetry devices](https://taggle.com/telemetry-devices/)
 - [Taggle: products](https://taggle.com/products/)
-- [ha-taggle README: identify the transmitter](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#3-identify-the-transmitter-and-its-id)

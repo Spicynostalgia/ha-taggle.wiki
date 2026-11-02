@@ -7,10 +7,18 @@ Run ha-taggle directly as a Python program. This suits **Home Assistant Core** u
 > - [ ] **Linux**
 > - [ ] **Python 3.11, 3.12 or 3.13**
 > - [ ] The `rtl_sdr` program from an RTL-SDR driver. For the V4, install the [RTL-SDR Blog driver](https://github.com/rtlsdrblog/rtl-sdr-blog) as the [V4 guide](https://www.rtl-sdr.com/V4/) describes.
-> - [ ] The DVB TV driver blacklisted (see [Installing with Docker, Step 1](Installing-with-Docker#step-1-stop-linux-grabbing-the-dongle))
+> - [ ] The DVB TV driver released if it holds the dongle (see [Docker driver troubleshooting](Installing-with-Docker#device-busy-release-the-dvb-tv-driver))
 > - [ ] An MQTT broker
 
 ## Install
+
+On Debian/Ubuntu install venv support first:
+
+```sh
+sudo apt install python3-venv
+```
+
+Python **3.14 is excluded**: the pinned NumPy/SciPy versions have no CPython 3.14 wheels. NumPy, SciPy, Paho MQTT and timezone data are pinned in [requirements.txt](https://github.com/Spicynostalgia/ha-taggle/blob/main/addon/requirements.txt).
 
 ```sh
 git clone https://github.com/Spicynostalgia/ha-taggle.git
@@ -23,7 +31,7 @@ cp config.example.json config.json
 
 A **[virtual environment](https://docs.python.org/3/library/venv.html)** (`venv`) keeps ha-taggle's libraries separate from your system's Python.
 
-Edit `config.json` as shown in [Installing with Docker, Step 3](Installing-with-Docker#step-3-edit-configjson), with two changes for a host install:
+Edit `config.json` as shown in [Installing with Docker, Step 2](Installing-with-Docker#step-2-edit-configjson), with two changes for a host install:
 
 - `data_dir`: `./data` (instead of `/data`)
 - `mqtt.host`: your broker's address (here `localhost` is fine if the broker runs on the same machine)
@@ -69,9 +77,14 @@ taggle-rx --config config.json --input own-meter.cu8 --start-utc 2026-01-01T00:0
 
 Use whatever keeps services running on your system, such as a systemd service or `tmux`. Docker is often simpler. See [Installing with Docker](Installing-with-Docker).
 
+## Technical detail: replay and package layout
+
+Replays keep the recording timestamps for readings, but availability and the final “today”/neighbourhood refresh use **the current wall clock** (and your configured timezone for daily totals). An old recording can therefore show unavailable sensors and `today: 0`; replaying does not move the wall clock back.
+
+The package source lives under `addon/taggle_rx` so Home Assistant can build from the add-on directory alone. Root `pyproject.toml` installs that same package. See [Configuration reference](Configuration-Reference) for JSON options and [Protocol](Protocol) for the unsigned 8-bit interleaved I/Q format.
+
 ## Further reading
 
-- [ha-taggle README: Python and file input](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#python-and-file-input)
 - [Python docs: venv](https://docs.python.org/3/library/venv.html)
 - [RTL-SDR Blog driver (GitHub)](https://github.com/rtlsdrblog/rtl-sdr-blog)
 - [Osmocom rtl-sdr](https://gitea.osmocom.org/sdr/rtl-sdr)

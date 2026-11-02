@@ -1,32 +1,40 @@
 **[ha-taggle wiki](Home)**
 
 **Start here**
+
 - [Home](Home)
 - [Getting started](Getting-Started)
 - [Is my area covered?](Is-My-Area-Covered)
 - [Finding your meter](Finding-Your-Meter)
 - [Hardware and antennas](Hardware-and-Antennas)
+- [Tested hardware](Tested-Hardware)
 
 **Setup**
+
 - [Installing the add-on](Installing-the-Add-on)
 - [Installing with Docker](Installing-with-Docker)
 - [Python CLI](Python-CLI)
 - [First scan and tap test](First-Scan-and-Tap-Test)
 
 **Using it**
+
 - [Dashboard card](Dashboard-Card)
 - [Calibration](Calibration)
 - [Energy dashboard](Energy-Dashboard)
 - [Neighbourhood comparison](Neighbourhood-Comparison)
 
 **Reference**
+
 - [Entities reference](Entities-Reference)
+- [Configuration reference](Configuration-Reference)
 - [How it works](How-It-Works)
+- [Protocol](Protocol)
 - [Privacy and legal](Privacy-and-Legal)
 - [Glossary](Glossary)
 - [AI disclosure](AI-Disclosure)
 
 **Help**
+
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 - [Reporting compatibility](Reporting-Compatibility)

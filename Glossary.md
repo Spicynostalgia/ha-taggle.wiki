@@ -52,7 +52,7 @@ An antenna made of two equal arms pointing in opposite directions. Each arm is a
 
 ### DVB driver
 
-The Linux TV-tuner driver (`dvb_usb_rtl28xxu`) that can grab an RTL-SDR before ha-taggle can use it. See [Installing with Docker](Installing-with-Docker#step-1-stop-linux-grabbing-the-dongle).
+The Linux TV-tuner driver (`dvb_usb_rtl28xxu`) that can grab an RTL-SDR before ha-taggle can use it. See [Installing with Docker](Installing-with-Docker#device-busy-release-the-dvb-tv-driver).
 
 ### Encrypted frame
 

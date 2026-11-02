@@ -9,7 +9,7 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 *Dashboard preview made with synthetic data and fictional meter IDs.*
 
 > [!WARNING]
-> **This project is experimental (version 0.2.0).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything.
+> **This project is experimental (version 0.2.1).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
 
 ## Who is it for?
 
@@ -32,6 +32,7 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 | --- | --- |
 | See the whole journey before I start | [Getting started](Getting-Started) |
 | Check if my council uses Taggle | [Is my area covered?](Is-My-Area-Covered) |
+| See the actual tested equipment and results | [Tested hardware](Tested-Hardware) |
 | Find my meter and its ID safely | [Finding your meter](Finding-Your-Meter) |
 | Know what to buy | [Hardware and antennas](Hardware-and-Antennas) |
 | Install it on Home Assistant OS | [Installing the add-on](Installing-the-Add-on) |
@@ -43,6 +44,10 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 | Track water in the Energy dashboard | [Energy dashboard](Energy-Dashboard) |
 | Fix a problem | [Troubleshooting](Troubleshooting) and the [FAQ](FAQ) |
 | Understand how the radio decoding works | [How it works](How-It-Works) |
+| Look up sensors and MQTT topics | [Entities reference](Entities-Reference) |
+| Look up configuration defaults and ranges | [Configuration reference](Configuration-Reference) |
+| Read the radio and frame layout | [Protocol](Protocol) |
+| Develop or publish a release | [Contributing](Contributing) |
 | Know the privacy and legal side | [Privacy and legal](Privacy-and-Legal) |
 | Tell the project my meter works (or doesn't) | [Reporting compatibility](Reporting-Compatibility) |
 | Look up a word | [Glossary](Glossary) |
@@ -58,7 +63,7 @@ It uses a cheap USB radio called an [RTL-SDR](Glossary#rtl-sdr). Software decode
 
 ## Further reading
 
-- [ha-taggle README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md): the full technical reference
+- [ha-taggle README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md): the beginner front door; technical detail lives in this wiki
 - [Add-on documentation](https://github.com/Spicynostalgia/ha-taggle/blob/main/addon/DOCS.md)
 - [Taggle Systems: products](https://taggle.com/products/)
 - [Home Assistant: MQTT integration](https://www.home-assistant.io/integrations/mqtt/)

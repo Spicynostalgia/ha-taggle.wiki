@@ -27,7 +27,7 @@ Transmitters send only **about once an hour**. A 65-minute scan makes sure you c
 | Docker | `docker compose run --rm taggle --config /config/options.json --scan 65` |
 | Python | `taggle-rx --config config.json --scan 65` |
 
-Scan mode **doesn't** create MQTT entities or save usage. It stops on its own when the time is up.
+Scan mode **doesn't** connect to MQTT, create entities, or write state/log files. It stops on its own when the time is up.
 
 ### Read the output
 
@@ -88,7 +88,5 @@ Your meter now appears in Home Assistant. Next: [Dashboard card](Dashboard-Card)
 
 ## Further reading
 
-- [ha-taggle README: confirm you're receiving your meter](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#6-confirm-youre-receiving-your-meter)
-- [ha-taggle README: find your meter ID](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#find-your-meter-id)
 - [Wikipedia: signal-to-noise ratio](https://en.wikipedia.org/wiki/Signal-to-noise_ratio)
 - [Wikipedia: dBFS](https://en.wikipedia.org/wiki/DBFS)

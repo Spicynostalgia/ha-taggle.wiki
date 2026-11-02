@@ -134,6 +134,14 @@ Restart ha-taggle. New entities appear: `last_hour_litres`, `today_litres` and `
 
 Validate over several days, including low and high use days, before you trust it.
 
+## Technical detail: CSV fitting and validation
+
+With more than two aligned observations, the helper fits changes from the first reading by **least squares through zero**, and reports RMSE in litres. It rejects duplicate or timezone-naive timestamps, nonfinite values, nonincreasing usable ranges and backwards readings. A register-only file (`time,register_reading`) and `--counts counts.csv` (`time,meter_count`) use **exactly matching timestamps**. The helper never scrapes a portal, uses credentials or changes your configuration.
+
+A utility export can supply register values if units and timestamps are known. Do not round export times to a nearby radio endpoint. If the export contains interval litres, first form aligned cumulative values over complete intervals; the helper cannot infer sub-hour use or correct a delay between photo and radio endpoint. Keep both original timestamps, and assign a register value to a radio endpoint only when there was no intervening use.
+
+A small residual does not prove a scale; a two-reading exact fit has no independent validation. Check several independent low- and high-use days. Counter resets invalidate a comparison; modulo differences cannot distinguish multiple 16-bit wraps between raw slots. Reject suspect intervals rather than fitting across them. Reuse bucket-check water, and check the following interval if the draw crosses a boundary. See [Configuration reference](Configuration-Reference#calibration-two-different-formats) for format differences and limits.
+
 ## Further reading
 
 - [ha-taggle calibration guide](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/CALIBRATION.md)

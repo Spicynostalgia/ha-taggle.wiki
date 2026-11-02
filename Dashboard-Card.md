@@ -35,13 +35,15 @@ The Taggle card shows hourly use, today's total, a 48-hour chart and signal deta
 ## Install manually (no HACS)
 
 1. [ ] Download [`dist/taggle-card.js`](https://github.com/Spicynostalgia/ha-taggle/blob/main/dist/taggle-card.js).
-2. [ ] Copy it into your Home Assistant config folder as `www/taggle-card.js`. Files in `www` are served at `/local/`. If you just created the `www` folder, restart Home Assistant once.
+2. [ ] Copy it into your Home Assistant config folder as `www/taggle-card.js`. Files in `www` are served at `/local/`. On a **fresh Home Assistant install**, `/local/` returns **404 until `config/www` exists and Home Assistant has restarted**. Create `www` inside your HA config directory, copy the file there, then restart HA once.
 3. [ ] Go to **Settings → Dashboards → ⋮ → Resources → Add resource**.
-4. [ ] URL: `/local/taggle-card.js?v=0.2.0`. Type: **JavaScript module**.
+4. [ ] URL: `/local/taggle-card.js?v=0.2.1`. Type: **JavaScript module**.
 5. [ ] Reload your browser.
 
 > [!TIP]
-> **Why `?v=0.2.0`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
+> **Why `?v=0.2.1`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
+
+HACS installs the committed `dist/taggle-card.js`; no frontend build or dependencies are needed. Publishing a GitHub release enables versioned installation.
 
 ## Add the card
 
@@ -49,6 +51,9 @@ The Taggle card shows hourly use, today's total, a 48-hour chart and signal deta
 2. [ ] Scroll to **Manual** (or search "Taggle water meter").
 3. [ ] Paste one of the examples below, **replacing 123456 with your ID**.
 4. [ ] **Save**.
+
+> [!NOTE]
+> A red **“Usage unavailable”** before the first supported frame is **normal**. A meter may transmit only once an hour. Leave it running for up to an hour before judging reception; encrypted meters cannot provide usage.
 
 ### Basic (before calibration)
 
@@ -107,12 +112,10 @@ meters:
       meter_count: sensor.taggle_123456_meter_count
       last_seen: sensor.taggle_123456_last_seen
   - name: Granny flat
-    entities:
-      last_hour: sensor.taggle_654321_last_hour
-      today: sensor.taggle_654321_today
-      meter_count: sensor.taggle_654321_meter_count
-      last_seen: sensor.taggle_654321_last_seen
+    device: your-second-home-assistant-device-registry-id
 ```
+
+*Synthetic preview with fictional meters. The second YAML entry uses its HA device registry ID so each entry selects a different configured meter.*
 
 ### Neighbourhood comparison row
 
@@ -131,6 +134,8 @@ neighbourhood:
   meters_counted: sensor.my_neighbourhood_count
 ```
 
+The `neighbourhood` map can sit at card level **or inside each meter**. You can also use `neighbourhood: {device: your-neighbourhood-device-registry-id}`; registry unique IDs resolve renamed neighbourhood sensors. The row shows your observed today, the average, median, qualifying homes and percentage above/below when units match. The history chart remains your meter's observed intervals.
+
 To hide the row, add `neighbourhood: false` to the card. That only hides it. To stop collecting, turn off the receiver option too.
 
 ## Card options at a glance
@@ -146,9 +151,14 @@ To hide the row, add `neighbourhood: false` to the card. That only hides it. To 
 > [!NOTE]
 > **Why are some chart bars dashed?** A dashed bar means **no reading** for that hour, because a message was missed. A flat solid line means zero use. The card shows gaps honestly instead of guessing.
 
+## Technical detail: entity resolution and history
+
+MQTT discovery requests `sensor.taggle_<id>_<key>` and `sensor.taggle_neighbourhood_<key>` using [`default_entity_id`](https://www.home-assistant.io/integrations/sensor.mqtt/#default_entity_id). Defaults apply on first registration; existing registry IDs and user renames are preserved, and collisions can add a numeric suffix. An older installation may have name-derived IDs such as `sensor.taggle_123456_water_today`: use device mode or explicitly map the actual IDs. An `entities` **list** also works for default suggested entity names, as an alternative to the explicit map above.
+
+The card follows Home Assistant's **theme, language and timezone**, explicitly shows missing/unavailable values, and provides a **48-hour chart with an accessible values table**. It reads only authenticated Home Assistant states and its entity registry.
+
 ## Further reading
 
-- [ha-taggle README: dashboard card](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#dashboard-card)
 - [HACS: download HACS](https://www.hacs.dev/docs/use/download/download/)
 - [HACS: custom repositories](https://www.hacs.dev/docs/faq/custom_repositories/)
 - [Home Assistant developer docs: registering resources](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/)

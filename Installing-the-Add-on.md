@@ -1,6 +1,6 @@
 # Installing the add-on
 
-For **Home Assistant OS** and **Supervised** installs. Newer Home Assistant menus call add-ons **apps**. The two words mean the same thing here.
+The recommended path for **Home Assistant OS**; also supports **Supervised** installs. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. The two words mean the same thing here.
 
 Using Home Assistant Container or Core? Go to [Installing with Docker](Installing-with-Docker) instead.
 
@@ -46,7 +46,7 @@ If your menus look different, see HA's guide to [installing a third-party app re
 
 1. [ ] Refresh the Store page in your browser.
 2. [ ] Find **Taggle water meter** and open it.
-3. [ ] Click **Install**. Home Assistant downloads a ready-built image for your hardware.
+3. [ ] Click **Install**. Home Assistant downloads a ready-built, versioned GHCR image for amd64 or aarch64, substituting the architecture for `{arch}` in the image name.
 4. [ ] Plug in the RTL-SDR (with the antenna and extension cable).
 
 > [!WARNING]
@@ -79,6 +79,8 @@ jsonl_logging: false
 scan_minutes: 0
 neighbourhood: true
 neighbourhood_min_meters: 3
+# Optional assumed neighbour scale; otherwise your first meter's scale, or pulses:
+# neighbourhood_litres_per_count: 2.5
 ```
 
 | Option | What it means | Beginner setting |
@@ -95,6 +97,16 @@ neighbourhood_min_meters: 3
 | `neighbourhood` | Anonymous comparison with nearby meters | `true` (default); see [Neighbourhood comparison](Neighbourhood-Comparison) |
 | `neighbourhood_min_meters` | Privacy minimum (never below 3) | `3` |
 | `neighbourhood_litres_per_count` | Optional assumed factor for neighbours | Leave unset |
+
+After [calibration](Calibration), the add-on takes a **list**, not the Docker JSON map:
+
+```yaml
+litres_per_count:
+  - meter_id: 123456
+    value: 2.5
+```
+
+Docker instead uses `"litres_per_count": {"123456": 2.5}` in JSON. The factor is fictional; measure your own. See [Configuration reference](Configuration-Reference) for every default and range.
 
 Click **Save**.
 

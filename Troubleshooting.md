@@ -21,7 +21,7 @@ Find your symptom, then work through the fixes in order. **Give each change at l
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| "Device busy", "usb_claim_interface error" | Linux DVB TV driver claimed it | Blacklist `dvb_usb_rtl28xxu` on the host ([how](Installing-with-Docker#step-1-stop-linux-grabbing-the-dongle)) |
+| "Device busy", "usb_claim_interface error" | Linux DVB TV driver claimed it | The tested image detached it automatically. If still busy, release or blacklist `dvb_usb_rtl28xxu` on the host ([how](Installing-with-Docker#device-busy-release-the-dvb-tv-driver)) |
 | | Another program is using it | Stop other SDR add-ons or containers (ADS-B, rtl_433…) |
 | "No supported devices found" | USB not passed through | Docker: check `/dev/bus/usb` is mapped. VM: pass the USB device to the VM. |
 | | Power or cable | Try another USB port or a powered hub. Check the extension cable. |

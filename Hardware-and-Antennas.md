@@ -74,6 +74,19 @@ The V4 and V3 often come with a dipole kit: two telescopic arms on a base. A **d
 
 Only one program can use the dongle at a time. Stop any other SDR software (like dump1090 or rtl_433) using the same stick, or buy a second dongle.
 
+## Technical detail: transmitter support
+
+An RTL-SDR with USB access, an antenna suitable for 915–928 MHz, and Home Assistant with its MQTT integration and a broker are required. Container builds include the **RTL-SDR Blog driver**, including V4 support. The default centre is **922.2 MHz**, at **2.4 MS/s**; reception targets one known channel near 922 MHz, rather than all Taggle deployments.
+
+| Format / radio | Available information | Validation |
+| --- | --- | --- |
+| 18 bytes, clear | ID, three raw counter slots, hourly usage, SNR and signal level | [One Gladstone transmitter with a Blog V4](Tested-Hardware), plus generated tests |
+| 21 bytes, clear | ID, three raw counter slots, hourly usage, SNR and signal level | Generated tests only; no field confirmation |
+| 24 bytes, encrypted | ID, SNR, signal level and last seen only | Generated tests only; usage cannot be decrypted |
+| NB-IoT / cellular | Not receivable | Unsupported |
+
+Appearance and model-family names do not establish compatibility. The tested transmitter's exact model is unconfirmed. Encrypted payloads are not and will not be attacked. See [Finding your meter](Finding-Your-Meter#3-work-out-which-style-you-have), [How it works](How-It-Works) for the signal flow, and [Protocol](Protocol) for the radio layout.
+
 ## Further reading
 
 - [RTL-SDR Blog: V4 user guide](https://www.rtl-sdr.com/V4/)

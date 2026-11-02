@@ -32,11 +32,11 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Southern Downs Regional Council (Warwick, Stanthorpe) | QLD | [Taggle: staged installations](https://taggle.com/smart-water-meters-saving-dollars-and-drops-in-southern-downs/) |
 | Douglas Shire Council | QLD | [Council Magazine: rollout announcement](https://councilmagazine.com.au/douglas-shire-council-makes-the-switch-to-smart-water-metering/) |
 | Longreach Regional Council | QLD | [Taggle: community rollout](https://taggle.com/community-embraces-water-security-in-longreach/) |
-| Central Highlands Regional Council (pilot reported 2024; **Taggle involvement unconfirmed**) | QLD | [Council: Capella installation, April 2024](https://chrc.qld.gov.au/council/news/capella-set-to-welcome-smart-water-meter-technology/). Confirms smart meters but doesn't name Taggle. |
+| Central Highlands Regional Council (pilot reported 2024; **Taggle involvement unconfirmed**) | QLD | [Council: Capella installation, April 2024](https://chrc.qld.gov.au/council/news/capella-set-to-welcome-smart-water-meter-technology/). Confirms smart meters but doesn't name Taggle; the [supplied Inside Water overview](https://insidewater.com.au/saving-gigalitres-of-water-with-smart-water/) does not identify this pilot. Confirmation needed. |
 | Cassowary Coast Regional Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
 | Flinders Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
 | Richmond Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
-| Tamworth Regional Council (about 23,000 meters; completed 2024) | NSW | [Taggle: completed project](https://taggle.com/tamworth-embraces-saving-water-with-taggle/) |
+| Tamworth Regional Council (about 23,000 meters; completed 2024; includes satellite installations) | NSW | [Taggle: completed project](https://taggle.com/tamworth-embraces-saving-water-with-taggle/) |
 | Dubbo Regional Council | NSW | [Daily Liberal: 2020 tender](https://www.dailyliberal.com.au/story/6597478/dubbo-council-awards-tender-for-compulsory-rollout-of-smart-meters/); [Council: December 2025 meeting outcomes](https://www.dubbo.nsw.gov.au/news-and-media/news-and-resources/council-news/2025/outcomes-from-the-december-2025-ordinary-council-meeting) |
 | Armidale Regional Council | NSW | [Rollout decision, published on Taggle's site](https://taggle.com/armidale-regional-council-to-roll-out-smart-water-meters/). The article itself doesn't name the supplier. |
 | Queanbeyan-Palerang Regional Council | NSW | [Taggle: rollout announcement](https://taggle.com/securing-water-for-growing-population-in-queanbeyan-palerang-regional-council/) |
@@ -50,7 +50,7 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Nhulunbuy Corporation | NT | [Corporation: 2022 rollout and FAQ](https://ncl.net.au/our-community/news/2022/roll-out-taggle-systems-smart-metering-solution-and-faq) |
 | New Zealand expansion (no council named) | NZ | [Taggle: expansion plans, 2025](https://taggle.com/taggle-announces-plan-to-expand-to-new-zealand/) |
 
-*This list comes from the [project README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#is-my-area-covered). Fixes go there first.*
+The full table of public announcements now lives here. Please send corrections through an [issue](https://github.com/Spicynostalgia/ha-taggle/issues) or [PR](https://github.com/Spicynostalgia/ha-taggle/pulls). See [Tested hardware](Tested-Hardware) for the single confirmed transmitter and the November 2026 VM test.
 
 ## Why might it not work in a "Taggle area"?
 

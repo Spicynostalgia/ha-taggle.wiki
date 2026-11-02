@@ -6,15 +6,15 @@ All IDs below use the fictional meter `123456`. Yours will use your ID. Home Ass
 
 ## Your meter: device "Taggle 123456"
 
-One device per configured meter.
+One device per configured meter, with stable entity unique IDs. Default IDs are requested on first registration; existing registry IDs and user renames are preserved, and collisions may add a suffix.
 
 | Entity ID | Unit | State class | What it is |
 | --- | --- | --- | --- |
 | `sensor.taggle_123456_last_hour` | pulses | measurement | Pulses in the most recent hourly interval |
 | `sensor.taggle_123456_today` | pulses | — | Total of the intervals heard that **ended** today (local time). Partial if some hours were missed. |
 | `sensor.taggle_123456_meter_count` | pulses | total_increasing | ha-taggle's running total of all intervals heard. **Not** the dial reading. |
-| `sensor.taggle_123456_snr` | dB | measurement | Signal-to-noise estimate (diagnostic) |
-| `sensor.taggle_123456_signal_level` | dBFS | measurement | Signal level (diagnostic) |
+| `sensor.taggle_123456_snr` | dB | measurement | Median despread correlation SNR estimate (diagnostic) |
+| `sensor.taggle_123456_signal_level` | dBFS | measurement | Noise-subtracted signal level in the sampled band (diagnostic) |
 | `sensor.taggle_123456_last_seen` | timestamp | — | When the last valid message arrived (diagnostic) |
 | `sensor.taggle_123456_last_hour_litres` | L | — | `last_hour` × your factor. **Only after calibration.** |
 | `sensor.taggle_123456_today_litres` | L | — | `today` × your factor. **Only after calibration.** |
@@ -76,11 +76,20 @@ With the default `topic_prefix: taggle`:
 | `taggle/neighbourhood/state` | JSON aggregate values |
 | `homeassistant/sensor/…/config` | Retained discovery messages |
 
-Discovery is resent when Home Assistant restarts (its MQTT "birth" message) and when the broker reconnects. Running two receivers? Give each a different `topic_prefix`. If you remove a meter, delete its old MQTT device by hand.
+Discovery **and cached state** are republished on broker reconnect and Home Assistant's MQTT birth message. Running two receivers? Give each a different `topic_prefix`. If you remove a meter **or change prefixes**, manually remove its old MQTT device/discovery topics.
+
+## Technical detail: observed totals and timing
+
+`last_hour` is the difference between the newest two **16-bit raw slots**. Usage requires clear frames; encrypted meters expose diagnostics while count entities remain unavailable. `meter_count` starts at the sum of the **two recoverable intervals**, deduplicates overlapping intervals across restarts, handles **16-bit count and 8-bit sequence wraps**, and skips unknown gaps. It is an observed cumulative total, **not** the physical meter register. The newest raw slot is available as `raw_count` in attributes.
+
+Calibration changes affect **future additions** to `total_litres`; past Energy consumption is not revalued. Hourly and daily litre displays use the current factor. Deleting `state.json` loses the cumulative baseline.
+
+The receiver recomputes today's observed total **once a minute**, including local midnight, without changing `last_seen`. Three raw slots yield **two hourly differences**. Their timestamps approximate transmitter interval endpoints, not utility clock-hour buckets. Missing hours stay missing.
+
+The last will marks the receiver offline, and a meter becomes unavailable after **three hours without a valid frame**. See [Configuration reference](Configuration-Reference) for topic prefixes and [Protocol](Protocol) for counter limits.
 
 ## Further reading
 
-- [ha-taggle README: MQTT entities](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#mqtt-entities)
 - [Home Assistant: MQTT discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery)
 - [Home Assistant: MQTT sensor](https://www.home-assistant.io/integrations/sensor.mqtt/)
 - [Home Assistant developer docs: sensor entity](https://developers.home-assistant.io/docs/core/entity/sensor/)
