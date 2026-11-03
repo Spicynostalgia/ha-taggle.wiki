@@ -4,7 +4,7 @@
 
 ## The Gladstone transmitter
 
-- Cylindrical, cable-connected Taggle pulse transmitter: a white “baton” tube hose-clamped to the supply pipe, with a thin cable to a pulse sensor on an **Elster (now Honeywell) V100** mechanical meter (confirmed by the owner). Elster's [V100 PSM-T spec sheet](https://cdn.shopify.com/s/files/1/0556/0283/9744/files/V100_PSM_T_SML001_SpecSheet.pdf) gives **5 L per pulse** for the standard 5 black + 3 red digit counter, which matches what the readings from this meter show.
+- Cylindrical, cable-connected Taggle pulse transmitter: a white “baton” tube hose-clamped to the supply pipe, with a thin cable to a pulse sensor on an **Elster (now Honeywell) V100** mechanical meter (confirmed by the owner). Elster's [V100 PSM-T spec sheet](https://cdn.shopify.com/s/files/1/0556/0283/9744/files/V100_PSM_T_SML001_SpecSheet.pdf) gives **5 L per pulse** for the standard 5 black + 3 red digit counter, which matches what the readings from this meter show. Two utility meter readings 24 hours apart (3 November 2026) spanned **585 L over 116 radio pulses = 5.04 L/pulse**, i.e. 5 L within one pulse of rounding, and two dial photos taken in between agreed within a pulse.
 - The meter has a flip lid, black whole-kL digits and red litre digits. The transmitter label shows plain “taggle” text, a barcode and the ID; **no model number is printed**.
 - It is likely from Taggle's pulse-transmitter family (for example SP-series / ADC-1), but **the exact model is unconfirmed**.
 - Observed frames: **18-byte clear format, hourly**, with the SDR centre set to **922.2 MHz** (the default).

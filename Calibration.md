@@ -163,7 +163,7 @@ The neighbourhood uses the first configured meter's calibrated litres per pulse 
 
 ## Expected pulse sizes
 
-The [V100 PSM-T specification](https://cdn.shopify.com/s/files/1/0556/0283/9744/files/V100_PSM_T_SML001_SpecSheet.pdf) lists **5 L/pulse** for the **5 black + 3 red** register and **0.5 L/pulse** for the **4×4** register. The owner-confirmed Gladstone V100 readings match 5 L. As a second source for **5 L/pulse**, [davidjb’s configuration](https://gist.github.com/davidjb/faffe4a8ce14dea58b9b9b3cee862aae) uses official Taggle cloud MQTT and **pulses × 5 = litres**. It does not establish a model or pulse size for every installation, or an absolute dial offset. Still calibrate your own meter; compare [meter types and pulse sizes](Meter-Types-and-Pulse-Sizes).
+The [V100 PSM-T specification](https://cdn.shopify.com/s/files/1/0556/0283/9744/files/V100_PSM_T_SML001_SpecSheet.pdf) lists **5 L/pulse** for the **5 black + 3 red** register and **0.5 L/pulse** for the **4×4** register. The owner-confirmed Gladstone V100 readings match 5 L. Two utility meter readings 24 hours apart (3 November 2026) spanned **585 L over 116 radio pulses = 5.04 L/pulse**, i.e. 5 L within one pulse of rounding, and two dial photos taken in between agreed within a pulse. As a second source for **5 L/pulse**, [davidjb’s configuration](https://gist.github.com/davidjb/faffe4a8ce14dea58b9b9b3cee862aae) uses official Taggle cloud MQTT and **pulses × 5 = litres**. It does not establish a model or pulse size for every installation, or an absolute dial offset. Still calibrate your own meter; compare [meter types and pulse sizes](Meter-Types-and-Pulse-Sizes).
 
 ## Technical detail
 
