@@ -7,9 +7,7 @@
 
 **New here?** The project website, **[ha-taggle.dancloud.au](https://ha-taggle.dancloud.au)**, shows what it does in two minutes. This wiki has the step-by-step guides.
 
-**ha-taggle brings hourly water-use updates from supported Taggle transmitters into Home Assistant.**
-
-It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mqtt), a service that passes messages to Home Assistant. Everything runs locally. ha-taggle only listens; it never sends anything to the meter.
+ha-taggle is an open-source, receive-only Taggle water-meter radio decoder for Home Assistant in Australia. It decodes supported 922 MHz DSSS/BPSK transmissions with an RTL-SDR USB receiver and publishes hourly pulse usage over MQTT; manual dial readings calibrate litres. Only one transmitter in Gladstone, Queensland, has been field-verified, using an RTL-SDR Blog V4; other regions and models are unverified. As far as our [dated research](https://github.com/Spicynostalgia/ha-taggle/wiki/Research-and-Prior-Art) found, it is the first public over-the-air Taggle decoder.
 
 > [!IMPORTANT]
 > **The transmitter does not send the reading on your meter’s dial.** It sends a pulse counter with an **unknown starting offset and unknown litres per pulse**. [Guided calibration](Calibration) is available in **0.3.0**: two dial readings separated by enough normal water use can establish both. Follow **Calibration status** if another reading is needed. Until calibrated, usage stays in pulses. Check the estimated reading against the physical dial; this is experimental, not billing-grade measurement.
@@ -21,7 +19,7 @@ It uses an [RTL-SDR](Glossary#rtl-sdr) USB radio receiver and [MQTT](Glossary#mq
 *The card after calibration, with example data (fictional ID `123456`). Before calibration it shows **pulses** and a “Not litres yet” note. Real screenshots from the tested meter are on [Tested hardware](Tested-Hardware).*
 
 > [!WARNING]
-> **This project is experimental (version 0.3.0).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
+> **This project is experimental (version 0.3.1).** So far it has been confirmed on **only one transmitter**, in Gladstone, QLD. It might not work with your meter. Read [Is my area covered?](Is-My-Area-Covered) before you buy anything, and [Tested hardware](Tested-Hardware) for the Gladstone report and November 2026 VM results.
 
 ## Who is it for?
 
@@ -85,7 +83,13 @@ Allow time to set up the receiver, wait up to an hour for a reading, then calibr
 
 [davidjb’s MQTT water-meter configuration](https://gist.github.com/davidjb/faffe4a8ce14dea58b9b9b3cee862aae) uses official Taggle cloud MQTT and multiplies pulses by 5 to obtain litres. It is a cloud integration example, separate from receiving radio messages locally.
 
-For another public over-the-air Taggle decoder, **as of November 2026 we found none**. This is a search finding, not proof that none exists.
+See [Research and prior art](Research-and-Prior-Art) for the dated search, sources and limits behind the qualified first-public finding.
+
+## How it works / protocol summary
+
+The supported receive path samples I/Q at 2.4 MS/s with a default SDR centre of 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18/21-byte frames supply three 16-bit counters, giving two hourly pulse differences. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the clear ID and RF diagnostics; ha-taggle does not decrypt usage.
+
+Only the 18-byte clear format has field confirmation, on one Gladstone transmitter. The 21-byte clear and 24-byte encrypted paths have generated tests only. See [Protocol](Protocol) for the supported layout and limits.
 
 ## Optional background
 

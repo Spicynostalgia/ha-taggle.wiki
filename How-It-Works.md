@@ -4,6 +4,12 @@ A friendly tour of what happens between the water pipe and your dashboard. No ma
 
 ![Signal flow: the meter and Taggle transmitter, through radio decoding, to your own meter's state, anonymous neighbourhood aggregates, MQTT and Home Assistant](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/signal-flow.svg)
 
+## Protocol summary
+
+The supported receive path samples I/Q at 2.4 MS/s with a default SDR centre of 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18/21-byte frames supply three 16-bit counters, giving two hourly pulse differences. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the clear ID and RF diagnostics; ha-taggle does not decrypt usage.
+
+Only the 18-byte clear format has field confirmation, on one Gladstone transmitter. The 21-byte clear and 24-byte encrypted paths have generated tests only.
+
 ## 1. The meter makes pulses
 
 A mechanical water meter turns as water flows. A sensor near the dial notices each turn and sends a **[pulse](Glossary#pulse)** to the Taggle transmitter. On the tested unit it's a thin cable to a pulse/[Hall-effect](https://en.wikipedia.org/wiki/Hall_effect_sensor) style sensor. The transmitter counts the pulses. Its counter wraps and starts at an unknown value relative to the dial; litres per pulse are unknown too. ha-taggle uses differences for hourly usage, and `meter_count` adds the differences it recovers. Neither is the physical dial reading. See [Calibration](Calibration).
