@@ -29,7 +29,7 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Council / utility | State | Public source |
 | --- | --- | --- |
 | Gladstone Regional Council | QLD | [Inside Water: staged rollout](https://insidewater.com.au/smart-water-metering-gladstone-taggle/) |
-| Mackay Regional Council (meters since 2013) | QLD | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Mackay Regional Council (meters since 2013) | QLD | [ITnews: smart water agreement](https://www.itnews.com.au/news/mackay-council-signs-multi-million-dollar-smart-water-app-deal-536652) |
 | Logan City Council / Logan Water (selected areas, including Bannockburn) | QLD | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
 | Southern Downs Regional Council (Warwick, Stanthorpe) | QLD | [Taggle: staged installations](https://taggle.com/smart-water-meters-saving-dollars-and-drops-in-southern-downs/) |
 | Douglas Shire Council | QLD | [Council Magazine: rollout announcement](https://councilmagazine.com.au/douglas-shire-council-makes-the-switch-to-smart-water-metering/) |
@@ -38,19 +38,29 @@ The table below lists public announcements only. It is **not complete**. Some en
 | Cassowary Coast Regional Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
 | Flinders Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
 | Richmond Shire Council (reported installing) | QLD | [Inside Water: Queensland councils, 2022](https://insidewater.com.au/queensland-councils-saving-water-with-smart-meters/) |
+| Townsville City Council | QLD | [Taggle: smart water overview](https://taggle.com/saving-gigalitres-a-year-with-smart-water/) |
+| Hinchinbrook Shire Council | QLD | [Inside Water: reduced leak duration](https://insidewater.com.au/taggle-smart-water-meters-reduced-leak-duration/) |
+| Isaac Regional Council | QLD | [Council: meter replacement notice](https://www.isaac.qld.gov.au/Your-Council/News-and-media/Latest-News/Water-Meter-Replacement-Program-20APRIL2026) |
 | Tamworth Regional Council (about 23,000 meters; completed 2024; includes satellite installations) | NSW | [Taggle: completed project](https://taggle.com/tamworth-embraces-saving-water-with-taggle/) |
 | Dubbo Regional Council | NSW | [Daily Liberal: 2020 tender](https://www.dailyliberal.com.au/story/6597478/dubbo-council-awards-tender-for-compulsory-rollout-of-smart-meters/); [Council: December 2025 meeting outcomes](https://www.dubbo.nsw.gov.au/news-and-media/news-and-resources/council-news/2025/outcomes-from-the-december-2025-ordinary-council-meeting) |
 | Armidale Regional Council | NSW | [Rollout decision, published on Taggle's site](https://taggle.com/armidale-regional-council-to-roll-out-smart-water-meters/). The article itself doesn't name the supplier. |
 | Queanbeyan-Palerang Regional Council | NSW | [Taggle: rollout announcement](https://taggle.com/securing-water-for-growing-population-in-queanbeyan-palerang-regional-council/) |
 | Narromine Shire Council | NSW | [Taggle: smart metering and district monitoring](https://taggle.com/transforming-regional-water-management-with-dmas/) |
 | Narrabri Shire Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
-| Lithgow City Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
-| Mid-Western Regional Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
-| Gunnedah Shire Council | NSW | **Source needs confirmation** for this entry; [Taggle case-studies archive](https://taggle.com/category/case-studies/) |
+| Lithgow City Council | NSW | [2LT: smart water announcement](https://www.2lt.com.au/smart-water-meters-to-save-lithgow-council-1-million-a-year) |
+| Mid-Western Regional Council | NSW | [Council: smart metering report (PDF)](https://www.midwestern.nsw.gov.au/files/assets/public/v/1/council-meetings/2021/13.-3-november-2021/report-council-meeting-3-november-2021-10.3-exemption-from-tender-smart-water-metering-software-data-storage.pdf) |
+| Gunnedah Shire Council | NSW | [Taggle: automatic meters](https://taggle.com.au/gunnedah-shire-council-automatic-meters/) |
 | Leeton Shire Council | NSW | [Council: Taggle project](https://www.leeton.nsw.gov.au/Council-Services/Water-and-Wastewater/Smart-Water-Meters); [Utility Magazine: rollout and portal](https://utilitymagazine.com.au/smart-water-meters-and-customer-portals-provide-council-community-and-environmental-benefits/) |
+| Orange City Council | NSW | [Taggle: smart water overview](https://taggle.com/saving-gigalitres-a-year-with-smart-water/) |
+| Bathurst Regional Council | NSW | [Taggle: smart water overview](https://taggle.com/saving-gigalitres-a-year-with-smart-water/) |
+| Moree Plains Shire Council | NSW | [Council: rollout notice](https://www.mpsc.nsw.gov.au/media-releases/955-roll-out-of-smart-water-meters-starting-june-2020) |
+| Glen Innes Severn Council | NSW | [Council: meter replacement program](https://www.gisc.nsw.gov.au/Infrastructure-Services/Water-Services/Water-Meter-Replacement-Program) |
+| Goldenfields Water | NSW | [Utility: contracts register (PDF)](https://www.gwcc.nsw.gov.au/files/assets/public/v/1/document-resources/about-us/community/new-folder/contracts-register-class-1-internet-version-18052026.pdf) |
 | GWMWater (Grampians Wimmera Mallee Water) | VIC | [Taggle: rural meter replacement program](https://taggle.com/gwmwater-are-preparing-for-round-two/) |
 | Nhulunbuy Corporation | NT | [Corporation: 2022 rollout and FAQ](https://ncl.net.au/our-community/news/2022/roll-out-taggle-systems-smart-metering-solution-and-faq) |
 | New Zealand expansion (no council named) | NZ | [Taggle: expansion plans, 2025](https://taggle.com/taggle-announces-plan-to-expand-to-new-zealand/) |
+
+Taggle's [NB-IoT deployment update](https://www.linkedin.com/posts/taggle-systems-pty-ltd_nbiot-watermanagement-smartwater-activity-7434818766124900352-GKTY) names Armidale, Longreach, Yass and Queanbeyan-Palerang among councils using NB-IoT. **Those NB-IoT meters cannot be received by the 922 MHz SDR.** This does not establish which radio every meter in those areas uses; check your own transmitter label.
 
 The full table of public announcements now lives here. Please send corrections through an [issue](https://github.com/Spicynostalgia/ha-taggle/issues) or [PR](https://github.com/Spicynostalgia/ha-taggle/pulls). See [Tested hardware](Tested-Hardware) for the single confirmed transmitter and the November 2026 VM test.
 
