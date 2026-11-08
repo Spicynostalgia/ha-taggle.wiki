@@ -34,6 +34,7 @@
 - [How it works](How-It-Works)
 - [Protocol](Protocol)
 - [Research and prior art](Research-and-Prior-Art)
+- [Decoding Taggle at 922 MHz](Blog-Decoding-Taggle)
 - [Privacy and legal](Privacy-and-Legal)
 - [Glossary](Glossary)
 - [AI disclosure](AI-Disclosure)
