@@ -81,6 +81,16 @@ INFO still listening: 0 frames from 0 other meters heard in the last 15 min
 
 The **15-minute** heartbeat counts frames and distinct other meters without listing neighbour IDs. It shows that the receiver runs; it does not prove your own meter was heard or that USB acquisition is healthy. Check SDR detection and `Reading samples in async mode...` first. **Scan mode has no MQTT, startup listening announcement or normal heartbeat.** A no-SDR warning needs [USB troubleshooting](Troubleshooting#the-dongle-wont-open), not another hour of waiting.
 
+### Receiver log timestamps
+
+Receiver **0.3.1** log lines start with an ISO local timestamp and UTC offset, using the process/container timezone (`TZ`; the supplied Compose file uses UTC). This differs from the receiver's `timezone` option for daily totals. Scan JSON keeps its sample-derived UTC `time`, not decoding completion time. Fictional normal-mode example (startup order can vary):
+
+```text
+2026-11-03T07:00:00+1000 INFO Listening on 922.2 MHz for meter(s): 1 configured; first reading can take up to an hour
+2026-11-03T07:00:01+1000 INFO MQTT connected to 192.168.1.50:1883
+2026-11-03T07:38:18+1000 INFO Meter 123456: +10 pulses last hour, SNR 30.1 dB
+```
+
 ## Part 2: The water-use check
 
 This provides evidence about ownership and usable pulses. It is **not proof of ownership or litre calibration**. If the label is unreadable, ask your utility to confirm the transmitter ID when the result is uncertain.

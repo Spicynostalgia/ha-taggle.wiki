@@ -24,6 +24,8 @@ your local IANA zone, for example `Australia/Brisbane` or `Australia/Sydney`.
 | `leak_night_end` | `"05:00"` | Exclusive local end time, strict `HH:MM`; must differ from the start. A start later than the end crosses midnight. |
 | `leak_night_min_pulses` | `1` | Minimum pulses per observed night interval, integer 1–65535. |
 
+To disable the hint, set `leak_detection: false` in add-on options (JSON: `"leak_detection": false`) and restart **the receiver**. Adjust `leak_night_start` / `leak_night_end` in your local timezone to suit household usage.
+
 ## Rules and recovery
 
 **Continuous flow:** every observed hourly interval in the last N hours must have

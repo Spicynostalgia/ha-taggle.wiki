@@ -43,6 +43,23 @@ This checked the Docker installation and Home Assistant discovery using live rad
 
 The [Docker guide](Installing-with-Docker) follows this tested sequence. The [add-on](Installing-the-Add-on) remains the recommended path for Home Assistant OS; it was **not re-tested in this VM run**. A fresh install still needs checking against your own transmitter and physical register. This is hourly usage, not instantaneous flow or a leak alarm. Automated tests use generated signals, not recordings.
 
+## Screenshot gallery
+
+Select an image for full size. Real screenshots use fictionalised transmitter ID **123456**. The field setup was Debian 13, Docker 26 + Compose v2, HA 2026.10.4 Container, Mosquitto 2 and receiver 0.2.1 with a Blog V4 via USB passthrough. Current scan output includes UTC timestamps. Harness images use synthetic data and do not claim a new 0.3.0 field test.
+
+| Screenshot | What it shows |
+| --- | --- |
+| [Usage · light](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png) | Fictional calibrated usage and recorded history: 550 L today, usual-day ring, hourly and seven-day charts. |
+| [Usage · dark](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-dark.png) | The same fictional day in the dark theme, with usual-day ring, peak hour and leak status. |
+| [Usage · mobile](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-mobile.png) | Fictional usage at a 360 px viewport, with all three stats and both charts. |
+| [Receiver terminal](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-terminal.png) | Historical 0.2.1 Docker test: USB detection, scan and startup. |
+| [MQTT device](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-device.png) | Real device data and reception diagnostics. |
+| [Multiple meters](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-multi.png) | Harness example: fictional House and Granny flat. |
+| [Read your dial · light](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-calibration.png) | Harness example: dial guide, form and one entered reading. |
+| [Read your dial · dark](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-calibration-dark.png) | The same fictional calibration panel in the dark theme. |
+| [Read your dial · mobile](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-calibration-mobile.png) | Fictional calibration panel at a 360 px viewport. |
+| [Historical 0.2.1 card · light](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-light.png) / [dark](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/real-card-dark.png) | Raw pulses before calibration. |
+
 ## Help expand the working reports
 
 Please [open an issue](https://github.com/Spicynostalgia/ha-taggle/issues) for other models or councils. Include your council, whether reception and usage worked, a label photo **with the ID and identifying barcode blurred**, frame length and SNR if known; unknown is fine. A PR updating the working reports is welcome. Do not post your real meter ID, private logs or configuration. See [Reporting compatibility](Reporting-Compatibility) and [Is my area covered?](Is-My-Area-Covered).

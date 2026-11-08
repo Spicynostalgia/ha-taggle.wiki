@@ -93,7 +93,7 @@ Only the 18-byte clear format has field confirmation, on one Gladstone transmitt
 
 ## Optional background
 
-- [ha-taggle README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md): the beginner front door; technical detail lives in this wiki
+- [ha-taggle README](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md): quick start for Home Assistant and SDR users; detailed guides live in this wiki
 - [Add-on documentation](https://github.com/Spicynostalgia/ha-taggle/blob/main/addon/DOCS.md)
 - [Taggle Systems: products](https://taggle.com/products/)
 - [Home Assistant: MQTT integration](https://www.home-assistant.io/integrations/mqtt/)

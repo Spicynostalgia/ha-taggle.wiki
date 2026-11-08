@@ -7,7 +7,7 @@ You need three things: a USB radio, an antenna and a computer to plug it into. C
 > - [ ] **RTL-SDR USB receiver**: RTL-SDR Blog V4 (the only receiver field-tested with ha-taggle)
 > - [ ] **Antenna suitable near 922 MHz**: a bare receiver may not include one. The RTL-SDR Blog dipole kit can be adjusted as described below
 > - [ ] **USB extension cable**, 1–3 m
-> - [ ] **A host computer**: whatever runs Home Assistant, or a Pi, mini PC or NAS
+> - [ ] **An always-on host computer**: whatever runs Home Assistant, or a Pi, mini PC or NAS
 
 ## The radio: RTL-SDR
 

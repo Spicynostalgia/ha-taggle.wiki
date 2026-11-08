@@ -18,6 +18,8 @@ Before buying, confirm Taggle at **your property** and check the label for **NB-
 | --- | --- | --- | --- |
 | Gladstone Regional Council | QLD | White cylindrical, cable-connected Taggle tag; no model number on the label | **Working**: 18-byte clear frames, hourly, 922.2 MHz centre, RTL-SDR Blog V4. Exactly **one** unit tested. |
 
+The confirmed report used receiver **0.2.1**: cable-connected tube, **18-byte clear** frames, usage worked, **RTL-SDR Blog V4**, maintainer test (**1 report**). The [generated compatibility table](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/COMPATIBILITY.md) keeps the full report fields and badge count.
+
 This is one field report. It doesn't confirm every meter in Gladstone, or anywhere else. **Please [report your result](Reporting-Compatibility)**, whether it worked or not.
 
 ## Publicly announced deployments

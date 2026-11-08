@@ -73,6 +73,10 @@ A neighbour counts towards today's average only once ha-taggle has recovered **a
 
 **Unrecovered intervals are never estimated or scaled up.** A later frame can recover a single missed transmission. A neighbour with 20 of 24 hours shows 20 hours' worth. Just after midnight the figures reset and may show *unknown* until enough data arrives.
 
+### Local midnight and the daily wait
+
+**Today uses the local date of each interval's end.** An interval crossing midnight, such as **23:39–00:39**, counts towards the **new day** for both your meter and neighbourhood totals. After local midnight, today's average, median, counted meters and your comparison percentage stay **unknown until at least three neighbours qualify again**. This can take roughly **five hours** (00:00–05:05 in the overnight hardware test), depending on transmission times and reception. The daily wait is expected; hearing three IDs alone is not enough.
+
 ## Litres or pulses?
 
 ha-taggle **can't know** your neighbours' litres per pulse. It does this:

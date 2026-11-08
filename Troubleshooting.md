@@ -5,6 +5,10 @@ Fix startup errors immediately. Once the USB receiver is listening, compare rece
 > [!TIP]
 > Before asking for help, note your ha-taggle version, installation method, USB receiver model and exact error text. Replace transmitter IDs with fictional `123456` and leave out passwords and private configuration. [Unknown signal details are fine](Reporting-Compatibility).
 
+## Startup fails or exits
+
+Fix the logged error immediately. On HA OS check the app's USB access, power and cabling. On Linux check container/VM USB access. Waiting for radio traffic will not fix startup. After receiver option changes, **Save/Restart** the add-on or restart the Docker receiver; once startup is healthy, compare another **65 minutes** of reception.
+
 ## Nothing received
 
 | Symptom | Possible cause | Next action |
@@ -55,7 +59,7 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 | --- | --- | --- |
 | Usage unavailable but diagnostics update | Encryption or temporary counter/sequence discontinuity | Check the `encrypted` attribute on Last hour where available. A discontinuity needs a consistent new baseline. Usage is not available from confirmed encrypted messages; ID and signal details still work. If uncertain, report what you saw. |
 | Everything for your meter unavailable | No valid message for 3 hours, or receiver/MQTT offline | Check receiver startup, antenna, USB and broker. |
-| Numbers too big or small | Pulses mistaken for litres, or wrong litres per pulse | [Calibrate](Calibration). Check the dial unit: 1 m³ = 1 kL = 1,000 L. |
+| Numbers too big or small | Pulses mistaken for litres, or wrong litres per pulse | [Calibrate](Calibration). Check dial units, calibration status, timestamps, transmitter ID and coverage: 1 m³ = 1 kL = 1,000 L. Today is partial observed usage. |
 | Today lower than expected | Unrecovered intervals | A later frame can recover one missed transmission; longer gaps can remain incomplete. Improve reception. |
 | Dashed chart bars | Unrecovered hourly intervals | Missing values are not estimated. A solid zero mark means observed zero use. |
 | `meter_count` differs from the dial | Expected | It adds recovered pulse differences. Neither it nor the wrapping raw counter is the dial reading. |

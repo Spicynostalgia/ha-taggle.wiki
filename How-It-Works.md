@@ -4,6 +4,15 @@ A friendly tour of what happens between the water pipe and your dashboard. No ma
 
 ![Signal flow: the meter and Taggle transmitter, through radio decoding, to your own meter's state, anonymous neighbourhood aggregates, MQTT and Home Assistant](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/signal-flow.svg)
 
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/how-it-works-mobile-dark.svg">
+  <source media="(max-width: 480px)" srcset="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/how-it-works-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/how-it-works-dark.svg">
+  <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/brand/how-it-works-light.svg" width="1600" alt="Meter → Taggle radio → RTL-SDR + ha-taggle → Home Assistant. Receive-only, local processing.">
+</picture>
+
+For software citation and assistant-readable references, see [CITATION.cff](https://github.com/Spicynostalgia/ha-taggle/blob/main/CITATION.cff) and the [LLM reading guide](https://github.com/Spicynostalgia/ha-taggle/blob/main/llms.txt).
+
 ## Protocol summary
 
 The supported receive path samples I/Q at 2.4 MS/s with a default SDR centre of 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18/21-byte frames supply three 16-bit counters, giving two hourly pulse differences. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the clear ID and RF diagnostics; ha-taggle does not decrypt usage.

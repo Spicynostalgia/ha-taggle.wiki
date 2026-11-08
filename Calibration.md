@@ -34,6 +34,10 @@ Outside the read-now window, readings remain accepted but are **less precise; a 
 | Counter gap may hide wraps / resolve the absolute reading | Follow the request for a fresh reading; usage litres may be known while the absolute reading is withheld. |
 | Counter sequence changed | Back up state, reset calibration and take fresh readings as requested. |
 
+### Transmission timing can drift
+
+The overnight hardware test moved about **13 seconds earlier per hour**. **Next transmission expected ≈ HH:MM** follows the observed timing; use that estimate and the actual **Good time to read the dial** window rather than assuming a fixed minute each hour.
+
 ### Optional phone reminder
 
 **Read your dial now** (`binary_sensor.taggle_123456_read_dial_now`, displayed as **Good time to read the dial**) can trigger a phone reminder. Replace the fictional ID with your actual entity ID and replace the notification action with your phone’s action:
@@ -140,7 +144,7 @@ Up to **200 readings** are stored; MQTT attributes expose only the **last ten**.
 
 Negative use, implausible pulse sizes, and dial/prediction differences larger than the counter interval plus dial-reading resolution and **0.5% of measured use** flag a suspect reading. Suspect readings remain stored, excluded and visible. A reading about **1000×** off suggests switching **Dial unit**; it is never silently converted. Check all digits, decimal places, units, photo time, timezone and your transmitter ID.
 
-Back up receiver state first: include the add-on's data in an HA OS backup, or stop the Docker receiver and copy its private `data` directory together with `config.json`. [Backup guidance](https://github.com/Spicynostalgia/ha-taggle/blob/main/README.md#back-up-and-update).
+Back up receiver state first: include the add-on's data in an HA OS backup, or stop the Docker receiver and copy its private `data` directory together with `config.json`. [Backup guidance](Configuration-Reference#back-up-and-update).
 
 To delete one mistake, inspect `readings` in Calibration status attributes. For example, a row with `id: 3`, `used: false` and a disagreement `reason` identifies reading **3**, not your transmitter number. In **Developer tools → Actions → MQTT: Publish**, send `{"delete":3}` to `taggle/123456/reading/set` (substitute your transmitter ID and the actual reading ID), with **retain off**. The remaining readings are solved again; check status, then submit the corrected reading with its actual time. Deleting may remove the solution if insufficient usable readings remain.
 

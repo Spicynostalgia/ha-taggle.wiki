@@ -17,6 +17,14 @@ The add-on uses **YAML options** on its Configuration tab, not Home Assistant's 
 | Guided dial reading / unit selection | Submit and check Calibration status; no restart |
 | Card JavaScript update | Reload the browser and refresh its cache as the [card guide](Dashboard-Card) describes |
 
+## Back up and update
+
+Guided readings and their solution live in **private receiver state**, not just configuration. Before updating, include the **Taggle add-on's data** in an HA OS backup, or stop Docker with `docker compose stop taggle` and back up its **`data` directory and `config.json`** before starting it again. Keep backups private and keep the same persistent data mount. Restarts preserve it; deleting it loses the baseline and does not repair reception.
+
+For HA OS, update **Taggle water meter** from its **Info** page. For Docker, keep your config/data and update the Compose image tag deliberately; the supplied file uses **0.3.1**. Run `docker compose pull` followed by `docker compose up -d taggle` to recreate with the chosen image.
+
+Update receiver and card together. Update the card through HACS or replace `www/taggle-card.js`, change its resource cache suffix and reload the browser. A cache suffix alone does not update the JavaScript. The [apply-a-change table](#apply-a-change) distinguishes receiver, broker, Home Assistant and browser actions. Guided dial submissions need no receiver restart.
+
 ## Shared options
 
 Defaults below come from `addon/config.yaml` and `config.example.json`. Docker's example starts with fictional `[123456]`; replace it. The receiver itself defaults to an empty meter list.

@@ -4,7 +4,7 @@ So far ha-taggle is confirmed on **one** transmitter. Every report, **including 
 
 ## Where to report
 
-[Open an issue on GitHub](https://github.com/Spicynostalgia/ha-taggle/issues). You need a free GitHub account. GitHub explains [how to create an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue). Pull requests that update the "reported working" list are welcome too.
+Use the [compatibility issue form](https://github.com/Spicynostalgia/ha-taggle/issues/new?template=compatibility.yml), or [open an issue on GitHub](https://github.com/Spicynostalgia/ha-taggle/issues). You need a free GitHub account. GitHub explains [how to create an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/creating-an-issue). Pull requests that update the "reported working" list are welcome too.
 
 ## What to include
 

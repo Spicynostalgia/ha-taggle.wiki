@@ -1,6 +1,6 @@
 # Dashboard card
 
-The optional Taggle card shows today's use against your usual day, the last hour, the peak hour, your meter reading, an hourly chart for today, the previous 7 days, leak and street comparisons, and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.0** with **receiver 0.3.0**.
+The optional Taggle card shows today's use against your usual day, the last hour, the peak hour, your meter reading, an hourly chart for today, the previous 7 days, leak and street comparisons, and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.1** with **receiver 0.3.1**.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="Taggle card in a light theme with fictional calibrated usage and an expanded 48-hour history" width="552">
 
@@ -16,7 +16,7 @@ The optional Taggle card shows today's use against your usual day, the last hour
 | Part | What it means |
 | --- | --- |
 | Live dot and time | Pulses while a reading arrived in the last 75 minutes; otherwise shows when the meter was last heard |
-| Ring and **Today** | Today's observed use against your **usual day** (average of the previous 7 recorded days, from Home Assistant history). Over 100% shows an orange tip. On a new install it says **Learning your usual day** for the first week |
+| Ring and **Today** | Today's observed use against your **usual day** (mean of the previous seven complete local days' recorded daily maxima). It uses available days when fewer have history. Over 100% shows an orange tip; without history it shows **Learning your usual day**. |
 | Last hour · Peak · Meter | The newest hourly use, today's biggest hour, and the calibrated **meter reading** as it should appear on your dial (before calibration: the pulse count) |
 | Today by hour | One bar per hour of the local day; the peak is highlighted and **hatched bars mean not heard** (missing is never shown as zero). Tap or focus a bar for its value and time |
 | Previous 7 days | Daily totals with yesterday called out |
@@ -29,9 +29,15 @@ It follows your Home Assistant theme (light or dark) and turns off its animation
 > - [ ] ha-taggle running, with your meter's entities in Home Assistant
 > - [ ] A way to access Home Assistant files, using the browser-only steps below or an existing [HACS](https://www.hacs.dev/docs/use/download/download/) installation
 
+## Usual-day history and chart details
+
+Hover the usual-day line for the recorded-day count. The card caches this history for an hour and starts learning again when no history is available. Keep `today_litres` (or uncalibrated `today`) included in Home Assistant Recorder for the comparison and seven-day strip. Missing days and hours are never filled with zero or estimated.
+
+**Live** means the transmitter was heard within **75 minutes**; otherwise the header shows **Last heard**. Tap, hover or focus an hourly bar for its value and local hour. The values table includes both today and recent transmitter intervals. **Meter** shows the absolute dial estimate in kL to two decimals. Before calibration, usage and meter count stay in pulses, with the dial-reading guide open.
+
 ## Install with HACS
 
-**HACS**, the Home Assistant Community Store, installs custom dashboard cards and integrations. It is separate from Home Assistant's add-on/app Store. If you do not have it, the [manual browser route](Dashboard-Card#install-manually-no-hacs) below needs no HACS. Alternatively, follow [Downloading HACS](https://www.hacs.dev/docs/use/download/download/), then its **Initial configuration** step before returning here. Downloading alone does not add HACS to the sidebar.
+**HACS**, the Home Assistant Community Store, installs custom dashboard cards and integrations. It is separate from Home Assistant's add-on/app Store. If you do not have it, the [manual browser route](Dashboard-Card#install-manually-no-hacs) below needs no HACS. Alternatively, check the [HACS prerequisites](https://hacs.dev/docs/use/download/prerequisites/), follow [Downloading HACS](https://www.hacs.dev/docs/use/download/download/), then its [Initial configuration](https://hacs.dev/docs/use/configuration/basic/) step before returning here. Downloading alone does not add HACS to the sidebar.
 
 **The easy way:**
 
@@ -42,7 +48,7 @@ It follows your Home Assistant theme (light or dark) and turns off its animation
 1. [ ] Open **HACS**.
 2. [ ] Click **⋮** (top right) → **Custom repositories**.
 3. [ ] Paste `https://github.com/Spicynostalgia/ha-taggle`, choose type **Dashboard**, and click **Add**. See [HACS custom repositories](https://www.hacs.dev/docs/faq/custom_repositories/).
-4. [ ] Search HACS for **ha-taggle**, open it and click **Download**, selecting release **v0.3.0** to match this guide.
+4. [ ] Search HACS for **ha-taggle**, open it and click **Download**, selecting release **v0.3.1** to match this guide.
 5. [ ] Reload your browser when asked.
 
 ## Install manually (no HACS)
@@ -53,23 +59,23 @@ First find **Home Assistant's configuration directory**, the one containing `con
 
 1. In **Settings → Apps (Add-ons) → Store**, install **File editor**. On **Info**, click **Start**, then **Open Web UI**. Its default base folder is HA's configuration directory. HA's [OS common tasks](https://www.home-assistant.io/common-tasks/os/#installing-a-third-party-app-repository) page covers file access too; find “Configuring access to files” on that page.
 2. Open the folder browser. In the folder containing `configuration.yaml`, create a folder named `www` if absent. Open `www` and create `taggle-card.js`.
-3. Open the linked card file below, select **v0.3.0** with GitHub's tag selector, then choose **Raw**. Copy the JavaScript into the empty `taggle-card.js` in File editor and **Save**. Leave `configuration.yaml` alone.
+3. Open the linked card file below, select **v0.3.1** with GitHub's tag selector, then choose **Raw**. Copy the JavaScript into the empty `taggle-card.js` in File editor and **Save**. Leave `configuration.yaml` alone.
 
 **If you already have file access:**
 
-1. Open [`dist/taggle-card.js`](https://github.com/Spicynostalgia/ha-taggle/blob/main/dist/taggle-card.js), select tag **v0.3.0**, and choose **Download raw file**. Do not save the GitHub HTML page.
-2. Save it as **`www/taggle-card.js` inside HA's configuration directory**, without `.txt` or `.html`. Create `www` if absent. The first line identifies the card version (`Taggle card 0.3.0`).
+1. Open [`dist/taggle-card.js`](https://github.com/Spicynostalgia/ha-taggle/blob/main/dist/taggle-card.js), select tag **v0.3.1**, and choose **Download raw file**. Do not save the GitHub HTML page.
+2. Save it as **`www/taggle-card.js` inside HA's configuration directory**, without `.txt` or `.html`. Create `www` if absent. The first line identifies the card version (`Taggle card 0.3.1`).
 
 **Finish either manual route:**
 
 1. After first creating `www`, restart **Home Assistant** once (use its restart action; for Container, restart your existing HA container). Files there are served under `/local/` only after this restart.
 2. On your own HA instance, visit `/local/taggle-card.js`. It should show JavaScript, not a 404 or GitHub HTML. This is a path on your HA server, not an external download link.
 3. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**. Enable **Advanced Mode** in your user profile if Resources is hidden.
-4. URL: `/local/taggle-card.js?v=0.3.0`. Type: **JavaScript module**. Save the resource.
+4. URL: `/local/taggle-card.js?v=0.3.1`. Type: **JavaScript module**. Save the resource.
 5. Reload your browser, then continue with **Add the card** below.
 
 > [!TIP]
-> **Why `?v=0.3.0`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
+> **Why `?v=0.3.1`?** Browsers cache files. Changing the number after you update the file forces a fresh download. HA's [resource docs](https://developers.home-assistant.io/docs/frontend/custom-ui/registering-resources/) recommend the same trick.
 
 HACS installs the committed `dist/taggle-card.js`; no frontend build or dependencies are needed. Publishing a GitHub release enables versioned installation.
 
@@ -81,7 +87,7 @@ HACS installs the committed `dist/taggle-card.js`; no frontend build or dependen
 4. [ ] **Save**.
 
 > [!NOTE]
-> **Card 0.3.0** shows **“Waiting for first reading (can take up to an hour)”** for a new meter. Confirm receiver startup and MQTT discovery, then allow an hourly transmission. A previously observed meter keeps warnings when reception fails. Confirmed encrypted messages cannot provide usage.
+> **Card 0.3.1**, like 0.3.0, shows **“Waiting for first reading (can take up to an hour)”** for a new meter. Confirm receiver startup and MQTT discovery, then allow an hourly transmission. A previously observed meter keeps warnings when reception fails. Confirmed encrypted messages cannot provide usage.
 
 ### Basic (before calibration)
 

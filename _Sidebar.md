@@ -31,6 +31,7 @@
 
 - [Entities reference](Entities-Reference)
 - [Configuration reference](Configuration-Reference)
+- [Back up and update](Configuration-Reference#back-up-and-update)
 - [How it works](How-It-Works)
 - [Protocol](Protocol)
 - [Research and prior art](Research-and-Prior-Art)

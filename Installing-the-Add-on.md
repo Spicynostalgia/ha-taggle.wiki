@@ -1,6 +1,6 @@
 # Installing the add-on
 
-The recommended path for **Home Assistant OS**. An add-on is a program managed by Home Assistant OS. Existing **Supervised** installations can use this legacy route, but upstream support for Supervised ended with Home Assistant 2025.12. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. These instructions cover **ha-taggle 0.3.0**. Check the version shown on its **Info** tab; [guided calibration](Calibration) is available.
+The recommended path for **Home Assistant OS**. An add-on is a program managed by Home Assistant OS. Existing **Supervised** installations can use this legacy route, but upstream support for Supervised ended with Home Assistant 2025.12. This path was not re-tested in the November 2026 Docker VM run ([tested hardware](Tested-Hardware)). Newer Home Assistant menus call add-ons **apps**. These instructions cover **ha-taggle 0.3.1**. Check the version shown on its **Info** tab; [guided calibration](Calibration) is available.
 
 Using Home Assistant Container or Core? Go to [Installing with Docker](Installing-with-Docker) instead.
 
@@ -11,7 +11,11 @@ Using Home Assistant Container or Core? Go to [Installing with Docker](Installin
 > - [ ] Your transmitter ID, if you've found it ([Finding your meter](Finding-Your-Meter)). Not essential yet.
 > - [ ] Admin access to Home Assistant
 
+Add-on installation, automatic MQTT credentials and discovery were checked on **HAOS 18.4 / HA 2026.10.4 without an SDR**. Real radio reception was tested through Docker. No terminal is required for this route.
+
 ## Step 1: Set up an MQTT broker
+
+[![Open Mosquitto broker](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_addon/?addon=core_mosquitto)
 
 **[MQTT](Glossary#mqtt)** is a way for programs to pass messages. A **[broker](Glossary#mqtt-broker)** is the post office in the middle: ha-taggle posts readings to it, and Home Assistant collects them.
 
@@ -113,7 +117,7 @@ State is saved under the add-on’s persistent `/data/receiver` folder, includin
 
 ## Updating
 
-Back up first, then use **Update** on **Taggle water meter** when a released update is available. Check its version on **Info** and check [card updates](Dashboard-Card) separately. Keep existing add-on data so running totals and calibration survive. Update receiver and card together to **0.3.0**.
+Back up first, then use **Update** on **Taggle water meter** when a released update is available. Check its version on **Info** and check [card updates](Dashboard-Card) separately. Keep existing add-on data so running totals and calibration survive. Update receiver and card together to **0.3.1**.
 
 ## Further reading
 

@@ -12,6 +12,10 @@ The relevant public prior work found was [davidjb's Home Assistant MQTT configur
 
 The [rtl_433 README and supported-device list at the checked revision](https://github.com/merbanan/rtl_433/blob/f35183aaf1d2d905d422fd70bcae4eb7349d6186/README.md) contained no Taggle entry. That bounded check does not establish that no branch, issue or future release supports it. ha-taggle is a separate DSP receiver, not an rtl_433 plug-in. Calling it an **rtl_433 alternative for the supported Taggle format** describes this narrow use case, not general device support.
 
+### Related projects and external reports
+
+The official cloud MQTT route needs **no radio** and converts its example payload's **pulses × 5 = litres**. That factor applies to its example installation; still calibrate yours. It is a different route to the same dashboard goal and does not establish over-the-air compatibility. No other public over-the-air Taggle decoder was found in the dated research, so the **reported by other projects** compatibility list remains empty.
+
 ## Radio terminology and frequencies
 
 The project's [protocol specification](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/PROTOCOL.md) describes **DSSS/BPSK**, with a 4095-chip PN sequence, default SDR centre **922.2 MHz**, target carrier near **921.995 MHz** and sample rate **2.4 MS/s**. “922 MHz water meter” is a useful rounded description of this receive path. Do not label it “LoRa-like”, LoRa or LoRaWAN: the documented path is DSSS/BPSK, and the cited sources do not establish a LoRa implementation.
