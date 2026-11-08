@@ -16,7 +16,7 @@ The card currently labels qualifying meters as “homes”; it does not identify
 ## How the privacy works
 
 > [!IMPORTANT]
-> **Short version:** neighbours' IDs are scrambled the moment they're heard. Only group figures over at least 3 qualifying meters are published. You can turn it off, and turning it off deletes the stored data.
+> Neighbours' transmitter IDs are scrambled as soon as they are heard. Only group figures over at least 3 qualifying meters are published. You can turn it off, and turning it off deletes the stored data.
 
 1. **IDs are scrambled immediately.** To track each neighbour's counter from hour to hour, ha-taggle needs *some* label for each one. It uses an **[HMAC](Glossary#hmac)**, a keyed one-way scramble (HMAC-SHA256), of the decimal ID, cut to 16 hex characters. Saved neighbour state uses these opaque keys. Scan output and explicitly enabled JSONL logging can contain real IDs, as described above.
 2. **The key is unique to your install.** The key ("salt") is 32 random bytes made on first run. It's saved as `neighbourhood.salt` in your data folder, readable only by the receiver (file mode `0600`), and never published. Two installs scramble the same neighbour differently, so their labels can't be matched up.
@@ -50,7 +50,7 @@ To just hide the card row, use `neighbourhood: false` on the [card](Dashboard-Ca
 | --- | --- | --- |
 | `neighbourhood` | `true` | Turn the feature on or off |
 | `neighbourhood_min_meters` | `3` | Privacy floor (minimum qualifying meters per figure). Can be raised, never below 3. |
-| `neighbourhood_litres_per_count` | unset | An *assumed* litres-per-pulse for neighbours (see below) |
+| `neighbourhood_litres_per_count` | unset | Assumed litres per pulse for neighbours (see below) |
 
 ## The sensors
 
@@ -79,7 +79,7 @@ A neighbour counts towards today's average only once ha-taggle has recovered **a
 
 ## Litres or pulses?
 
-ha-taggle **can't know** your neighbours' litres per pulse. It does this:
+ha-taggle does not know your neighbours' litres per pulse. It chooses the display units as follows:
 
 1. If you set `neighbourhood_litres_per_count`, it uses that.
 2. Otherwise, if your **first** meter in `meter_ids` is calibrated, it **assumes** neighbours use the same litres per pulse.
@@ -88,7 +88,7 @@ ha-taggle **can't know** your neighbours' litres per pulse. It does this:
 > [!NOTE]
 > **This assumption is unverified.** Even nearby meters can use different litres per pulse. Calibrating your meter does not calibrate neighbours, and a shared council or similar appearance is not evidence of a shared pulse size.
 
-Calibrating your first configured meter therefore also changes the default neighbourhood display to **assumed litres**. An explicit neighbour litres-per-pulse setting overrides that fallback; it does not calibrate any individual neighbour.
+Calibrating your first configured meter therefore also changes the default neighbourhood display to **assumed litres**. An explicit setting for neighbour litres per pulse takes precedence. It does not calibrate individual neighbours.
 
 The **card** hides its percentage when displayed units differ or the average is zero. **Receiver 0.3.0 limitation:** if the first configured meter is uncalibrated and a later meter is calibrated, MQTT can still publish a raw-pulse `vs_neighbourhood_today` percentage for that later meter while the neighbourhood remains in pulses. Do not interpret it as a litres comparison. With assumed neighbour litres and an uncalibrated own meter, the receiver publishes no percentage.
 
@@ -102,9 +102,9 @@ The **card** hides its percentage when displayed units differ or the average is 
 
 ## Technical detail: cohorts, timing and MQTT
 
-Each aggregate applies the privacy minimum to **its own cohort** (the meters qualifying for that particular figure): meters heard in the last 24 hours, clear neighbours qualifying for today, or clear neighbours with a recent interval for last hour. **Even the heard/counted counts stay unknown below their own floor.** Today's average, median and counted count use the same daily cohort. The last-hour average independently uses each clear neighbour's most recent interval **ending within the last two hours**; it does not require today's coverage qualification.
+Each group statistic requires the minimum number of meters in **its own group**: meters heard in the last 24 hours, clear neighbours qualifying for today, or clear neighbours with a recent interval for last hour. **Even the numbers of heard and counted meters stay unknown below their own minimum.** Today's average, median and number of counted meters use the same daily group. The last-hour average independently uses each clear neighbour's most recent interval **ending within the last two hours**; it does not require today's coverage qualification.
 
-Today's six-interval and 75% requirements use observed intervals **ending on the current local date**, and elapsed local clock hours **including fractional hours**. Totals follow the same counter-wrap handling, overlap deduplication, gap handling and local interval-end date as your own meter. They are recomputed every minute; the daily cohort resets at midnight.
+Today's six-interval and 75% requirements use observed intervals **ending on the current local date**, and elapsed local clock hours **including fractional hours**. Totals follow the same counter-wrap handling, overlap deduplication, gap handling and local interval-end date as your own meter. They are recomputed every minute; the daily group resets at midnight.
 
 Discovery is retained under `homeassistant/sensor/`, with one **Taggle neighbourhood** device and default state topic **`taggle/neighbourhood/state`**. Stable default entity IDs are listed above; existing registry IDs and user renames are preserved, and collisions may add a suffix. See [Configuration reference](Configuration-Reference) for all option ranges.
 

@@ -1,6 +1,6 @@
 # How it works
 
-A friendly tour of what happens between the water pipe and your dashboard. No maths needed. The precise details are in [PROTOCOL.md](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/PROTOCOL.md).
+Follow the signal from the water pipe to your dashboard. No maths is needed. The precise details are in [PROTOCOL.md](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/PROTOCOL.md).
 
 ![Signal flow: the meter and Taggle transmitter, through radio decoding, to your own meter's state, anonymous neighbourhood aggregates, MQTT and Home Assistant](https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/signal-flow.svg)
 
@@ -15,19 +15,19 @@ For software citation and assistant-readable references, see [CITATION.cff](http
 
 ## Protocol summary
 
-The supported receive path samples I/Q at 2.4 MS/s with a default SDR centre of 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18/21-byte frames supply three 16-bit counters, giving two hourly pulse differences. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the clear ID and RF diagnostics; ha-taggle does not decrypt usage.
+The receiver samples I/Q at 2.4 MS/s. The default SDR centre is 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18-byte and 21-byte frames supply three 16-bit counters. Their differences give usage in pulses for two hours. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the unencrypted transmitter ID and radio diagnostics. ha-taggle does not decrypt usage.
 
 Only the 18-byte clear format has field confirmation, on one Gladstone transmitter. The 21-byte clear and 24-byte encrypted paths have generated tests only.
 
 ## 1. The meter makes pulses
 
-A mechanical water meter turns as water flows. A sensor near the dial notices each turn and sends a **[pulse](Glossary#pulse)** to the Taggle transmitter. On the tested unit it's a thin cable to a pulse/[Hall-effect](https://en.wikipedia.org/wiki/Hall_effect_sensor) style sensor. The transmitter counts the pulses. Its counter wraps and starts at an unknown value relative to the dial; litres per pulse are unknown too. ha-taggle uses differences for hourly usage, and `meter_count` adds the differences it recovers. Neither is the physical dial reading. See [Calibration](Calibration).
+A mechanical water meter turns as water flows. A sensor near the dial notices each turn and sends a **[pulse](Glossary#pulse)** to the Taggle transmitter. On the tested unit it's a thin cable to a pulse/[Hall-effect](https://en.wikipedia.org/wiki/Hall_effect_sensor) style sensor. The transmitter counts the pulses. Its counter wraps. The starting value has an unknown offset from the dial, and litres per pulse are unknown too. ha-taggle uses differences for hourly usage, and `meter_count` adds the differences it recovers. Neither is the physical dial reading. See [Calibration](Calibration).
 
 ## 2. The transmitter broadcasts once an hour
 
 On the supported receive path, the transmitter sends a short radio burst near 922 MHz, typically once an hour. Other Taggle products can use different channels or cellular radio. Taggle's [SP3C datasheet](https://taggle.com/wp-content/uploads/2025/12/Datasheet-SP3C-002.pdf) describes this kind of device: battery-powered, **one-way** communication, **direct sequence spread spectrum**, generally hourly. The burst contains:
 
-- the transmitter's **ID**
+- the **transmitter ID**
 - an hourly **sequence number**
 - the **last three counter values** (in clear-format frames)
 - two **checksums**
@@ -87,7 +87,7 @@ If either check fails, the frame is thrown away. A CRC catches accidents. It doe
 
 ## 9. Publishing to Home Assistant
 
-Your meter's figures go to your **[MQTT broker](Glossary#mqtt-broker)** with Home Assistant **[discovery](Glossary#mqtt-discovery)** messages, so the sensors appear by themselves. Other meters take the anonymous [neighbourhood](Neighbourhood-Comparison) path: their IDs are scrambled, and only group figures over at least 3 qualifying meters are published.
+ha-taggle sends your meter's figures to your **[MQTT broker](Glossary#mqtt-broker)**. Home Assistant **[discovery](Glossary#mqtt-discovery)** messages create the sensors automatically. Other meters take the anonymous [neighbourhood](Neighbourhood-Comparison) path: their IDs are scrambled, and only group figures over at least 3 qualifying meters are published.
 
 ## Radio numbers at a glance
 

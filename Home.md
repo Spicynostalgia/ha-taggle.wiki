@@ -7,12 +7,12 @@
 
 **New here?** The project website, **[ha-taggle.dancloud.au](https://ha-taggle.dancloud.au)**, shows what it does in two minutes. This wiki has the step-by-step guides.
 
-ha-taggle is an open-source, receive-only Taggle water-meter radio decoder for Home Assistant in Australia. It decodes supported 922 MHz DSSS/BPSK transmissions with an RTL-SDR USB receiver and publishes hourly pulse usage over MQTT; manual dial readings calibrate litres. Only one transmitter in Gladstone, Queensland, has been field-verified, using an RTL-SDR Blog V4; other regions and models are unverified. As far as our [dated research](https://github.com/Spicynostalgia/ha-taggle/wiki/Research-and-Prior-Art) found, it is the first public over-the-air Taggle decoder.
+ha-taggle is an open-source, receive-only Taggle water-meter radio decoder for Home Assistant in Australia. It uses an RTL-SDR USB receiver to decode supported 922 MHz DSSS/BPSK transmissions. It publishes hourly usage in pulses over MQTT. Manual dial readings establish litres per pulse. One transmitter in Gladstone, Queensland, has been field-verified with an RTL-SDR Blog V4. Other regions and models are unverified. As far as our [dated research](https://github.com/Spicynostalgia/ha-taggle/wiki/Research-and-Prior-Art) found, it is the first public over-the-air Taggle decoder.
 
 > [!IMPORTANT]
 > **The transmitter does not send the reading on your meter’s dial.** It sends a pulse counter with an **unknown starting offset and unknown litres per pulse**. [Guided calibration](Calibration) is available in **0.3.0**: two dial readings separated by enough normal water use can establish both. Follow **Calibration status** if another reading is needed. Until calibrated, usage stays in pulses. Check the estimated reading against the physical dial; this is experimental, not billing-grade measurement.
 
-**[Start here: check your meter](Is-My-Area-Covered)** before buying hardware. Only one transmitter has been verified: Gladstone, QLD, with an RTL-SDR Blog V4. Other transmitters and areas are unverified.
+**[Start here: check your meter](Is-My-Area-Covered)** before buying hardware. The confirmed setup is in Gladstone, QLD, with an RTL-SDR Blog V4.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="The ha-taggle card: today’s litres against your usual day, last hour, peak hour, meter reading, hourly and 7-day charts, leak and street rows" width="552">
 
@@ -26,7 +26,7 @@ ha-taggle is an open-source, receive-only Taggle water-meter radio decoder for H
 - You want water-use updates in Home Assistant. If you have not installed it yet, finish its [installation guide](https://www.home-assistant.io/installation/) and onboarding, then return here.
 - Your water comes through a meter fitted with a **Taggle** radio transmitter. Several Australian councils use them.
 - You'd like hourly water use on your own dashboard, not just in the council's portal.
-- You've **never used a radio receiver before**. That's fine. This wiki assumes you haven't.
+- You know Home Assistant and have used an RTL-SDR. The guides cover the Taggle-specific setup.
 
 ## What you get
 
@@ -41,7 +41,7 @@ ha-taggle is an open-source, receive-only Taggle water-meter radio decoder for H
 
 [Check your meter](Is-My-Area-Covered) → [Gather equipment](Hardware-and-Antennas) → [Choose an installation route](Getting-Started#which-install-method-should-i-use) → [Receive a reading and check ownership](First-Scan-and-Tap-Test) → [Calibrate](Calibration).
 
-Allow time to set up the receiver, wait up to an hour for a reading, then calibrate over normal water use. Home Assistant or MQTT may take extra time if they are new to you.
+Allow time to set up the receiver, wait up to an hour for a reading, then calibrate over normal water use. Allow extra time if you also need to set up Home Assistant or MQTT.
 
 ## I want to…
 
@@ -50,7 +50,7 @@ Allow time to set up the receiver, wait up to an hour for a reading, then calibr
 | See the whole journey before I start | [Getting started](Getting-Started) |
 | Check if my council uses Taggle | [Is my area covered?](Is-My-Area-Covered) |
 | See the actual tested equipment and results | [Tested hardware](Tested-Hardware) |
-| Find my meter and its ID safely | [Finding your meter](Finding-Your-Meter) |
+| Find my meter and its transmitter ID safely | [Finding your meter](Finding-Your-Meter) |
 | Know what to buy | [Hardware and antennas](Hardware-and-Antennas) |
 | Install it on Home Assistant OS | [Installing the add-on](Installing-the-Add-on) |
 | Install it with Docker | [Installing with Docker](Installing-with-Docker) |
@@ -87,7 +87,7 @@ See [Research and prior art](Research-and-Prior-Art) for the dated search, sourc
 
 ## How it works / protocol summary
 
-The supported receive path samples I/Q at 2.4 MS/s with a default SDR centre of 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18/21-byte frames supply three 16-bit counters, giving two hourly pulse differences. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the clear ID and RF diagnostics; ha-taggle does not decrypt usage.
+The receiver samples I/Q at 2.4 MS/s. The default SDR centre is 922.2 MHz, targeting a carrier near 921.995 MHz. It despreads a 4095-chip PN sequence, demodulates BPSK, decodes rate-1/2 convolutional coding and validates two CRC-8 checks. Clear 18-byte and 21-byte frames supply three 16-bit counters. Their differences give usage in pulses for two hours. The starting offset and litres per pulse require calibration. Encrypted 24-byte frames supply only the unencrypted transmitter ID and radio diagnostics. ha-taggle does not decrypt usage.
 
 Only the 18-byte clear format has field confirmation, on one Gladstone transmitter. The 21-byte clear and 24-byte encrypted paths have generated tests only. See [Protocol](Protocol) for the supported layout and limits.
 

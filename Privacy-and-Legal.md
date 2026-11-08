@@ -24,7 +24,7 @@ The licence is about **transmitting**, which is the utility's side. ha-taggle do
 
 Your antenna will pick up other homes' meters. Be a good neighbour:
 
-- [ ] **Configure only your own meter ID.**
+- [ ] **Configure only your own transmitter ID.**
 - [ ] Leave **`log_all_meters` off** (the default).
 - [ ] Don't record, publish or share other people's IDs or usage.
 - [ ] Scan output shows other IDs. Treat it as private and don't post it.
@@ -34,8 +34,8 @@ Your antenna will pick up other homes' meters. Be a good neighbour:
 
 - Hourly water use can reveal when you're home, asleep or away. Treat it as personal data.
 - `state.json`, `neighbourhood.salt`, your config and any logs are private. **Don't post them.**
-- MQTT carries your meter ID and usage. Use a broker on your own network, with a password.
-- When sharing photos or logs, **blur your ID and barcodes** ([how](Reporting-Compatibility#how-to-blur-a-photo)).
+- MQTT carries your transmitter ID and usage. Use a broker on your own network, with a password.
+- When sharing photos or logs, **cover your transmitter ID and barcodes** ([how](Reporting-Compatibility#how-to-blur-a-photo)).
 
 ## Leave the equipment alone
 
@@ -51,9 +51,9 @@ The ha-taggle application and card are MIT licensed; see [LICENSE](https://githu
 
 ## Technical detail: configuration, logs and persistence
 
-`meter_ids` is required unless scanning or explicitly enabling `log_all_meters`. Anonymous neighbourhood comparison is **on by default**. Other meters are immediately tracked by HMAC-SHA256 of their decimal ID with a random 32-byte per-install salt, truncated to 16 hex characters; neighbour state uses only these opaque keys. The salt is never published and differs between installs. Entries unheard for more than seven days are pruned at startup and during operation. Opaque keys are not public identifiers; keep state and salt private. See [Neighbourhood comparison](Neighbourhood-Comparison) for the full rules.
+`meter_ids` is required unless scanning or explicitly enabling `log_all_meters`. Anonymous neighbourhood comparison is **on by default**. Other meters are tracked immediately using HMAC-SHA256 of their decimal transmitter ID and a random 32-byte per-install salt. The result is truncated to 16 hex characters. Neighbour state uses only these opaque keys. The salt is never published and differs between installs. Entries unheard for more than seven days are pruned at startup and during operation. Opaque keys are not public identifiers; keep state and salt private. See [Neighbourhood comparison](Neighbourhood-Comparison) for the full rules.
 
-**`jsonl_logging` defaults to false.** When enabled, daily JSONL files under `data_dir` contain decoded summaries, never raw radio frames or encrypted bodies. There is **no automatic log rotation**; manage retention yourself. New data directories use **0700**; JSONL files, state and salt use **0600**. `state.json` includes your configured meter IDs and usage: keep it private and backed up. Configuration and local data are git-ignored. MQTT includes configured IDs and usage plus anonymous aggregates, so use a trusted broker and network.
+**`jsonl_logging` defaults to false.** When enabled, daily JSONL files under `data_dir` contain decoded summaries, never raw radio frames or encrypted bodies. There is **no automatic log rotation**; manage retention yourself. New data directories use **0700**; JSONL files, state and salt use **0600**. `state.json` includes your configured transmitter IDs and usage: keep it private and backed up. Configuration and local data are git-ignored. MQTT includes configured IDs and usage plus anonymous aggregates, so use a trusted broker and network.
 
 The explicit exceptions still apply: **scan output prints heard IDs**, and **`log_all_meters: true` plus `jsonl_logging: true`** permits other heard IDs in JSONL. Leave both off for ordinary use. Turning `neighbourhood` off and restarting deletes neighbour state and salt; MQTT reconnect removes neighbourhood discovery and retained aggregate state, preserving your own meter state. See [Configuration reference](Configuration-Reference) for defaults, ranges and both calibration formats.
 

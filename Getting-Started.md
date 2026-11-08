@@ -2,7 +2,7 @@
 
 Prefer a quick overview first? See **[ha-taggle.dancloud.au](https://ha-taggle.dancloud.au)**.
 
-This page maps the setup for release **0.3.1**. Allow time to install the receiver, wait up to an hour for a reading, then calibrate over normal water use. You may need extra time if Home Assistant or MQTT is new to you.
+Follow this setup guide for release **0.3.1**. Allow time to install the receiver, wait up to an hour for a reading, then calibrate over normal water use. Allow extra time if you also need to set up Home Assistant or MQTT.
 
 > [!IMPORTANT]
 > **The transmitter does not send the reading on your meter’s dial.** It sends a pulse counter with an **unknown starting offset and unknown litres per pulse**. [Guided calibration](Calibration) is available in **0.3.0**: two dial readings separated by enough normal water use can establish both. Follow **Calibration status** if another reading is needed. Until calibrated, usage stays in pulses. Check the estimated reading against the physical dial; this is experimental, not billing-grade measurement.
@@ -11,14 +11,14 @@ This page maps the setup for release **0.3.1**. Allow time to install the receiv
 
 *Illustration of the receive-only setup. The MQTT broker can run on the same computer as Home Assistant.*
 
-Open Home Assistant at `http://homeassistant.local:8123`. Some new installs serve on **port 80**; omit `:8123` for those. Allow time for setup, a full hourly transmission opportunity, and the **one-hour calibration routine**. Home Assistant and MQTT may take extra time if they are new to you.
+Open Home Assistant at `http://homeassistant.local:8123`. Some new installs serve on **port 80**; omit `:8123` for those. Allow time for setup, a full hourly transmission opportunity, and the **one-hour calibration routine**. Allow extra time for Home Assistant and MQTT setup if needed.
 
-These guides use receiver and card **0.3.1**. The [hardware test record](Tested-Hardware) used receiver **0.2.1**; it does not establish field verification of every 0.3.0 feature. Find your installed receiver version on the add-on's **Info** tab or the MQTT device's information panel; Docker also shows the image tag with `docker compose images taggle`. Update receiver and card together using the [backup and update steps](Configuration-Reference#back-up-and-update).
+These guides use receiver and card **0.3.1**. The [hardware test record](Tested-Hardware) used receiver **0.2.1**, so it does not verify every 0.3.0 feature in the field. Find your receiver version on the add-on's **Info** tab or the MQTT device's information panel. Docker also shows the image tag with `docker compose images taggle`. Update receiver and card together using the [backup and update steps](Configuration-Reference#back-up-and-update).
 
 ## The big picture in plain words
 
 1. Your water meter counts water with a dial.
-2. A Taggle **transmitter** in the meter box senses that dial movement as [pulses](Glossary#pulse). About once an hour, it broadcasts a short radio message with its **ID** and recent pulse counts.
+2. A Taggle **transmitter** in the meter box senses that dial movement as [pulses](Glossary#pulse). About once an hour, it broadcasts a short radio message with its **transmitter ID** and recent pulse counts.
 3. Your **[RTL-SDR](Glossary#rtl-sdr)** (a USB radio) and an antenna pick up that message.
 4. **ha-taggle** decodes it, checks it for errors and works out how many pulses happened in each hour.
 5. It sends the numbers to an **[MQTT broker](Glossary#mqtt-broker)**. Home Assistant reads them from there.
@@ -49,7 +49,7 @@ Home Assistant's supported installation methods are OS and Container. Core and S
 > - [ ] A USB extension cable
 > - [ ] Gloves and a torch for the meter box
 > - [ ] A phone camera
-> - [ ] About 65 minutes of patience for the first scan
+> - [ ] About 65 minutes for the first scan
 
 ## The roadmap
 
@@ -58,7 +58,7 @@ Home Assistant's supported installation methods are OS and Container. Core and S
 | 1 | Check your property has Taggle; council coverage alone is not enough | [Check your meter](Is-My-Area-Covered) |
 | 2 | Photograph the transmitter label and dial safely | [Finding your meter](Finding-Your-Meter) |
 | 3 | Gather the USB receiver, antenna and cable | [Hardware and antennas](Hardware-and-Antennas) |
-| 4 | Choose a route below and install the receiver | [Add-on](Installing-the-Add-on) · [Docker](Installing-with-Docker) |
+| 4 | Choose an installation route and install the receiver | [Add-on](Installing-the-Add-on) · [Docker](Installing-with-Docker) |
 | 5 | Receive a reading, scan if needed, and check ownership using a household tap | [First scan and water-use check](First-Scan-and-Tap-Test) |
 | 6 | Optionally add the custom card; standard sensor cards also work | [Dashboard card](Dashboard-Card) |
 | 7 | Enter dial readings just after consecutive transmissions to calibrate litres and the starting offset | [Guided calibration](Calibration) |

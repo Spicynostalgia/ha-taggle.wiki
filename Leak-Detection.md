@@ -9,7 +9,7 @@ schedules.
 
 Detection is enabled by default for **configured meters only**, never neighbours.
 It needs supported clear-format usage intervals; encrypted meters cannot provide
-this hint. No litres-per-count calibration is required.
+this hint. No calibration of litres per pulse is required.
 
 ## Options
 
@@ -37,7 +37,7 @@ run can trigger it again. Elapsed hours are measured in UTC, including across DS
 
 **Night flow:** every observed interval ending inside the local night window must
 have at least `leak_night_min_pulses`, with at least three observed intervals.
-The rule decides only when the window is complete, so the hint arrives at the
+The rule runs when the window is complete, so the hint arrives at the
 end of the window. With at least three observations, all must meet the threshold
 to activate this reason; any below the threshold clears it. Daytime zeroes and
 nights with fewer than three observations leave the previous state unchanged.
@@ -75,7 +75,7 @@ checkpoint fields stay private in the store.
 ## Dashboard card
 
 Device-based cards discover the binary sensor through the entity registry,
-including renamed entities. For an explicit entity mapping, append:
+including renamed entities. For an explicit entity mapping, add:
 
 ```yaml
 entities:

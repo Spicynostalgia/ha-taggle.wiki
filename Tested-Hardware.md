@@ -29,7 +29,7 @@ This checked the Docker installation and Home Assistant discovery using live rad
 - The public image pulled **without login**.
 - Debian's DVB TV driver had claimed the dongle at boot. The image detached it automatically; **no blacklist was needed in this test**. The log showed `RTL-SDR Blog V4 Detected`.
 - Scan mode decoded real frames **within a minute**. In normal mode, Home Assistant entities appeared with the [documented IDs](Entities-Reference).
-- The configured meter arrived on its hourly schedule: approximately **30 dB SNR**, **−41 dBFS**, and an **18-byte clear frame**.
+- The configured transmitter sent a message on its hourly schedule: approximately **30 dB SNR**, **−41 dBFS**, and an **18-byte clear frame**.
 - In the hour overlapping a separate long-running receiver, the counts matched exactly: **4 pulses = 4 pulses**. That is a one-hour check, not a billing-accuracy claim.
 - **Four other meters** were heard within about **20 minutes**. Today's neighbourhood aggregates were **unknown**, as [expected](Neighbourhood-Comparison#who-qualifies-for-today): they require **three qualifying neighbours**, not merely three heard IDs.
 
@@ -45,7 +45,7 @@ The [Docker guide](Installing-with-Docker) follows this tested sequence. The [ad
 
 ## Screenshot gallery
 
-Select an image for full size. Real screenshots use fictionalised transmitter ID **123456**. The field setup was Debian 13, Docker 26 + Compose v2, HA 2026.10.4 Container, Mosquitto 2 and receiver 0.2.1 with a Blog V4 via USB passthrough. Current scan output includes UTC timestamps. Harness images use synthetic data and do not claim a new 0.3.0 field test.
+Select an image for full size. Real screenshots use fictionalised transmitter ID **123456**. The field setup was Debian 13, Docker 26 + Compose v2, HA 2026.10.4 Container, Mosquitto 2 and receiver 0.2.1 with a Blog V4 via USB passthrough. Current scan output includes UTC timestamps. Images from the test harness use synthetic data. They do not represent a new 0.3.0 field test.
 
 | Screenshot | What it shows |
 | --- | --- |
@@ -62,4 +62,4 @@ Select an image for full size. Real screenshots use fictionalised transmitter ID
 
 ## Help expand the working reports
 
-Please [open an issue](https://github.com/Spicynostalgia/ha-taggle/issues) for other models or councils. Include your council, whether reception and usage worked, a label photo **with the ID and identifying barcode blurred**, frame length and SNR if known; unknown is fine. A PR updating the working reports is welcome. Do not post your real meter ID, private logs or configuration. See [Reporting compatibility](Reporting-Compatibility) and [Is my area covered?](Is-My-Area-Covered).
+Please [open an issue](https://github.com/Spicynostalgia/ha-taggle/issues) for other models or councils. Include your council, whether reception and usage worked, a label photo **with the ID and identifying barcode blurred**, frame length and SNR if known; unknown is fine. A PR updating the working reports is welcome. Do not post your real transmitter ID, private logs or configuration. See [Reporting compatibility](Reporting-Compatibility) and [Is my area covered?](Is-My-Area-Covered).

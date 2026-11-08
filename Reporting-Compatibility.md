@@ -8,7 +8,7 @@ Use the [compatibility issue form](https://github.com/Spicynostalgia/ha-taggle/i
 
 ## What to include
 
-**Working or stuck? Report your result.** The useful minimum is your ha-taggle version, installation method, council or utility, USB receiver model and what you saw: usage received, ID heard without usage, or nothing heard. Frame length and signal details are optional; **unknown is fine**. Follow the [sharing checklist](Reporting-Compatibility#what-not-to-include) before posting.
+Report your result whether it worked or not. Include your ha-taggle version, installation method, council or utility, USB receiver model and what you saw: usage received, transmitter ID heard without usage, or nothing heard. Frame length and signal details are optional; **unknown is fine**. Follow the [sharing checklist](Reporting-Compatibility#what-not-to-include) before posting.
 
 Copy this template into your issue and fill in what you know:
 
@@ -29,7 +29,7 @@ Copy this template into your issue and fill in what you know:
 ```
 
 > [!TIP]
-> **Frame length: unknown is fine.** Report it only if explicitly shown in a privately inspected decoded summary. Release 0.3.0’s normal log and scan do not print byte length. `counts` for a configured ID establish a supported clear format, but do not distinguish 18 from 21 bytes. Missing counts for an unconfigured scan ID establish neither format nor encryption. Do not enable broad logging or upload private JSONL or scan output to fill this field. See [supported formats](Hardware-and-Antennas#technical-detail-transmitter-support).
+> **Frame length: unknown is fine.** Report it only if explicitly shown in a privately inspected decoded summary. Release 0.3.0’s normal log and scan do not print byte length. `counts` for a configured transmitter ID confirm a supported clear format. They do not distinguish 18-byte from 21-byte frames. Missing counts for an unconfigured scan ID establish neither format nor encryption. Do not enable broad logging or upload private JSONL or scan output to fill this field. See [supported formats](Hardware-and-Antennas#technical-detail-transmitter-support).
 
 ## What NOT to include
 
@@ -42,7 +42,7 @@ Copy this template into your issue and fill in what you know:
 > - ❌ Radio recordings (`.cu8` files)
 > - ❌ Scan output listing other people's IDs
 
-When quoting a log line, replace the ID with `123456`.
+When quoting a log line, replace the transmitter ID with `123456`.
 
 ## How to blur a photo
 

@@ -1,6 +1,6 @@
 # Configuration reference
 
-Start with [Installing the add-on](Installing-the-Add-on) or [Installing with Docker](Installing-with-Docker). This page explains every receiver option when you need to change something. Set only your own transmitter ID; `123456` below is fictional.
+Start with [Installing the add-on](Installing-the-Add-on) or [Installing with Docker](Installing-with-Docker). Use this page to look up receiver options. Set only your own transmitter ID; `123456` below is fictional.
 
 The add-on uses **YAML options** on its Configuration tab, not Home Assistant's `configuration.yaml`. Docker and the [Python CLI](Python-CLI) use **JSON**. These options describe release **0.3.0**. [Guided dial entry](Calibration) is the recommended calibration route.
 
@@ -19,7 +19,7 @@ The add-on uses **YAML options** on its Configuration tab, not Home Assistant's 
 
 ## Back up and update
 
-Guided readings and their solution live in **private receiver state**, not just configuration. Before updating, include the **Taggle add-on's data** in an HA OS backup, or stop Docker with `docker compose stop taggle` and back up its **`data` directory and `config.json`** before starting it again. Keep backups private and keep the same persistent data mount. Restarts preserve it; deleting it loses the baseline and does not repair reception.
+Guided readings and their solution live in **private receiver state**, not just configuration. Before updating, include the **Taggle add-on's data** in an HA OS backup. For Docker, stop the receiver with `docker compose stop taggle`, back up its **`data` directory and `config.json`**, then start it again. Keep backups private and keep the same persistent data mount. Restarts preserve this state. Deleting it loses the baseline and does not repair reception.
 
 For HA OS, update **Taggle water meter** from its **Info** page. For Docker, keep your config/data and update the Compose image tag deliberately; the supplied file uses **0.3.1**. Run `docker compose pull` followed by `docker compose up -d taggle` to recreate with the chosen image.
 
@@ -33,9 +33,9 @@ Defaults below come from `addon/config.yaml` and `config.example.json`. Docker's
 | --- | --- | --- | --- |
 | `meter_ids` | `[]` | `[123456]` in example; `[]` if omitted | List of your decimal transmitter IDs, integers **0–1048575**. Duplicate IDs are removed. Required in normal operation unless `log_all_meters` is explicitly enabled; may be empty for a scan. |
 | `log_all_meters` | `false` | `false` | Boolean. Explicitly allows other heard IDs, including in JSONL when logging is enabled. Leave off for normal use. |
-| `neighbourhood` | `true` | `true` | Boolean. Collect anonymous nearby-meter aggregates. Setting false and restarting deletes neighbour state and salt; MQTT reconnect clears retained aggregate discovery/state. Your meter state is kept. |
-| `neighbourhood_min_meters` | `3` | `3` | Integer privacy floor for **each** aggregate cohort. Add-on range **3 or greater**, no upper bound specified. Standalone values below 3 are clamped to 3. |
-| `neighbourhood_litres_per_count` | Unset (optional) | `null` | Assumed neighbour scale, not individual calibration. Add-on range **0.000001–1000000**; standalone accepts any finite positive number or `null`. Unset uses the **first** configured meter's calibration, or raw pulses if it is uncalibrated. |
+| `neighbourhood` | `true` | `true` | Boolean. Collect anonymous group statistics from nearby meters. Setting false and restarting deletes neighbour state and salt; MQTT reconnect clears retained aggregate discovery/state. Your meter state is kept. |
+| `neighbourhood_min_meters` | `3` | `3` | Integer minimum number of qualifying meters for **each** group statistic. Add-on range **3 or greater**, no upper bound specified. Standalone values below 3 are clamped to 3. |
+| `neighbourhood_litres_per_count` | Unset (optional) | `null` | Assumed litres per pulse for neighbours; this does not calibrate individual meters. Add-on range **0.000001–1000000**; standalone accepts any finite positive number or `null`. Unset uses the **first** configured meter's calibration, or raw pulses if it is uncalibrated. |
 | `frequency` | `922200000` | `922200000` | SDR centre frequency in Hz; integer **921700000–922490000**. This keeps the supported carrier inside the sampled band; it does not select every Taggle channel. Leave the default initially. |
 | `gain` | `40` | `40` | SDR gain in dB, number **0–50**. Try 49 for weak reception; reduce if overloaded. |
 | `device` | `"0"` | `"0"` | RTL-SDR index or USB serial, as a string. Must be nonempty and must not start with `-`. Only one program may hold the USB receiver. |
@@ -84,7 +84,7 @@ litres_per_count:
 
 To remove a manual pin, clear `meter_reading_offset` and `litres_per_count`, Save and restart the receiver. Existing readings are solved again; a full reset is not required just to remove a pin. An offset pin uses the same format with the option name `meter_reading_offset` and an offset in litres instead of a factor. A factor alone enables usage litres; guided readings or an offset pin are needed for the absolute Meter reading.
 
-**2.5 is fictional, not a recommended value.** Follow [Calibration](Calibration). Litre entities appear only once calibrated. Each newly recovered interval is added to `total_litres` at the litres per pulse active when first processed; previously stored intervals are not revalued or backfilled. A new frame can recover a recent earlier interval. Hourly and daily displays use the current factor.
+**2.5 is fictional, not a recommended value.** Follow [Calibration](Calibration). Litre entities appear only once calibrated. Each newly recovered interval is added to `total_litres` at the litres per pulse active when first processed; previously stored intervals are not recalculated or backfilled. A new frame can recover a recent earlier interval. Hourly and daily displays use the current factor.
 
 ## Add-on-only option and managed settings
 

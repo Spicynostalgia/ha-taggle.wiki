@@ -2,7 +2,7 @@
 
 Use this route for **Home Assistant Container**, or a receiver on a separate Linux computer. Docker runs the receiver in its own software container. Home Assistant OS users should follow the [add-on guide](Installing-the-Add-on). Existing Core users can also use this route; Core is a legacy HA installation method.
 
-These instructions target **receiver 0.3.1**. The historical hardware test used **0.2.1**; it does not establish field verification of every 0.3.0 feature. The [2 November 2026 hardware test](Tested-Hardware) used Debian 13, Docker 26 + Compose v2, an RTL-SDR Blog V4 passed through to a VM, Home Assistant 2026.10.4 Container and Mosquitto 2. Only the same single Gladstone transmitter was tested. Ubuntu commands and the authenticated broker recipe below are not additional radio field tests.
+These instructions target **receiver 0.3.1**. The historical hardware test used **0.2.1**, so it does not verify every 0.3.0 feature in the field. The [2 November 2026 hardware test](Tested-Hardware) used Debian 13, Docker 26 + Compose v2, an RTL-SDR Blog V4 passed through to a VM, Home Assistant 2026.10.4 Container and Mosquitto 2. Only the same single Gladstone transmitter was tested. Ubuntu commands and the authenticated broker recipe below are not additional radio field tests.
 
 You'll need a Linux **amd64 or arm64/aarch64** computer, the USB receiver and antenna, a running Home Assistant installation with an administrator account, and a reachable MQTT broker. A VM needs USB passthrough. Stop any other SDR software using this receiver.
 
@@ -66,7 +66,7 @@ nano config.json
 
 Edit the copied file, keeping the outer braces and other settings:
 
-- Replace the number in `"meter_ids": [123456]` with **your transmitter ID**. Fictional `123456` must not stay configured. If the label is unreadable, use `"meter_ids": []` for the scan in Step 3; normal mode needs your confirmed ID.
+- Replace the number in `"meter_ids": [123456]` with **your transmitter ID**. Fictional `123456` must not stay configured. If the label is unreadable, use `"meter_ids": []` for the scan in Step 3. Normal mode needs your confirmed transmitter ID.
 - Set `"timezone": "Australia/Brisbane"` to **Home Assistant's named timezone**, for example `Australia/Sydney`, `Australia/Adelaide` or `Australia/Perth`. Brisbane is not an Australia-wide default; daylight saving differs. This setting controls “today”. Compose's `TZ: UTC` does not override it.
 - Change **`host` inside the existing `"mqtt": { ... }` block** to the broker computer's LAN IP, then set its `port`, `username` and `password`. Do not add a literal `mqtt.host` key. Follow the address and broker instructions below if needed.
 - Keep `"data_dir": "/data"`; Compose maps it to `./data` on the host.
@@ -96,7 +96,7 @@ Even if the broker runs on this same computer, **do not use `localhost` inside t
 
 ### No broker yet? Authenticated Mosquitto setup
 
-Skip this if you already have a broker. This creates a separate broker; it does not replace your Home Assistant Container configuration. Keep it on your trusted LAN and do not forward port 1883 to the internet.
+Skip this if you already have a broker. This creates a separate broker and keeps your existing Home Assistant Container configuration. Keep the broker on your trusted LAN and do not forward port 1883 to the internet.
 
 Run from the cloned `ha-taggle` directory. This is a separate broker Compose file; it does not replace the receiver's `docker-compose.yml` or your HA configuration.
 
@@ -157,7 +157,7 @@ A running broker alone is not enough. In HA, open **Settings → Devices & servi
 
 ## Step 3: Pull the image and scan
 
-Scanning is useful if you need to find your ID. **Stop normal reception first**, even if you are returning here from a working installation:
+Scan if you need to find your transmitter ID. **Stop normal reception first**, even if you are returning here from a working installation:
 
 ```sh
 docker compose pull taggle
@@ -167,9 +167,9 @@ docker compose stop taggle
 docker compose run --rm taggle --config /config/options.json --scan 65
 ```
 
-Look for receiver detection and `Reading samples in async mode...` before waiting. Scanning prints decoded IDs and signal details, with no MQTT or saved state/log files. **Ctrl+C stops the foreground scan** early. Once startup is healthy, allow **65 minutes** to cover a typical hourly transmission opportunity; reception is not guaranteed. Since 0.3.0, scans include sample-derived UTC timestamps and one-decimal signal measurements, but no normal-mode heartbeat. Counts appear only for configured IDs with clear frames.
+Look for receiver detection and `Reading samples in async mode...` before waiting. Scanning prints decoded IDs and signal details, with no MQTT or saved state/log files. **Ctrl+C stops the foreground scan** early. Once startup is healthy, allow **65 minutes** to cover a typical hourly transmission opportunity; reception is not guaranteed. Since 0.3.0, scans include UTC timestamps derived from the radio samples and signal measurements to one decimal place. Scans have no normal-mode heartbeat. Counts appear only for configured IDs with clear frames.
 
-If you started with empty `meter_ids`, identify a candidate from your label or the [water-use check](First-Scan-and-Tap-Test), then edit `config.json`. Keep only your own confirmed ID in normal use. A scan must end before normal reception can use the same USB receiver.
+If you started with empty `meter_ids`, identify a candidate from your label or the [water-use check](First-Scan-and-Tap-Test), then edit `config.json`. Keep only your own confirmed transmitter ID in normal use. A scan must end before normal reception can use the same USB receiver.
 
 ## Step 4: Start normal operation and check discovery
 
@@ -198,7 +198,7 @@ Next: [check ownership using a household tap](First-Scan-and-Tap-Test), then opt
 
 The supplied [docker-compose.yml](https://github.com/Spicynostalgia/ha-taggle/blob/main/docker-compose.yml) uses `ghcr.io/spicynostalgia/ha-taggle:0.3.1` for amd64/aarch64. The steps above pin **`:0.3.1`** so the receiver matches this guide. A commented `build` block enables local builds. It maps `/dev/bus/usb:/dev/bus/usb` on Linux, mounts `config.json` read-only at `/config/options.json`, mounts `./data` for persistent state, and restarts with `unless-stopped`. `device` can be an RTL index or its USB serial. The image includes the RTL-SDR Blog driver; no host driver installation or transmit software is needed.
 
-The receiver retries a working SDR disconnect after two seconds and reanchors incoming samples to wall time. If no samples arrive, retry delay grows to 60 seconds with a clear reminder every ten minutes; see [no-SDR backoff](Troubleshooting#no-sdr-retry-backoff-in-030). Memory queues are bounded. Input backpressure can still lose samples; raw unsigned IQ cannot measure that loss.
+If a working SDR disconnects, the receiver retries after two seconds. It aligns incoming samples with wall time again. If no samples arrive, retry delay grows to 60 seconds with a clear reminder every ten minutes; see [no-SDR backoff](Troubleshooting#no-sdr-retry-backoff-in-030). Memory queues have size limits. Samples can still be lost if processing falls behind; raw unsigned IQ cannot measure that loss.
 
 **Back up `config.json` and `./data`**, especially `state.json` and `neighbourhood.salt`; keep them private. Manual factor/offset pins live in config; cumulative totals, entered dial readings, selected unit and the automatic solution live in state. Restarts preserve them. Deleting state loses the baseline and does not repair reception. Keep the same persistent mount when recreating the container.
 

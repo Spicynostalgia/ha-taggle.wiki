@@ -1,6 +1,6 @@
 # Dashboard card
 
-The optional Taggle card shows today's use against your usual day, the last hour, the peak hour, your meter reading, an hourly chart for today, the previous 7 days, leak and street comparisons, and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.1** with **receiver 0.3.1**.
+The optional Taggle card compares today's use with your usual day. It also shows the last hour, peak hour, meter reading, today's hourly chart, the previous 7 days, leak and neighbourhood comparisons, and signal details. Standard Home Assistant sensor cards already work; installing this custom card is a separate step from the receiver add-on. This guide describes **card 0.3.1** with **receiver 0.3.1**.
 
 <img src="https://raw.githubusercontent.com/Spicynostalgia/ha-taggle/main/docs/images/card-light.png" alt="Taggle card in a light theme with fictional calibrated usage and an expanded 48-hour history" width="552">
 
@@ -20,7 +20,7 @@ The optional Taggle card shows today's use against your usual day, the last hour
 | Last hour · Peak · Meter | The newest hourly use, today's biggest hour, and the calibrated **meter reading** as it should appear on your dial (before calibration: the pulse count) |
 | Today by hour | One bar per hour of the local day; the peak is highlighted and **hatched bars mean not heard** (missing is never shown as zero). Tap or focus a bar for its value and time |
 | Previous 7 days | Daily totals with yesterday called out |
-| Leak and street rows | The [possible-leak hint](Leak-Detection) and the anonymous [neighbourhood comparison](Neighbourhood-Comparison) once 3 homes qualify |
+| Leak and street rows | The [possible-leak hint](Leak-Detection) and the anonymous [neighbourhood comparison](Neighbourhood-Comparison) once 3 meters qualify |
 
 It follows your Home Assistant theme (light or dark) and turns off its animations when your device asks for reduced motion. The same design is shown on the [project website](https://ha-taggle.dancloud.au).
 
@@ -113,9 +113,9 @@ entities:
 
 Choose the unit **m³, kL or L**, enter the complete **Meter reading** and optionally **Photo taken at**, then save promptly. Leave photo time blank for a fresh reading. The form combines both fields into the single Dial reading command (`1597.765` or `1597.765 18:00`), preserving typed decimals. Clock times use the receiver’s timezone; one ahead of now means yesterday. There is no pending photo time to affect the next reading.
 
-The panel lists the **last ten readings**, including time, value/unit, exactness and used/excluded/pending status. **Reading sent** confirms dispatch; check receiver status for acceptance. Outside the read-now window entries remain accepted but are less precise and may need a third reading. Once calibrated the panel collapses to **Add a check reading**; warnings reopen it. It preserves unsent entries and keyboard focus during HA updates. Missing or unavailable controls disable saving with an explanation.
+The panel lists the **last ten readings**, including time, value/unit, exactness and used/excluded/pending status. **Reading sent** confirms that the command was sent. Check receiver status to see whether it was accepted. Outside the read-now window entries remain accepted but are less precise and may need a third reading. Once calibrated the panel collapses to **Add a check reading**; warnings reopen it. It preserves unsent entries and keyboard focus during HA updates. Missing or unavailable controls disable saving with an explanation.
 
-Device mode discovers the controls, including renamed entities. Existing pulse maps also acquire calibration and litre entities automatically when registry lookup identifies the same device. If registry lookup is unavailable, append these keys to your existing `entities:` map using actual entity IDs:
+Device mode discovers the controls, including renamed entities. Existing pulse entity mappings also gain calibration and litre entities automatically when the registry identifies the same device. If the registry is unavailable, add these keys to your existing `entities:` mapping using actual entity IDs:
 
 ```yaml
 entities:
@@ -130,11 +130,11 @@ See [Calibration](Calibration) for dial help, phone reminders, corrections and r
 
 ### Possible leak badge
 
-When `binary_sensor.taggle_123456_possible_leak` is ON, the card shows **Possible leak** with its reason. Device cards find it through the registry, including renames; for explicit maps append `possible_leak: binary_sensor.taggle_123456_possible_leak`, or add the binary sensor to an entity list. OFF, unknown, unavailable and missing sensors show no badge. This is an hourly hint, not a confirmed leak or instant alarm. [Leak detection](Leak-Detection) explains rules and recovery.
+When `binary_sensor.taggle_123456_possible_leak` is ON, the card shows **Possible leak** with its reason. Device cards find it through the registry, including renames; for explicit mappings add `possible_leak: binary_sensor.taggle_123456_possible_leak`, or add the binary sensor to an entity list. OFF, unknown, unavailable and missing sensors show no badge. This is an hourly hint, not a confirmed leak or instant alarm. [Leak detection](Leak-Detection) explains rules and recovery.
 
 ### After calibration (litres)
 
-After [guided calibration](Calibration), the receiver publishes litre entities automatically and supplies an estimated **Meter reading** once the absolute counter and offset are resolved. Default pulse maps acquire these entities automatically in 0.3.0, including renamed entities when registry lookup identifies the device. If custom IDs cannot be resolved, explicitly map the litre and calibration entities as below. **Device mode** resolves them from the registry.
+After [guided calibration](Calibration), the receiver publishes litre entities automatically and supplies an estimated **Meter reading** once the absolute counter and offset are resolved. In 0.3.0, default pulse entity mappings gain these entities automatically. This includes renamed entities when the registry identifies the device. If custom IDs cannot be resolved, explicitly map the litre and calibration entities as below. **Device mode** resolves them from the registry.
 
 ```yaml
 type: custom:taggle-card
@@ -156,7 +156,7 @@ entities:
 
 ### Using the device instead of entity names
 
-Use the Home Assistant **device ID**, not the transmitter number. To find it, open the device page under **Settings → Devices & services → Devices**. The long ID is at the end of the page address: `/config/devices/device/<device-id>` on your own HA server. Copy only the final long identifier, not `123456` or the friendly device name. Replace the placeholder in this example before saving.
+Use the Home Assistant **device ID**, not the transmitter ID. To find it, open the device page under **Settings → Devices & services → Devices**. The long ID is at the end of the page address: `/config/devices/device/<device-id>` on your own HA server. Copy only the final long identifier, not `123456` or the friendly device name. Replace the placeholder in this example before saving.
 
 ```yaml
 type: custom:taggle-card

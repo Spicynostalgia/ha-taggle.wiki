@@ -1,6 +1,6 @@
 # Hardware and antennas
 
-You need three things: a USB radio, an antenna and a computer to plug it into. Check [the single tested setup](Tested-Hardware) before buying anything. Other receivers, transmitters and areas remain unverified.
+You need a USB receiver, an antenna and a host computer. Check [the single tested setup](Tested-Hardware) before buying anything. Other receivers, transmitters and areas remain unverified.
 
 > [!TIP]
 > **Shopping list**
@@ -41,7 +41,7 @@ The [quarter-wave monopole](https://en.wikipedia.org/wiki/Monopole_antenna) is o
 
 ### Using the RTL-SDR Blog dipole kit
 
-The V4 and V3 often come with a dipole kit: two telescopic arms on a base. A **dipole** is two quarter-wave arms pointing in opposite directions.
+The V4 and V3 often come with a dipole kit: two telescopic arms on a base. A **dipole** has two quarter-wave arms pointing in opposite directions.
 
 1. [ ] Fit the **small** telescopic arms.
 2. [ ] Set **each arm** to about **8 cm in total**. The RTL-SDR Blog's [dipole guide](https://www.rtl-sdr.com/using-our-new-dipole-antenna-kit/) says to allow about **2 cm of metal inside the base**. So about **6 cm visible** per arm gets you close.
@@ -76,7 +76,7 @@ Only one program can use the USB receiver at a time. Stop any other SDR software
 
 ## Technical detail: transmitter support
 
-An RTL-SDR with USB access, an antenna suitable for 915–928 MHz, and Home Assistant with its MQTT integration and a broker are required. Container builds include the **RTL-SDR Blog driver**, including V4 support. The default centre is **922.2 MHz**, at **2.4 MS/s**; reception targets one known channel near 922 MHz, rather than all Taggle deployments.
+An RTL-SDR with USB access, an antenna suitable for 915–928 MHz, and Home Assistant with its MQTT integration and a broker are required. Container builds include the **RTL-SDR Blog driver**, including V4 support. The default centre is **922.2 MHz**, at **2.4 MS/s**; reception targets one known channel near 922 MHz. It does not cover all Taggle deployments.
 
 | Format / radio | Available information | Validation |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ An RTL-SDR with USB access, an antenna suitable for 915–928 MHz, and Home Assi
 | 24 bytes, encrypted | ID, SNR, signal level and last seen only | Generated tests only; usage cannot be decrypted |
 | NB-IoT / cellular | Not receivable | Unsupported |
 
-Appearance and model-family names do not establish compatibility. The tested transmitter's exact model is unconfirmed. Encrypted messages provide no usage data. See [Finding your meter](Finding-Your-Meter#3-work-out-which-style-you-have), [How it works](How-It-Works) for the signal flow, and [Protocol](Protocol) for the radio layout.
+Appearance and model-family names do not confirm compatibility. The tested transmitter's exact model is unconfirmed. Encrypted messages provide no usage data. See [Finding your meter](Finding-Your-Meter#3-work-out-which-style-you-have), [How it works](How-It-Works) for the signal flow, and [Protocol](Protocol) for the radio layout.
 
 ## Further reading
 

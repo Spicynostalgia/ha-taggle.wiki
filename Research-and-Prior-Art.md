@@ -1,16 +1,16 @@
 # Research and prior art
 
-Research checked **2026-11-03** for ha-taggle **0.3.1**. These notes distinguish what the project receives from product marketing, cloud integrations and searches for earlier work.
+Research checked **2026-11-03** for ha-taggle **0.3.1**. These notes cover the received radio format, product claims, cloud integrations and searches for earlier work.
 
 ## The qualified first-public finding
 
 As far as our dated research found, ha-taggle is the first public over-the-air Taggle decoder. **This is a search finding, not proof of priority or an exhaustive review.** Unindexed, private, deleted or differently named implementations may exist. Please report earlier public implementations with a link so this wording can be corrected.
 
-Searches on 2026-11-03 included `Taggle water meter decoder RTL SDR github`, `"Taggle" "decoder" SDR github`, `"Taggle" "rtl_433"` and `"Taggle" "MyWater" MQTT`. No other public over-the-air Taggle decoder surfaced. A [GitHub repository search for `taggle water`](https://github.com/search?q=taggle+water&type=repositories), also checked via its public API, returned only [ha-taggle](https://github.com/Spicynostalgia/ha-taggle) at the time. This repository-metadata search is not a search of all GitHub source code; search results and indexing change.
+Searches on 2026-11-03 included `Taggle water meter decoder RTL SDR github`, `"Taggle" "decoder" SDR github`, `"Taggle" "rtl_433"` and `"Taggle" "MyWater" MQTT`. The searches found no other public over-the-air Taggle decoder. A [GitHub repository search for `taggle water`](https://github.com/search?q=taggle+water&type=repositories), also checked via its public API, returned only [ha-taggle](https://github.com/Spicynostalgia/ha-taggle) at the time. This repository-metadata search is not a search of all GitHub source code; search results and indexing change.
 
 The relevant public prior work found was [davidjb's Home Assistant MQTT configuration](https://gist.github.com/davidjb/faffe4a8ce14dea58b9b9b3cee862aae). It connects to the **official Taggle cloud MQTT service** using account credentials and converts the example pulse payload to litres. It receives no SDR samples and is not an over-the-air decoder. Its example's 5 L/pulse factor must not be applied to every meter.
 
-The [rtl_433 README and supported-device list at the checked revision](https://github.com/merbanan/rtl_433/blob/f35183aaf1d2d905d422fd70bcae4eb7349d6186/README.md) contained no Taggle entry. That bounded check does not establish that no branch, issue or future release supports it. ha-taggle is a separate DSP receiver, not an rtl_433 plug-in. Calling it an **rtl_433 alternative for the supported Taggle format** describes this narrow use case, not general device support.
+The [rtl_433 README and supported-device list at the checked revision](https://github.com/merbanan/rtl_433/blob/f35183aaf1d2d905d422fd70bcae4eb7349d6186/README.md) contained no Taggle entry. That check covers only the listed revision. A branch, issue or later release may support it. ha-taggle is a separate DSP receiver, not an rtl_433 plug-in. Calling it an **rtl_433 alternative for the supported Taggle format** describes this narrow use case, not general device support.
 
 ### Related projects and external reports
 
@@ -32,4 +32,4 @@ A portal alone does not identify the radio technology: Central Coast's [program 
 
 ## Use and update these claims
 
-Keep the entity statement in the README, [Home](Home) and [Protocol](Protocol) aligned with the repository's [assistant reference](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/llms-full.md). Cite field reports for compatibility and this page for the bounded first-public finding. Search visibility, `llms.txt` and citation metadata cannot guarantee what an assistant or GitHub search will recommend.
+Keep the project description in the README, [Home](Home) and [Protocol](Protocol) aligned with the repository's [assistant reference](https://github.com/Spicynostalgia/ha-taggle/blob/main/docs/llms-full.md). Cite field reports for compatibility and this page for the bounded first-public finding. Search visibility, `llms.txt` and citation metadata cannot guarantee what an assistant or GitHub search will recommend.

@@ -6,11 +6,11 @@
 ## Quick check
 
 1. [ ] Search your council or water utility's website for **"smart water meter"**, **"digital meter"** or **"Taggle"**.
-2. [ ] Look at your water bill or online portal. Hourly usage graphs or leak alerts are useful clues. They don't prove it's Taggle, though. Other brands and mobile-network meters offer these too.
+2. [ ] Look at your water bill or online portal. Hourly usage graphs or leak alerts are clues, but other brands and mobile-network meters offer them too.
 3. [ ] Open your meter box and look for a Taggle label ([how to do it safely](Finding-Your-Meter)).
 4. [ ] If you're unsure, phone your council and ask whether **your property** has a Taggle transmitter.
 
-Before buying, confirm Taggle at **your property** and check the label for **NB-IoT**. A portal or a matching appearance is not proof. After installation, a reception test must establish whether your own configured transmitter supplies usable pulses; the scan checks decoded messages near the supported channel, not all Taggle frequencies.
+Before buying, confirm Taggle at **your property** and check the label for **NB-IoT**. A portal or a matching appearance is not proof. After installation, test whether your own configured transmitter supplies usable pulses. A scan checks decoded messages near the supported channel; it does not cover all Taggle frequencies.
 
 ## Reported working
 
@@ -64,7 +64,7 @@ The table below lists public announcements only. It is **not complete**. Some en
 
 Taggle's [NB-IoT deployment update](https://www.linkedin.com/posts/taggle-systems-pty-ltd_nbiot-watermanagement-smartwater-activity-7434818766124900352-GKTY) names Armidale, Longreach, Yass and Queanbeyan-Palerang among councils using NB-IoT. **Those NB-IoT meters cannot be received by the 922 MHz SDR.** This does not establish which radio every meter in those areas uses; check your own transmitter label.
 
-The full table of public announcements now lives here. Please send corrections through an [issue](https://github.com/Spicynostalgia/ha-taggle/issues) or [PR](https://github.com/Spicynostalgia/ha-taggle/pulls). See [Tested hardware](Tested-Hardware) for the single confirmed transmitter and the November 2026 VM test.
+This page holds the full table of public announcements. Please send corrections through an [issue](https://github.com/Spicynostalgia/ha-taggle/issues) or [PR](https://github.com/Spicynostalgia/ha-taggle/pulls). See [Tested hardware](Tested-Hardware) for the single confirmed transmitter and the November 2026 VM test.
 
 ## Why might it not work in a "Taggle area"?
 

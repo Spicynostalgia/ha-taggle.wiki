@@ -1,6 +1,6 @@
 # First scan and water-use check
 
-Use a scan to find nearby transmitters, then a **water-use check** to help confirm which one is yours. Check the transmitter label where possible; signal strength alone does not establish ownership. The check uses your **household tap**: leave the meter and transmitter untouched.
+Scan for nearby transmitters, then use a **water-use check** to help confirm which one is yours. Check the transmitter label where possible; signal strength alone does not establish ownership. The check uses your **household tap**: leave the meter and transmitter untouched.
 
 > [!TIP]
 > **What you'll need**
@@ -19,7 +19,7 @@ Transmitters typically send about once an hour. Scan for 65 minutes to cover an 
 
 **Stop normal reception first. Only one program can use the USB receiver.**
 
-- **Add-on:** on **Configuration**, set `scan_minutes: 65` and use `meter_ids: []` if you do not know your ID. Keep other options. Click **Save**, then **Restart** (or **Start** if stopped) on **Info**. Watch **Log**.
+- **Add-on:** on **Configuration**, set `scan_minutes: 65` and use `meter_ids: []` if you do not know your transmitter ID. Keep other options. Click **Save**, then **Restart** (or **Start** if stopped) on **Info**. Watch **Log**.
 - **Docker:** run the following from the cloned `ha-taggle` directory:
 
   ```sh
@@ -51,7 +51,7 @@ Each valid message prints one line. This is a fictional **0.3.0** example:
 | `signal_level_dbfs` | Signal level in **[dBFS](Glossary#dbfs)**. Closer to 0 means stronger. |
 | `counts` | Raw counters. Shown **only** for IDs already in `meter_ids`, and only for clear (unencrypted) messages. |
 
-Release 0.3.0 includes **UTC timestamps and one-decimal signal measurements**, but **no byte-length field**. Missing `counts` for an unconfigured ID does not establish encryption. Counts for your configured ID establish a supported clear format, but not whether it is 18 or 21 bytes. See [supported formats and field-test limits](Hardware-and-Antennas#technical-detail-transmitter-support) and [Protocol](Protocol).
+Release 0.3.0 includes **UTC timestamps and one-decimal signal measurements**, but **no byte-length field**. Missing `counts` for an unconfigured ID does not establish encryption. Counts for your configured transmitter ID confirm a supported clear format. They do not distinguish 18-byte from 21-byte frames. See [supported formats and field-test limits](Hardware-and-Antennas#technical-detail-transmitter-support) and [Protocol](Protocol).
 
 > [!NOTE]
 > **Is my SNR good enough?** There is no proven threshold. This is an estimate measured after decoding, not straight off the antenna. Generated tests use 5 dB as a test setting, not a reception rule. Judge whether your own transmitter is received consistently over several hourly opportunities.
@@ -79,7 +79,7 @@ INFO Meter 123456: +10 pulses last hour, SNR 30.1 dB
 INFO still listening: 0 frames from 0 other meters heard in the last 15 min
 ```
 
-The **15-minute** heartbeat counts frames and distinct other meters without listing neighbour IDs. It shows that the receiver runs; it does not prove your own meter was heard or that USB acquisition is healthy. Check SDR detection and `Reading samples in async mode...` first. **Scan mode has no MQTT, startup listening announcement or normal heartbeat.** A no-SDR warning needs [USB troubleshooting](Troubleshooting#the-dongle-wont-open), not another hour of waiting.
+The **15-minute** heartbeat counts frames and distinct other meters without listing neighbour IDs. It shows that the receiver is running. It does not prove that your transmitter was heard or that the SDR is supplying samples correctly. Check SDR detection and `Reading samples in async mode...` first. **Scan mode has no MQTT, startup listening announcement or normal heartbeat.** A no-SDR warning needs [USB troubleshooting](Troubleshooting#the-dongle-wont-open), not another hour of waiting.
 
 ### Receiver log timestamps
 
@@ -95,7 +95,7 @@ Receiver **0.3.1** log lines start with an ISO local timestamp and UTC offset, u
 
 This provides evidence about ownership and usable pulses. It is **not proof of ownership or litre calibration**. If the label is unreadable, ask your utility to confirm the transmitter ID when the result is uncertain.
 
-1. Put only your own ID (or the candidate you are checking) in `meter_ids`, replacing fictional `123456`. Return to normal mode using Part 3 below.
+1. Put only your own transmitter ID (or the candidate you are checking) in `meter_ids`, replacing fictional `123456`. Return to normal mode using Part 3 below.
 2. Open **Settings → Devices & services → MQTT → Devices → Taggle 123456** (your ID). Wait for **Last seen**, under Diagnostics, to update. Note its time and **Last hour** pulses.
 3. Stop other water use: washing machine, irrigation and toilet refills included.
 4. Fill a **10 L bucket twice** (20 L total) from a household tap. Note the time and reuse the water.
@@ -106,11 +106,11 @@ This provides evidence about ownership and usable pulses. It is **not proof of o
 
 Repeat uncertain identification at another time. A coincident neighbour's water use can resemble your test. Remove an unconfirmed candidate from `meter_ids`, apply the change, and use the [old-device cleanup guidance](Entities-Reference#remove-an-old-or-unconfirmed-id). Never keep a neighbour's ID configured.
 
-**Diagnostics update but usage is unavailable?** Encryption is one possible cause; a counter/sequence discontinuity can also temporarily hide usage. Check the `encrypted` attribute on Last hour where available, or report uncertainty. Confirmed encrypted messages provide ID and signal information only, so this check cannot use their pulses.
+**Diagnostics update but usage is unavailable?** Encryption is one possible cause; a break in the counter or sequence can also temporarily hide usage. Check the `encrypted` attribute on Last hour where available, or report uncertainty. Confirmed encrypted messages provide ID and signal information only, so this check cannot use their pulses.
 
 ## Part 3: Back to normal
 
-Keep only your own confirmed ID in `meter_ids`, then use your installation's action:
+Keep only your own confirmed transmitter ID in `meter_ids`, then use your installation's action:
 
 | Install | Return to normal reception |
 | --- | --- |

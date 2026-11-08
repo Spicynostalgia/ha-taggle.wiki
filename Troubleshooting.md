@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Fix startup errors immediately. Once the USB receiver is listening, compare reception over **65 minutes** after an antenna or gain change: the transmitter normally sends only about once an hour. Release **0.3.0** logs startup, MQTT connection and a listening summary every 15 minutes in normal mode. See [log examples](First-Scan-and-Tap-Test#normal-mode-startup-and-heartbeat); a scan has no normal heartbeat.
+Fix startup errors immediately. Once the USB receiver is listening, check reception for **65 minutes** after an antenna or gain change: the transmitter normally sends only about once an hour. Release **0.3.0** logs startup, MQTT connection and a listening summary every 15 minutes in normal mode. See [log examples](First-Scan-and-Tap-Test#normal-mode-startup-and-heartbeat); a scan has no normal heartbeat.
 
 > [!TIP]
 > Before asking for help, note your ha-taggle version, installation method, USB receiver model and exact error text. Replace transmitter IDs with fictional `123456` and leave out passwords and private configuration. [Unknown signal details are fine](Reporting-Compatibility).
@@ -39,7 +39,7 @@ Only one program can use the USB receiver. Stop other SDR software **before** co
 No RTL-SDR found or it stopped at once. Check it is plugged in, that a VM has USB passthrough, and that no other SDR program or container is using it. Retrying every 2 s (up to 60 s); this reminder repeats every 10 minutes.
 ```
 
-With no samples, retry delay doubles up to **60 seconds**, and this receiver reminder is limited to once every **10 minutes**. The first delay shown can differ on later retries; driver errors may still appear. A working SDR that drops out initially retries after **2 seconds** (`SDR stopped; reconnecting in 2 seconds`). Check USB connection, VM passthrough and competing SDR apps/containers. MQTT and a heartbeat alone do not establish healthy radio input.
+When no samples arrive, the retry delay doubles up to **60 seconds**. The receiver repeats this reminder at most once every **10 minutes**. The first delay shown can differ on later retries; driver errors may still appear. A working SDR that drops out initially retries after **2 seconds** (`SDR stopped; reconnecting in 2 seconds`). Check USB connection, VM passthrough and competing SDR apps/containers. MQTT and a heartbeat alone do not establish healthy radio input.
 
 ## Home Assistant shows nothing
 
@@ -47,7 +47,7 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 
 | Symptom | Possible cause | Next action |
 | --- | --- | --- |
-| No Taggle device under MQTT | No configured ID | Set only your own ID in `meter_ids`; [apply the receiver change](Configuration-Reference#apply-a-change). |
+| No Taggle device under MQTT | No configured ID | Set only your own transmitter ID in `meter_ids`; [apply the receiver change](Configuration-Reference#apply-a-change). |
 | No Taggle device under MQTT | Still scanning | Add-on: `scan_minutes: 0`, Save, Start/Restart. Docker: end the scan, then `docker compose up -d taggle`. Python: stop the scan and run without `--scan`. Never put `scan_minutes` in standalone JSON. |
 | No Taggle device under MQTT | MQTT integration missing, discovery disabled, or different broker | Set up [MQTT](https://www.home-assistant.io/integrations/mqtt/) on the same broker, with matching discovery prefix. Check the broker is running. Waiting for radio cannot repair discovery. |
 | Docker cannot connect to MQTT | Wrong host | Use the [broker's LAN address](Installing-with-Docker#find-the-broker-address). `localhost` means the receiver container. The example hostname `mqtt` does not resolve across separate Compose projects. |
@@ -57,7 +57,7 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 
 | Symptom | Possible cause | Next action |
 | --- | --- | --- |
-| Usage unavailable but diagnostics update | Encryption or temporary counter/sequence discontinuity | Check the `encrypted` attribute on Last hour where available. A discontinuity needs a consistent new baseline. Usage is not available from confirmed encrypted messages; ID and signal details still work. If uncertain, report what you saw. |
+| Usage unavailable but diagnostics update | Encryption or temporary break in the counter or sequence | Check the `encrypted` attribute on Last hour where available. After such a change, the receiver needs a consistent new baseline. Usage is not available from confirmed encrypted messages; ID and signal details still work. If uncertain, report what you saw. |
 | Everything for your meter unavailable | No valid message for 3 hours, or receiver/MQTT offline | Check receiver startup, antenna, USB and broker. |
 | Numbers too big or small | Pulses mistaken for litres, or wrong litres per pulse | [Calibrate](Calibration). Check dial units, calibration status, timestamps, transmitter ID and coverage: 1 m³ = 1 kL = 1,000 L. Today is partial observed usage. |
 | Today lower than expected | Unrecovered intervals | A later frame can recover one missed transmission; longer gaps can remain incomplete. Improve reception. |
@@ -99,7 +99,7 @@ Discovery announces configured meter devices and the enabled neighbourhood devic
 
 ## Still stuck?
 
-[Open an issue](https://github.com/Spicynostalgia/ha-taggle/issues). Include what you tried; follow [Reporting compatibility](Reporting-Compatibility) for the easy minimum and sharing checklist.
+[Open an issue](https://github.com/Spicynostalgia/ha-taggle/issues). Include what you tried; follow [Reporting compatibility](Reporting-Compatibility) for the minimum report details and sharing checklist.
 
 ## Further reading
 
